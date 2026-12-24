@@ -1,0 +1,72 @@
+{"version": "0.2.0",
+ "sandboxed": true,
+ "report":
+ {"resolve_dependencies":
+  {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+  "kernel_reports":
+  {"con-ron":
+   {"output":
+    {"proc":
+     {"stdout": "con-ron: accepted 33241 declarations (--verified)\n",
+      "stderr": ""}},
+    "judgement": "success"},
+   "con-leche":
+   {"output":
+    {"proc":
+     {"stdout":
+      "con-leche: accepted 33240 declarations, 0 axioms justified by the solution /tmp/tmp.XX2rSfQ1 (33241 declarations accepted) (--verified)\n",
+      "stderr":
+      "con-leche: stats: phases: parse 0.4s (index 0.0s), check 0.9s\ncon-leche: stats: check pool: 0.934s wall, 18 workers, 33241 records, busy 13.382s (79.5%); tail 0.201s after the last start, 18 busy then, 0.275s worker-time in it (7.5%)\ncon-leche: stats: peak RSS 0.62 GiB\ncon-leche: stats: phases: parse 1.7s (index 0.0s), check 0.9s\ncon-leche: stats: check pool: 0.996s wall, 18 workers, 33240 records, busy 14.288s (79.6%); tail 0.216s after the last start, 18 busy then, 0.299s worker-time in it (7.6%)\ncon-leche: stats: peak RSS 0.62 GiB\n"}},
+    "judgement": "success"},
+   "Lean paranoid":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+   "Lean default":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"}},
+  "export_solution":
+  {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+  "export_challenge":
+  {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+  "config":
+  {"theorem_names":
+   ["Torus.double_cover",
+    "Torus.theorem_one",
+    "Torus.cancellation",
+    "Torus.theorem_two",
+    "Torus.reflection_criterion",
+    "Torus.shear_lemma",
+    "Torus.leading_lemma",
+    "Torus.kernel_lemma",
+    "Torus.tangent_divisor",
+    "Torus.explicit_example",
+    "Torus.cubic_kernel",
+    "Torus.regular_action"],
+   "solution_module": "Torus",
+   "permitted_axioms": ["Quot.sound", "propext", "Classical.choice"],
+   "definition_names": null,
+   "challenge_module": "Challenge"},
+  "compare_statements":
+  {"con-leche":
+   {"output":
+    {"proc":
+     {"stdout":
+      "con-leche: accepted 33240 declarations, 0 axioms justified by the solution /tmp/tmp.XX2rSfQ1 (33241 declarations accepted) (--verified)\n",
+      "stderr":
+      "con-leche: stats: phases: parse 0.4s (index 0.0s), check 0.9s\ncon-leche: stats: check pool: 0.934s wall, 18 workers, 33241 records, busy 13.382s (79.5%); tail 0.201s after the last start, 18 busy then, 0.275s worker-time in it (7.5%)\ncon-leche: stats: peak RSS 0.62 GiB\ncon-leche: stats: phases: parse 1.7s (index 0.0s), check 0.9s\ncon-leche: stats: check pool: 0.996s wall, 18 workers, 33240 records, busy 14.288s (79.6%); tail 0.216s after the last start, 18 busy then, 0.299s worker-time in it (7.6%)\ncon-leche: stats: peak RSS 0.62 GiB\n"}},
+    "judgement": "success"},
+   "comparator": {"output": {"str": {"string": ""}}, "judgement": "success"}},
+  "check_axioms": {"output": {"str": {"string": ""}}, "judgement": "success"},
+  "build_solution":
+  {"output":
+   {"proc":
+    {"stdout":
+     "✔ [5129/5131] Built Torus (412ms)\nBuild completed successfully (5131 jobs).\n",
+     "stderr": ""}},
+   "judgement": "success"},
+  "build_challenge":
+  {"output":
+   {"proc":
+    {"stdout":
+     "✔ [5058/5132] Built Torus.Nilpotence (620ms)\n✔ [5060/5132] Built Torus.Shear (759ms)\n✔ [5062/5132] Built Torus.Weights (533ms)\n✔ [5064/5132] Built Torus.Binomial (530ms)\n✔ [5066/5132] Built Torus.Example.Truncation (816ms)\n✔ [5068/5132] Built Torus.Graded (512ms)\n✔ [5070/5132] Built Torus.Double (1.1s)\n✔ [5072/5132] Built Torus.Leading (491ms)\n✔ [5074/5132] Built Torus.Action (542ms)\n✔ [5076/5132] Built Torus.Ring (773ms)\n✔ [5078/5132] Built Torus.Regular (687ms)\n✔ [5080/5132] Built Torus.Reflection (704ms)\n✔ [5082/5132] Built Torus.Tangent (938ms)\n✔ [5084/5132] Built Torus.Example.Table (1.8s)\n✔ [5086/5132] Built Torus.Local (539ms)\n✔ [5088/5132] Built Torus.Linear (506ms)\n✔ [5090/5132] Built Torus.Dimension (1.5s)\n✔ [5092/5132] Built Torus.Cubic.Ring (600ms)\n✔ [5094/5132] Built Torus.Special (542ms)\n✔ [5096/5132] Built Torus.Obstruction (466ms)\n✔ [5098/5132] Built Torus.Cubic.Translation (509ms)\n✔ [5100/5132] Built Torus.Cubic.Grading (675ms)\n✔ [5102/5132] Built Torus.Cubic.Stable (465ms)\n✔ [5103/5132] Built Torus.Cubic.Shift (368ms)\n✔ [5106/5132] Built Torus.Nonlinear (570ms)\n✔ [5108/5132] Built Torus.Cubic.Leading (503ms)\n✔ [5110/5132] Built Torus.Orbits (566ms)\n✔ [5112/5132] Built Torus.Example.Coordinates (514ms)\n✔ [5113/5132] Built Torus.TangentWeights (533ms)\n✔ [5116/5132] Built Torus.Cubic.Invariants (642ms)\n✔ [5118/5132] Built Torus.Cubic.Kernel (383ms)\n✔ [5120/5132] Built Torus.Cubic.Point (591ms)\n✔ [5122/5132] Built Torus.Cubic.Presentation (434ms)\n✔ [5124/5132] Built Torus.Cubic.Action (486ms)\n✔ [5126/5132] Built Torus.Cubic.Fixed (467ms)\n✔ [5128/5132] Built Torus.Cubic.Nonlinear (589ms)\n✔ [5130/5132] Built Challenge (376ms)\nBuild completed successfully (5132 jobs).\n",
+     "stderr": ""}},
+   "judgement": "success"}},
+ "judgement": "accepted"}

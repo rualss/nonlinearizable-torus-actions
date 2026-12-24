@@ -1,0 +1,16 @@
+/.lake/
+/output/
+/tmp/
+.DS_Store
+
+# TeX build products
+/build/
+/paper/build/
+/paper/*.aux
+/paper/*.fdb_latexmk
+/paper/*.fls
+/paper/*.log
+/paper/*.out
+/paper/*.synctex.gz
+/paper/*.toc
+/paper/torus-ru.pdf

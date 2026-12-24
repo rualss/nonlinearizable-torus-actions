@@ -1,0 +1,6 @@
+Lean (version 4.37.1, aarch64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Indexed declarations present in the export: 711/711
+Declarations including dependencies: 34936
+Axioms in export: [Classical.choice, Quot.sound, propext]
+Nanoda accepted the full indexed export with unpermitted_axiom_hard_error = true.
+Lean kernel accepted the same export.

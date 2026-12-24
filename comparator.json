@@ -1,0 +1,28 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Torus",
+  "theorem_names": [
+    "Torus.double_cover",
+    "Torus.theorem_one",
+    "Torus.cancellation",
+    "Torus.theorem_two",
+    "Torus.reflection_criterion",
+    "Torus.shear_lemma",
+    "Torus.leading_lemma",
+    "Torus.kernel_lemma",
+    "Torus.tangent_divisor",
+    "Torus.explicit_example",
+    "Torus.cubic_kernel",
+    "Torus.regular_action"
+  ],
+  "permitted_axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+  ],
+  "external_kernels": {
+    "nanoda": [
+      "nanoda_bin"
+    ]
+  }
+}

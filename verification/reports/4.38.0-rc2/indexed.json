@@ -1,0 +1,29 @@
+{"version": "0.2.0",
+ "sandboxed": true,
+ "report":
+ {"resolve_dependencies":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "kernel_reports":
+  {"con-ron":
+   {"output":
+    {"proc":
+     {"stdout": "con-ron: accepted 33283 declarations (--verified)\n",
+      "stderr": ""}},
+    "judgement": "success"},
+   "con-leche":
+   {"output":
+    {"proc":
+     {"stdout": "con-leche: accepted 33283 declarations (--verified)\n",
+      "stderr":
+      "con-leche: stats: phases: parse 0.3s (index 0.0s), check 1.1s\ncon-leche: stats: check pool: 1.148s wall, 18 workers, 33283 records, busy 16.555s (80.0%); tail 0.241s after the last start, 18 busy then, 0.291s worker-time in it (6.7%)\ncon-leche: stats: peak RSS 0.46 GiB\n"}},
+    "judgement": "success"},
+   "Lean paranoid":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+   "Lean default":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"}},
+  "check_axioms":
+  {"output":
+   {"str": {"string": "Uses axioms: propext, Classical.choice, Quot.sound"}},
+   "judgement": "success"},
+  "build_report": {"output": {"str": {"string": ""}}, "judgement": "skipped"}},
+ "judgement": "accepted"}

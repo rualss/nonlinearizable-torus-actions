@@ -1,0 +1,887 @@
+% !TeX program = pdflatex
+% Build with latexmk -pdf torus.tex
+\documentclass[12pt,a4paper,twoside]{article}
+
+\ifdefined\pdfinfoomitdate
+  \pdfinfoomitdate=1
+  \pdftrailerid{}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,booktabs}
+\usepackage[hmargin=31mm,vmargin=28mm,headheight=15pt,headsep=13pt]{geometry}
+\usepackage{fancyhdr,titlesec,needspace}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{174C66}
+\usepackage[unicode,bookmarksnumbered,colorlinks,allcolors=ink]{hyperref}
+\hypersetup{
+  pdftitle={Nonlinearizable torus actions of complexity three on affine space},
+  pdfsubject={Double covers, fixed loci of subtori, and affine cancellation},
+  pdflang={en-US}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[RE]{\small\itshape Nonlinearizable torus actions of complexity three}
+\fancyhead[LO]{\small\itshape\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.55em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2.6ex plus .6ex minus .4ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .4ex minus .2ex}{.75ex}
+\setlength{\parindent}{1.45em}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\G}{\mathbb{G}_m}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\wt}{wt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  \LARGE\bfseries
+  Nonlinearizable torus actions\\[.14em]
+  of complexity three on affine space
+\end{center}
+
+\begin{quotation}
+\small\noindent
+\textbf{Abstract.}
+For each $n\ge 4$ we construct infinitely many pairwise nonconjugate
+actions of an $(n-3)$-dimensional torus on complex affine $n$-space.
+Each action has a unique fixed point, yet no polynomial change of
+coordinates makes it linear. The construction rests on a double cover
+$t^2=F$ of affine four-space. We give polynomial coordinates on the
+cover and use locally nilpotent derivations to show that $F$ cannot
+be a coordinate on the base. This rules out linearization even for
+the involution $t\mapsto -t$. For $n\ge 5$ we give another action
+of the same torus on $\A^n$. The fixed locus of a subtorus is a fourfold $X$ with
+$X\times\A^1\simeq\A^5$ and $X\not\simeq\A^4$.
+\end{quotation}
+
+\section{The linearization problem}
+
+We work over $\CC$. Consider the hypersurface in $\A^5$ given by
+\begin{equation}\label{eq:first}
+  t^2=y+x^4z+xy^2(yu+z^2).
+\end{equation}
+The multiplicative group $\G$ acts on it by
+\begin{equation}\label{eq:example-action}
+ (x,y,z,u,t)\longmapsto
+ (\lambda^6x,\lambda^{14}y,\lambda^{-10}z,\lambda^{-34}u,\lambda^7t).
+\end{equation}
+Indeed, every term in the equation acquires the factor $\lambda^{14}$.
+If we drop the last term on the right of~\eqref{eq:first}, we can
+solve for $y$. The four remaining variables give coordinates on the
+hypersurface in which the action is diagonal.
+
+What difference does the term $xy^2(yu+z^2)$ make? The hypersurface
+is still isomorphic to $\A^4$. But now even the transformation
+$\lambda=-1$ in~\eqref{eq:example-action} is nonlinear in every
+system of polynomial coordinates on the hypersurface.
+
+A regular action of a torus on $\A^n$ is \emph{linearizable} if a
+polynomial automorphism of $\A^n$ conjugates it to a linear action.
+Every $\G$-action on $\A^3$ is linearizable~\cite{KKMLR}.
+In dimension four, equation~\eqref{eq:first} gives the first member
+of an infinite family.
+
+\begin{theorem}\label{thm:main}
+For every $n\ge 4$ there are infinitely many pairwise nonconjugate
+effective regular actions of $\G^{n-3}$ on $\A^n$ that admit no
+linearization. Each action has exactly one fixed point, and its
+general orbits have codimension three.
+\end{theorem}
+
+The codimension of a general orbit is the \emph{complexity} of the
+action. The actions in Theorem~\ref{thm:main} remain pairwise
+nonconjugate even if we allow an automorphism of the torus as well
+as a change of coordinates on $\A^n$. The linearization problem
+in complexity two lies outside the scope of this paper. For an
+account of that case, see the introduction to~\cite{LP}.
+
+\subsection*{The covering involution}
+
+We can test whether the involution is linearizable before finding
+coordinates on the cover. Call a polynomial $F$ a \emph{coordinate}
+of $B=\CC[x,y,z,u]$ if $B=\CC[a,b,c,F]$ for some $a,b,c$ in $B$.
+For a nonconstant $F$ consider the double cover $t^2=F$ of $\A^4$.
+Its covering involution $\iota$ fixes $x,y,z,u$ and sends $t$ to $-t$.
+
+\begin{proposition}\label{prop:reflection}
+For each nonconstant $F\in B$, the involution on $t^2=F$ is conjugate
+to a linear involution on $\A^4$ if and only if $F$ is a coordinate of $B$.
+\end{proposition}
+
+\begin{proof}
+If $B=\CC[a,b,c,F]$, eliminating $F$ gives coordinates $a,b,c,t$
+on the cover. In these coordinates $\iota$ is a reflection.
+
+Conversely, suppose that $\iota$ is linear in some coordinates.
+Its fixed locus, given by $t=F=0$, has dimension three.
+The $1$-eigenspace therefore has dimension three and the
+$(-1)$-eigenspace has dimension one. Choose eigenvectors $a,b,c,d$
+in the space of linear coordinate functions so that $\iota$ changes
+the sign of $d$ alone.
+
+Splitting the coordinate ring into even and odd functions gives
+\[
+  B\oplus Bt
+  =\CC[a,b,c,d^2]\oplus\CC[a,b,c,d^2]\,d .
+\]
+The even parts give $B=\CC[a,b,c,d^2]$. Both $t$ and $d$ generate
+the same free $B$-module of odd functions of rank one. Thus they
+differ by a unit of $B$, hence by a nonzero constant. We may
+replace $d^2$ by $t^2=F$ in the coordinates on the base.
+\end{proof}
+
+\subsection*{The family of covers}
+
+Let $e$ be a positive multiple of three. Put
+\begin{equation}\label{eq:family}
+  p=yu+z^2,\qquad v=x^e z+y^2p,\qquad F_e=y+xv.
+\end{equation}
+Write $Y_e$ for the hypersurface $t^2=F_e$ in $\A^5$ and
+$R_e=B[t]/(t^2-F_e)$ for its coordinate ring. The case $e=3$
+recovers~\eqref{eq:first}.
+
+The choice of $v$ comes from Mou Lin's construction
+\cite[\S\S\,3--4]{Lin}. With the same $p$, Lin uses $x^ez+yp$.
+The extra factor of $y$ in $y^2p$ will let us construct coordinates
+on the cover in Section~\ref{sec:coordinates}. In
+Section~\ref{sec:obstruction} we adapt Lin's argument to prove that
+$F_e$ cannot be a coordinate on the base. In Section~\ref{sec:action}
+we extend the involution to a torus action and recover $e$ from
+the action on the tangent space at the fixed point.
+
+\section{Coordinates on the double cover}\label{sec:coordinates}
+
+Fix $e$, put $k=e+1$, and write the equation of $Y_e$ as
+\begin{equation}\label{eq:cover}
+  t^2=y(1+rp)+x^kz,\qquad r=xy,\qquad p=yu+z^2.
+\end{equation}
+We would like to replace $t$ by a function $T$ for which
+$T^2=y+x^k Z$ with $Z$ regular. We could then eliminate $y$.
+To find $T$ we need only divide $t$ by $\sqrt{1+rp}$ modulo $x^k$.
+The first few terms of the binomial series do this.
+
+How can we undo such a substitution? Even the first correction
+$t\mapsto t-\tfrac12 rtp$, with $p$ fixed, would force us to divide
+by $1-\tfrac12 rp$ to recover $t$. We therefore change $t$ and $p$
+together. The freedom to choose the second component $P$ will give
+us a polynomial inverse. We shall then recover the last coordinate
+$U$ from the identity $P=yU+Z^2$.
+
+\subsection*{Approximating a power series by automorphisms}
+
+For the moment let $r,a,b$ be independent variables. In a congruence
+modulo $r^{k+1}$ we use $(1+rb)^{-1/2}$ to denote the first $k+1$
+terms of its binomial series.
+
+\begin{lemma}\label{lem:shears}
+For each integer $k\ge 1$ there is a polynomial automorphism
+$\Phi_r\colon(a,b)\mapsto(A,Q)$ of the plane over $\CC[r]$ such that
+\begin{equation}\label{eq:jet}
+   A\equiv a(1+rb)^{-1/2}\pmod{r^{k+1}},
+   \qquad Q\equiv b\pmod r .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $j\ge 1$ and $c,\alpha\in\CC$ consider the shear
+\begin{equation}\label{eq:shear}
+  (a,b)\longmapsto(a+\Delta,b-c\Delta),
+  \qquad \Delta=\alpha r^j(b+ca)^{j+1}.
+\end{equation}
+It fixes the linear form $b+ca$, so changing $\alpha$ to $-\alpha$
+gives its inverse.
+
+Start with the identity. Suppose that a composition of shears has
+given us a pair $(A,Q)$ whose first component is correct modulo $r^j$.
+The correction we need at order $j$ has coefficient
+\[
+  H_j(a,b)=[r^j]\bigl(a(1+rb)^{-1/2}-A\bigr).
+\]
+This polynomial is homogeneous of degree $j+1$ in $a,b$.
+Indeed, replacing $(r,a,b)$ by $(s^{-1}r,sa,sb)$ for $s\ne 0$
+multiplies both components of each shear by $s$. The same holds
+for a composition of shears and for the target series.
+
+A basis for the homogeneous polynomials of degree $j+1$ consists
+of the $j+2$ powers
+\[
+  (b+ca)^{j+1},\qquad c=0,1,\ldots,j+1.
+\]
+Indeed, write their coefficients in columns and divide each row
+by the corresponding binomial coefficient. The resulting matrix
+is a Vandermonde matrix.
+
+Expand $H_j$ in this basis. For each term, in order of increasing
+$c$, apply the shear~\eqref{eq:shear} with $\alpha$ equal to the
+coefficient of that term. All the shears reduce to the identity
+modulo $r$. Thus at each step $Q+cA\equiv b+ca\pmod r$, and the
+total change in the first component is $r^jH_j$ modulo $r^{j+1}$.
+This gives the next coefficient without disturbing the earlier
+ones. After steps $1$ through $k$ we have~\eqref{eq:jet}.
+\end{proof}
+
+For instance, the three shears at the first step come from
+\[
+  -\tfrac12 ab
+  =\tfrac38 b^2-\tfrac12(b+a)^2+\tfrac18(b+2a)^2 .
+\]
+We shall use these three coefficients again to compute the
+coordinates along $y=0$.
+
+\subsection*{The coordinates and their inverse}
+
+\begin{proposition}\label{prop:coordinates}
+The ring $R_e$ is a polynomial ring in four variables $x,T,Z,U$.
+We can choose the coordinates so that $(T,Z,U)=(t,z,u)$ on $x=0$.
+\end{proposition}
+
+\begin{proof}
+First, $R_e$ is a domain. The polynomial $F_e$ has degree one in $u$,
+so it cannot be a square in $\CC(x,y,z)(u)$. Hence $t^2-F_e$ is
+irreducible over the fraction field of $B$.
+
+Choose $\Phi_r$ as in Lemma~\ref{lem:shears}. The congruences
+in~\eqref{eq:jet} give polynomials $H,Q_1$ in $r,a,b$ such that
+\begin{equation}\label{eq:errors}
+ (1+rb)A^2=a^2+r^{k+1}H,\qquad Q=b+rQ_1.
+\end{equation}
+In $R_e$ put
+\[
+  r=xy,\qquad (T,P)=\Phi_r(t,p).
+\]
+From now on evaluate $H$ and $Q_1$ at $(r,t,p)$.
+Subtract $y(1+rp)$ from both sides of the first identity
+in~\eqref{eq:errors} and use~\eqref{eq:cover} to get
+\begin{equation}\label{eq:divisibility}
+  (1+rp)(T^2-y)=x^kz+(xy)^{k+1}H.
+\end{equation}
+Since $x$ divides $rp$, the factor $1+rp$ is a unit modulo $x^k$.
+Thus $x^k$ divides $T^2-y$ in $R_e$, and we can put
+\[
+  Z=\frac{T^2-y}{x^k}.
+\]
+Cancelling $x^k$ in~\eqref{eq:divisibility} gives
+\begin{equation}\label{eq:L}
+   Z-z=xyL,\qquad L=y^kH-pZ.
+\end{equation}
+We kept the term of order $k$ in the binomial series precisely
+to retain the factor $xy$ here.
+
+It remains to divide $P-Z^2$ by $y$. Since $P-p=xyQ_1$,
+equation~\eqref{eq:L} gives
+\[
+  P-Z^2=yu+xy\bigl(Q_1-(Z+z)L\bigr).
+\]
+The fourth coordinate
+\begin{equation}\label{eq:U}
+   U=\frac{P-Z^2}{y}=u+x\bigl(Q_1-(Z+z)L\bigr)
+\end{equation}
+is therefore regular. Here we have used the fact that $y$ divides
+the parameter $r$. At $x=0$ the corrections in~\eqref{eq:L}
+and~\eqref{eq:U} vanish and $\Phi_0$ is the identity.
+
+We can now reverse the construction. Given $x,T,Z,U$, first compute
+\[
+    y=T^2-x^kZ,\qquad P=yU+Z^2,\qquad (t,p)=\Phi_{xy}^{-1}(T,P).
+\]
+This determines $H,Q_1$ and $L=y^kH-pZ$. Recover $z$ and then $u$ by
+\begin{equation}\label{eq:inverse}
+    z=Z-xyL,\qquad u=U-x\bigl(Q_1-(Z+z)L\bigr).
+\end{equation}
+All these expressions are polynomial, so $R_e=\CC[x,T,Z,U]$.
+As a finite extension of $B$, the ring $R_e$ has transcendence
+degree four over $\CC$. Its four generators are therefore
+algebraically independent.
+\end{proof}
+
+The isomorphism
+\[
+  J_e\colon Y_e\longrightarrow\A^4,\qquad
+  (x,y,z,u,t)\longmapsto(x,T,Z,U)
+\]
+transports the covering involution to $\A^4$.
+By Proposition~\ref{prop:reflection}, linearizing this involution
+amounts to completing $F_e$ to a coordinate system on the base.
+
+\section{Why the branch polynomial is not a coordinate}\label{sec:obstruction}
+
+If $B=\CC[F,a,b,c]$, the partial derivatives with respect to $a,b,c$
+kill $F$, and their kernels together generate $B$. Indeed, each of
+the four coordinates lies in at least one of the kernels.
+How can we rule this out for $F_e$ without knowing the putative
+coordinates? We use a property common to partial derivatives in
+every polynomial coordinate system.
+
+\subsection*{Locally nilpotent derivations and leading forms}
+
+A $\CC$-derivation $D$ is \emph{locally nilpotent} if for each $b$
+there is an integer $j>0$ such that $D^j(b)=0$. Every partial
+derivative has this property. For $b\ne 0$ put
+\[
+  \nu_D(b)=\max\{j\ge 0\mid D^j(b)\ne 0\}.
+\]
+In a domain the Leibniz rule gives
+$\nu_D(bc)=\nu_D(b)+\nu_D(c)$ for nonzero $b,c$.
+Exactly one nonzero term survives in the derivative of order
+$\nu_D(b)+\nu_D(c)$, and the next derivative vanishes.
+Two consequences will be useful. If $0\ne bc\in\ker D$, then
+both factors lie in $\ker D$. If $b$ divides $D(b)$, then $D(b)=0$,
+since otherwise $\nu_D(D(b))=\nu_D(b)-1$.
+
+We shall find a single proper subalgebra of $B$ containing the kernel
+of every nonzero locally nilpotent derivation $D$ that kills $F_e$.
+If we knew that $D$ killed $xv$, we could conclude that it killed
+both $x$ and $v$. The summand $y$ in $F_e=y+xv$ gets in the way.
+We shall choose weights that make $xv$ the leading form of $F_e$.
+
+In the appendix the generators will satisfy a relation, so we allow
+for relations from the start. Give integer weights to a finite set of
+generators of a $\CC$-algebra $A$. Let $A_{\le m}$
+be the span of the monomials of weight at most $m$. Assume that
+for each nonzero $b$ there is a least $m$ such that $b\in A_{\le m}$.
+Call $m$ the degree of $b$. The \emph{leading form} $\widehat b$
+is the class of $b$ in the degree $m$ component of the associated
+graded algebra
+\[
+     \gr A=\bigoplus_{m\in\mathbb Z} A_{\le m}/A_{\le m-1}.
+\]
+In a polynomial ring with weights on the variables, $\widehat b$
+is just the sum of the terms of highest weight in $b$.
+
+\begin{lemma}\label{lem:leading}
+Each nonzero locally nilpotent derivation $D$ of $A$ induces a
+nonzero homogeneous locally nilpotent derivation $E$ of $\gr A$
+such that $E(\widehat b)=0$ for every nonzero $b\in\ker D$.
+\end{lemma}
+
+\begin{proof}
+Choose the least integer $h$ for which
+$D(A_{\le m})\subseteq A_{\le m+h}$ for every $m$.
+Such an integer exists. By the Leibniz rule the maximum of
+$\deg D(g)-\wt(g)$ over the generators $g$ with $D(g)\ne 0$
+works, and each $b$ with $D(b)\ne 0$ gives the lower bound
+$\deg D(b)-\deg b$.
+
+On each homogeneous component define
+\[
+ E\colon A_{\le m}/A_{\le m-1}\longrightarrow
+          A_{\le m+h}/A_{\le m+h-1},\qquad [b]\longmapsto[D(b)].
+\]
+The Leibniz rule passes to the quotients. If $E$ vanished, $h-1$
+would also work. In degree $m+jh$, the class $E^j([b])$ is
+represented by $D^j(b)$ and hence vanishes for large $j$.
+Each element of $\gr A$ is a finite sum of homogeneous elements,
+so $E$ is locally nilpotent. Its definition gives the assertion
+about kernels.
+\end{proof}
+
+\subsection*{What happens at \texorpdfstring{$x=0$}{x = 0}?}
+
+Suppose that a locally nilpotent derivation $E$ kills $xv$.
+Both $x$ and $v$ then lie in $\ker E$. To bound the size of the
+kernel, we first complete $x,v$ to a coordinate system on the
+open set $x\ne 0$. Since $v\equiv x^ez\pmod y$ by~\eqref{eq:family},
+we can form the polynomial
+\begin{equation}\label{eq:w}
+  w=\frac{x^{2e}p-v^2}{y}
+   =x^{2e}u-2x^e yzp-y^3p^2.
+\end{equation}
+Let $S=\CC[x,y,v,w]$. Once we invert $x$, we can recover $p,z,u$
+in that order from
+\[
+  p=\frac{yw+v^2}{x^{2e}},\qquad
+  z=\frac{v-y^2p}{x^e},\qquad
+  u=\frac{w+2x^e yzp+y^3p^2}{x^{2e}}.
+\]
+Thus $S_x=B_x$, and $x,y,v,w$ are algebraically independent.
+
+At $x=0$ we must distinguish two rings. In $S/xS$ the elements
+$y,v,w$ are still independent. Their images in $B/xB$ satisfy
+$yw+v^2=0$. This relation will exclude negative powers of $x$ from
+the kernel. The next lemma adapts \cite[Lemma~4.2]{Lin} to the
+polynomial $v$ in~\eqref{eq:family}.
+
+\begin{lemma}\label{lem:kernel}
+If a nonzero locally nilpotent derivation $E$ of $B$ kills $x$
+and $v$, then $\ker E\subseteq S$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $b\in\ker E$ and $b\notin S$. Since $S_x=B_x$, there
+is a least positive integer $j$ for which $x^jb\in S$.
+By minimality its class $G$ in $S/xS=\CC[y,v,w]$ is nonzero.
+Its image in $B/xB$ vanishes. At $x=0$ we have $v=y^2p$ and
+$w=-y^3p^2$, so
+\[
+   G(y,y^2p,-y^3p^2)=0.
+\]
+The polynomials $y,p$ are algebraically independent in $B/xB$,
+as one sees by setting $z=0$, when $p=yu$.
+We may therefore substitute $p=v/y^2$ to obtain
+$G(y,v,-v^2/y)=0$ in $\CC(y,v)$. The polynomial $yw+v^2$ is
+primitive as a polynomial in $w$. Gauss's lemma now shows that
+$yw+v^2$ divides $G$ in $\CC[y,v,w]$.
+
+We next construct a nonzero locally nilpotent derivation of $S/xS$
+that kills both $v$ and $G$. Extend $E$ to $B_x=S_x$.
+Since $E(x)=0$, the extension is still locally nilpotent.
+At least one of $E(y),E(w)$ is nonzero, for otherwise $E$ would
+kill all the generators of $S_x$. Let $q$ be the least exponent
+of $x$ that occurs with a nonzero coefficient in either of these
+two Laurent polynomials.
+
+The derivation $x^{-q}E$ preserves $S$ and is locally nilpotent
+because $(x^{-q}E)^i=x^{-qi}E^i$. It preserves $xS$ as well.
+By the choice of $q$, the induced derivation $\delta$ on $S/xS$
+is nonzero. Since $E(v)=E(x^jb)=0$, we have $v,G\in\ker\delta$.
+
+The kernel contains the factor $yw+v^2$ of $G$. Subtracting $v^2$
+puts $yw$ in the kernel, so $\delta$ kills both $y$ and $w$.
+It now kills all three generators of $S/xS$, a contradiction.
+\end{proof}
+
+\subsection*{Choosing the weights}
+
+\begin{proposition}\label{prop:noncoordinate}
+The polynomial $F_e$ is not a coordinate of $B$.
+\end{proposition}
+
+\begin{proof}
+We want $xv$ to outweigh $y$. We also want the generators of $S$
+to have nonpositive weights and $z$ to have positive weight.
+Require $p,v,w$ to be homogeneous and give $w$ weight zero.
+Then $yw+v^2=x^{2e}p$ forces $\wt(y)=2\wt(v)$. Setting $\wt(x)=-5$
+determines the remaining weights.
+\[
+\begin{array}{c@{\qquad}rrrr@{\qquad}rrr}
+       & x & y & z & u & p & v & w\\
+\midrule
+ \wt   & -5 & -4e & 3e & 10e & 6e & -2e & 0
+\end{array}
+\]
+Thus $S\subseteq B_{\le 0}$. Since $e\ge 3$, we have
+$-5-2e>-4e$, so $\widehat F_e=xv$.
+
+Let $D$ be a nonzero locally nilpotent derivation of $B$ that
+kills $F_e$. Identify $\gr B$ with $B$. Lemma~\ref{lem:leading}
+gives a derivation $E$ with $E(xv)=0$, hence $E(x)=E(v)=0$.
+For each nonzero $b$ in $\ker D$, Lemmas~\ref{lem:leading}
+and~\ref{lem:kernel} give
+\[
+      \widehat b\in\ker E\subseteq S\subseteq B_{\le 0}.
+\]
+Even the terms of highest weight in $b$ have nonpositive weight,
+so $b\in B_{\le 0}$. All these kernels together generate a
+subalgebra that misses $z$. As we saw at the start of this section,
+that is impossible for a coordinate.
+\end{proof}
+
+\Needspace{12\baselineskip}
+\section{The torus action and its tangent weights}\label{sec:action}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We seek a diagonal action of $\G$ on $\A^5$ that preserves $Y_e$
+and makes $-1$ act as the covering involution. Each term of $F_e$
+must have twice the weight of $t$. If $x,y,z,u,t$ have weights
+$\alpha,\beta,\gamma,\delta,\eta$, respectively, we need
+\[
+  \beta=2\eta=(e+1)\alpha+\gamma
+          =\alpha+2\beta+2\gamma=\alpha+3\beta+\delta .
+\]
+Taking $\alpha=6$ gives
+\begin{equation}\label{eq:weights}
+  (\alpha,\beta,\gamma,\delta,\eta)
+     =\bigl(6,\,4e+2,\,-2(e+2),\,-2(4e+5),\,2e+1\bigr).
+\end{equation}
+Let $L_\lambda$ multiply a coordinate of weight $m$ by $\lambda^m$.
+All five weights are nonzero, so the origin is the only fixed
+point on $Y_e$. On the open set $xt\ne 0$ the stabilizer is
+trivial, since $3$ divides $e$ and hence $\gcd(6,2e+1)=1$.
+
+Proposition~\ref{prop:coordinates} transports the action from $Y_e$
+to $\A^4$. Only the weight of $t$ in~\eqref{eq:weights} is odd,
+so $L_{-1}=\iota$. Propositions~\ref{prop:reflection}
+and~\ref{prop:noncoordinate} rule out linearization of $\iota$,
+and therefore of the whole action.
+
+For $n>4$ let the first factor of $\G\times\G^{n-4}$ act on $Y_e$
+and let the other factors scale the coordinate lines of $\A^{n-4}$
+independently. The resulting action on $Y_e\times\A^{n-4}$ has
+trivial stabilizer wherever $xt$ and all the extra coordinates
+are nonzero. Thus it is effective and its general orbits have dimension
+$1+(n-4)=n-3$. A fixed point must have all the extra coordinates
+zero, so the origin is again the only fixed point.
+The last $n-4$ factors fix precisely $Y_e\times\{0\}$.
+A linearization would carry this fixed locus onto a linear
+subspace invariant under the first factor. Restricting to it
+would linearize the action on $Y_e$.
+
+It remains to recover $e$ from the action. A conjugacy takes the
+unique fixed point to the unique fixed point, and its differential
+identifies the tangent representations. The linear part of
+$t^2-F_e$ at the origin is $-y$, so we drop the weight of $y$
+from~\eqref{eq:weights}. In the standard basis
+$\varepsilon_0,\ldots,\varepsilon_{n-4}$ of the character lattice
+the tangent weights are
+\[
+  6\varepsilon_0,\quad -2(e+2)\varepsilon_0,\quad
+  -2(4e+5)\varepsilon_0,\quad (2e+1)\varepsilon_0,\quad
+  \varepsilon_1,\ldots,\varepsilon_{n-4}.
+\]
+For $n=4$ the list ends at the fourth weight. The largest positive
+integer that divides at least one of these weights in the lattice
+is $8e+10$. Every lattice automorphism preserves this integer,
+which determines $e$.
+\end{proof}
+
+There is also a way to read off $8e+10$ from stabilizers alone.
+At a point with finite stabilizer, all extra coordinates are
+nonzero and some coordinate on $Y_e$ is nonzero. The stabilizer therefore
+lies in the first factor. Its order divides the absolute value of
+the weight of each nonzero coordinate on $Y_e$.
+The largest possible order is attained at $(0,0,0,1,0)$ on $Y_e$
+with all extra coordinates equal to $1$. There the stabilizer
+consists of the $(8e+10)$th roots of unity in the first factor.
+This argument works even for an abstract automorphism of the group
+of complex points of the torus.
+
+\Needspace{20\baselineskip}
+\subsection*{Computing the action in four coordinates}
+
+In the coordinates $(x,T,Z,U)$ on the hypersurface~\eqref{eq:first},
+the action of $\lambda$ is
+\[
+                J_3\circ L_\lambda\circ J_3^{-1}.
+\]
+Equation~\eqref{eq:example-action} gives $L_\lambda$. To evaluate $J_3$
+and its inverse using~\eqref{eq:L}--\eqref{eq:inverse}, we need a
+specific $\Phi_r$ from Lemma~\ref{lem:shears}. Here $k=4$, so
+the first component must agree modulo $r^5$ with
+\[
+ a\left(1-\frac{rb}{2}+\frac{3r^2b^2}{8}-\frac{5r^3b^3}{16}
+                       +\frac{35r^4b^4}{128}\right).
+\]
+The entry in row $j$ and column $c$ is the coefficient $\alpha$
+in~\eqref{eq:shear}. Apply the shears from left to right in each
+row, starting with the first row.
+\begingroup\small
+\[
+\renewcommand{\arraystretch}{2.55}
+\setlength{\arraycolsep}{7pt}
+\begin{array}{c@{\qquad}cccccc}
+  j\backslash c &0&1&2&3&4&5\\
+  \midrule
+  1 &\dfrac{3}{8}&-\dfrac{1}{2}&\dfrac{1}{8}&&&\\
+  2 &-\dfrac{1}{18}&\dfrac{23}{48}&-\dfrac{7}{48}&\dfrac{5}{144}&&\\
+  3 &\dfrac{13}{256}&-\dfrac{65}{192}&\dfrac{77}{256}&-\dfrac{7}{64}&\dfrac{7}{384}&\\
+  4 &-\dfrac{16877}{552960}&\dfrac{281167}{552960}&-\dfrac{19979}{55296}
+    &\dfrac{60601}{276480}&-\dfrac{40717}{552960}&\dfrac{1219}{110592}\\[.5ex]
+  \bottomrule
+\end{array}
+\]
+\endgroup
+For $\Phi_r^{-1}$ apply the same eighteen shears in reverse order
+and change the sign of each coefficient.
+
+Where $xy\ne 0$, division gives $Z$ and $U$ directly.
+At $x=0$ we have $(T,Z,U)=(t,z,u)$. At $y=0$ we have
+$p=z^2$, $T=t$, $Z=z$ and $L=-pz$. Only the first row contributes
+to the coefficient of $r$ in $Q$, so
+\[
+ Q_1(0,t,p)=\tfrac12(p+t)^2-\tfrac14(p+2t)^2
+            =\tfrac14p^2-\tfrac12t^2 .
+\]
+Thus on $y=0$ formula~\eqref{eq:U} becomes
+\[
+             U=u+x\left(\tfrac94z^4-\tfrac12t^2\right).
+\]
+To invert the change of coordinates there, subtract the same correction.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Appendix. Fixed points of a subtorus}
+\section*{Appendix. Fixed points of a subtorus}
+\markboth{Fixed points of a subtorus}{}
+
+In the proof of Theorem~\ref{thm:main}, the last $n-4$ factors of
+the torus fix a copy of $\A^4$. To rule out linearization we had
+to examine the action of the first factor on that copy.
+Can the fixed locus of a subtorus by itself rule out linearization?
+
+\begin{theorem}\label{thm:fixed}
+For each $n\ge 5$ there is an effective regular action of
+$\G^{n-3}$ on $\A^n$ with exactly one fixed point for which
+a subtorus of dimension $n-4$ has fixed locus $X$ satisfying
+\begin{equation}\label{eq:cancellation}
+             X\times\A^1\simeq\A^5,\qquad X\not\simeq\A^4 .
+\end{equation}
+\end{theorem}
+
+Such an action cannot be linearized. In a linear representation
+the common fixed points of a subgroup form a linear subspace.
+Here that subspace would have dimension four by~\eqref{eq:cancellation}.
+
+Such a fourfold gives a negative answer to Zariski's cancellation
+problem for affine four-space. An example
+over $\CC$ appears in~\cite{Cancellation}. We need a fourfold
+that also carries a $\G$-action with a unique fixed point.
+We can then let the remaining factors of the torus scale the
+last $n-4$ coordinates on $X\times\A^{n-4}$ independently.
+
+\subsection*{A triple cover}
+
+Keep $B=\CC[x,y,z,u]$. Throughout the appendix we replace
+the polynomials $p,v,w$ of~\eqref{eq:family} and~\eqref{eq:w} by
+\[
+  p=yu+z^3,\qquad v=x^4 z+yp,\qquad
+  w=\frac{x^{12}p-v^3}{y}.
+\]
+The last expression is a polynomial, since
+\begin{equation}\label{eq:w-cubic}
+     w=x^{12}u-p(v^2+x^4zv+x^8z^2).
+\end{equation}
+Set $M=xvw$ and $f=y+M^2$. Take
+\[
+       X=\{t^3=f\}\subset\A^5,\qquad R=B[t]/(t^3-f).
+\]
+The reason for the exponents $3$ and $2$ will emerge when we pass
+to leading forms. There the relation $\tau^3=M^2$ will force every
+homogeneous locally nilpotent derivation to kill all three factors
+of $M$.
+
+Both assertions in~\eqref{eq:cancellation} use the identity
+\begin{equation}\label{eq:local-cubic}
+          B_x=\CC[x^{\pm1},v,w][y].
+\end{equation}
+Indeed, after inverting $x$ we recover $p=(yw+v^3)/x^{12}$,
+then $z=(v-yp)/x^4$, and finally $u$ from~\eqref{eq:w-cubic}.
+As for the double cover, this also proves the algebraic
+independence of $x,y,v,w$.
+
+\subsection*{What the extra variable does}
+
+We shall show that $f$ becomes a coordinate in $B[s]$. This is a
+special case of \cite[Proposition~3.5(ii)]{Lin}. A direct proof
+explains the role of the product $xvw$.
+
+\Needspace{10\baselineskip}
+In the presentation~\eqref{eq:local-cubic}, take the derivation
+$D_0=x^{16}\partial/\partial y$ with $x,v,w$ held fixed.
+The factor $x^{16}$ clears the denominators. Differentiating
+$yw+v^3=x^{12}p$, $v=x^4z+yp$ and $p=yu+z^3$ in turn gives
+\[
+ D_0 p=x^4w,\qquad
+ D_0 z=-x^{12}p-yw,\qquad
+ D_0 u=3z^2w-x^4p^2(3x^4z+yp).
+\]
+We used~\eqref{eq:w-cubic} in the last equality.
+Thus $D_0$ preserves $B$ and is locally nilpotent there.
+Since $D_0M=0$, we have $D_0 f=x^{16}$. Extend $D_0$ to $B[s]$
+by setting $D_0s=0$. The automorphism $\exp(sD_0)$ takes $f$ to
+\[
+                   a=f+x^{16}s.
+\]
+The exponential series terminates on each element, and
+$\exp(-sD_0)$ gives the inverse. It therefore suffices to show
+that $a$ is a coordinate.
+
+Put $K=\CC[x,z,u]$ and write $f=g(y)$ with $g\in K[y]$.
+Modulo $x^{16}$ the substitution $y\mapsto g(y)$ is invertible.
+Indeed, $g(y)\equiv y\pmod x$, so the difference between the
+substitution operator and the identity sends $(x^i)$ into
+$(x^{i+1})$. Modulo $x^{16}$ this difference is nilpotent, and
+a finite geometric sum gives the inverse operator. Choose
+$G\in K[y]$ representing the image of $y$ under this inverse.
+Then
+\[
+       G(g(y))\equiv y\pmod{x^{16}},\qquad
+       g(G(y))\equiv y\pmod{x^{16}}.
+\]
+The first congruence lets us put $b=(y-G(a))/x^{16}$ in $K[y,s]$.
+To reverse the substitution, write
+\[
+      y=G(a)+x^{16}b,\qquad
+      s=\frac{a-g(G(a)+x^{16}b)}{x^{16}}.
+\]
+By the second congruence the numerator in the expression for $s$
+is divisible by $x^{16}$ already in $K[a,b]$. Thus $K[y,s]=K[a,b]$,
+so $a$ is a coordinate of $B[s]$. Applying $\exp(-sD_0)$ shows
+that $f$ is a coordinate as well.
+
+Write $B[s]=\CC[f,b_1,b_2,b_3,b_4]$. Eliminating $f$ gives
+\[
+ R[s]=B[s,t]/(t^3-f)\simeq\CC[t,b_1,b_2,b_3,b_4],
+\]
+which proves the first assertion in~\eqref{eq:cancellation}.
+
+\subsection*{Why the line cannot be cancelled}
+
+We now show that $R$ is not a polynomial ring. As in
+Section~\ref{sec:obstruction}, we shall find a proper subalgebra
+containing the kernels of all nonzero locally nilpotent derivations
+of $R$. We want $M^2$ to outweigh $y$, and we want $t$ to be the
+only variable whose weight is not divisible by three. The following
+table gives suitable weights and the resulting weights of $p,v,w,M$.
+\[
+\begin{array}{c@{\qquad}rrrrr@{\qquad}rrrr}
+     &x&y&z&u&t&p&v&w&M\\
+\midrule
+ \wt &-15&-108&24&180&-34&72&-36&0&-51
+\end{array}
+\]
+
+Each element of $R$ has a unique expression $b_0+b_1t+b_2t^2$
+with coefficients in $B$. Reduction to this form by replacing
+$t^3$ with $M^2+y$ never increases weight, since
+\[
+       3\wt(t)=2\wt(M)=-102>-108=\wt(y).
+\]
+Thus the degree of a nonzero element is the largest weight of
+a monomial in its reduced expression. Putting $\tau=\widehat t$
+gives
+\begin{equation}\label{eq:graded}
+            \gr R=C=B[\tau]/(\tau^3-M^2).
+\end{equation}
+Indeed, in leading forms the reduction replaces $t^3$ by $M^2$.
+There are no further relations, since in each degree the reduced
+monomials with exponents $0,1,2$ of $t$ are linearly independent
+modulo terms of lower degree.
+
+The ring $C$ is a domain. At $x=0$ we have $v=yp$ and $w=-y^2p^3$,
+so $x$ divides $M$ exactly once. Hence $M^2$ cannot be a cube in
+the fraction field of $B$. The cubic $\tau^3-M^2$ has no root in
+that field and is therefore irreducible over it.
+
+\begin{lemma}\label{lem:cubic}
+Every nonzero homogeneous locally nilpotent derivation $E$ of $C$
+has kernel
+\[
+                 \ker E=\CC[x,v,w,\tau].
+\]
+\end{lemma}
+
+\begin{proof}
+We first show that $E(\tau)=0$. Let $h$ be the degree of $E$.
+In the decomposition
+\[
+                       C=B\oplus\tau B\oplus\tau^2B
+\]
+the three summands have distinct degrees modulo three, since
+$\wt(\tau)=-34\equiv 2\pmod 3$ and all degrees in $B$ are
+multiples of three. Choose $i\in\{0,1,2\}$ with $2i\equiv h\pmod 3$.
+Then $E(B)\subseteq\tau^i B$. If $i=0$ or $i=1$, the same argument
+gives $E(\tau)\in\tau^{i+1}B$. Thus $\tau$ divides $E(\tau)$,
+which forces $E(\tau)=0$.
+
+Suppose $i=2$ and $E(\tau)\ne 0$. Using the order $\nu_E$ from
+Section~\ref{sec:obstruction}, put $a=\nu_E(\tau)>0$.
+The relation $\tau^3=M^2$ gives $\nu_E(M)=3a/2$, so $E(M)\ne 0$.
+But $M\in B$, whence $E(M)\in\tau^2B$. This gives the impossible
+inequality
+\[
+           \tfrac32a-1=\nu_E(E(M))\ge 2a .
+\]
+Thus $\tau\in\ker E$. The kernel now contains $M^2$ and all
+three factors $x,v,w$ of $M$.
+
+Invert $x$. By~\eqref{eq:local-cubic} and~\eqref{eq:graded},
+\[
+ C_x=\bigl(\CC[x^{\pm1},v,w,\tau]/(\tau^3-(xvw)^2)\bigr)[y].
+\]
+The extension of $E$ to $C_x$ kills the coefficient ring. Since
+$E$ is nonzero, we must have $E(y)\ne 0$. On polynomials in $y$
+the derivation acts as $E(y)\,\partial/\partial y$, so its kernel
+in $C_x$ is exactly the coefficient ring.
+
+The expansion in $1,\tau,\tau^2$ remains unique after localization.
+Thus to pass back from $C_x$ to $C$ it suffices to prove
+\[
+             B\cap\CC[x^{\pm1},v,w]=\CC[x,v,w].
+\]
+At $x=0$ the identities $v=yp$ and $w=-y^2p^3$ give
+$p=-w/v^2$ and $y=v/p$ in the fraction field. Since $y,p$ are
+algebraically independent, the images of $v,w$ are independent
+as well. If a Laurent polynomial in the intersection contained
+negative powers of $x$, we could multiply it by the least power
+of $x$ clearing the denominator and set $x=0$. The result would
+be a nonzero polynomial relation between these two images.
+\end{proof}
+
+All four generators of the kernel in Lemma~\ref{lem:cubic} have
+nonpositive weight. By Lemma~\ref{lem:leading} the kernel of each
+nonzero locally nilpotent derivation of $R$ lies in $R_{\le 0}$.
+This subalgebra misses $z$, of weight $24$. In a polynomial ring
+in four variables the kernels of the partial derivatives alone
+generate the entire ring. Thus $X\not\simeq\A^4$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixed}]
+Let $\G$ act on $X$ with weights
+\[
+           (21,150,-33,-249,50)
+           \quad\text{on}\quad (x,y,z,u,t).
+\]
+Then $p,v,w,M$ have weights $-99,51,3,75$, respectively, so each
+term of $t^3=y+M^2$ has weight $150$. All five coordinates have
+nonzero weights. Hence the origin is the only fixed point.
+On $xt\ne 0$ the stabilizer is trivial because $\gcd(21,50)=1$.
+
+For $n\ge 5$, equation~\eqref{eq:cancellation} gives
+$X\times\A^{n-4}\simeq\A^n$. Extend the action on $X$ by scaling
+the $n-4$ lines independently. The resulting torus action is
+effective, has complexity three and has a unique fixed point.
+The subtorus that scales the lines fixes precisely $X\times\{0\}$.
+\end{proof}
+
+\begingroup
+\small
+\phantomsection
+\addcontentsline{toc}{section}{\refname}
+\begin{thebibliography}{9}
+
+\bibitem{KKMLR}
+S.~Kaliman, M.~Koras, L.~Makar-Limanov, P.~Russell.
+\href{https://doi.org/10.1090/S1079-6762-97-00025-5}%
+{\emph{$\CC^*$-actions on $\CC^3$ are linearizable}}.
+Electron. Res. Announc. Amer. Math. Soc. \textbf{3} (1997), 63--71.
+
+\bibitem{LP}
+A.~Liendo, C.~Petitjean.
+\href{https://doi.org/10.1016/j.jpaa.2025.107911}%
+{\emph{Codimension two torus actions on the affine space}}.
+J. Pure Appl. Algebra \textbf{229} (2025), no.~5, 107911.
+\href{https://arxiv.org/abs/2411.14645}{arXiv:2411.14645}.
+
+\bibitem{Lin}
+Mou Lin.
+\emph{Étale Nontrivial $\A^2$-Fibrations over the Affine Plane}.
+\href{https://hexagonmath.org/2612.06614v2}{Hexagon 2612.06614v2},
+23~December~2026.
+
+\bibitem{Cancellation}
+OpenAI.
+\href{https://github.com/openai/math/tree/main/preprints/An-explicit-failure-of-complex-affine-space-cancellation-September-23-2026}%
+{\emph{An explicit failure of complex affine-space cancellation}}.
+Preprint, 23~September~2026.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}
