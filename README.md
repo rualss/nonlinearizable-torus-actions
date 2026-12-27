@@ -2,6 +2,22 @@
 
 Which torus actions on complex affine space become linear in polynomial coordinates? Write $\mathbb{G}_m$ for the multiplicative group. Complexity is the codimension of a general orbit.
 
+## [Two stabilizations of the Russell cubic](paper/koras-russell/DoubleCylinder.md)
+
+For the Russell cubic $X=\{x+x^2y+z^2+t^3=0\}$ over $\mathbb C$, the [Lean theorem](KorasRussell/Stabilization/Family.lean#L77) proves
+
+$$
+X\times\mathbb A^2\simeq\mathbb A^5.
+$$
+
+More generally, put $R_{q,d}=K[t,x,y,z]/(x+x^dy+z^2+t^q)$ over a field of characteristic zero. For every odd $q\ge1$ there is an [isomorphism over the parameter line](KorasRussell/Stabilization/Family.lean#L36)
+
+$$
+R_{1,2}[u,v]\simeq R_{q,2}[u,v]
+$$
+
+carrying $x,y,z$ to their namesakes modulo $t$, independently of $u,v$. For [every $d\ge2$](KorasRussell/Stabilization/Family.lean#L71), $R_{q,d}[u,v]$ is a polynomial algebra in five variables over $K$. When $q\ge3$ is odd, the [least number of stabilizations](KorasRussell/Stabilization/Family.lean#L117) is independent of $d$ and belongs to $\{1,2\}$. Whether $X\times\mathbb A^1\simeq\mathbb A^4$ remains open.
+
 ## [Koras–Russell cylinders and polynomial covers](paper/koras-russell/)
 
 Write $R_d=K[x,y,z,t]/(x+x^d y+z^p+t^q)$. The new [Lean library](KorasRussell.lean) proves the following results.
@@ -23,7 +39,7 @@ $$
 
 If $A^{[n]}=C^{[n]}$ with $u,v\in C$, there is an [isomorphism of bases preserving both marks](KorasRussell/RelativeCancellation/MonomialResidue.lean#L28). This holds for every finite $n$. The [general polynomial pair](paper/koras-russell/PolynomialPair.md) has a separate theorem on the open chart where $F(u)v$ is invertible.
 
-The [proof guide and verification matrix](paper/koras-russell/) also cover [vertical components and generic units](paper/koras-russell/Splitting.md), [quadratic discriminants](paper/koras-russell/Discriminant.md), [direction schemes](paper/koras-russell/Directions.md) and [finite-order gluing](paper/koras-russell/Gluing.md). Cylinder comparison by itself does not establish polynomiality of the Russell cubic after stabilization.
+The [proof guide and verification matrix](paper/koras-russell/) also cover [vertical components and generic units](paper/koras-russell/Splitting.md), [quadratic discriminants](paper/koras-russell/Discriminant.md), [direction schemes](paper/koras-russell/Directions.md) and [finite-order gluing](paper/koras-russell/Gluing.md).
 
 ## [Nonlinearizable torus actions of complexity two on affine space](paper/complexity-two/torus.pdf)
 
@@ -66,8 +82,8 @@ Both releases used Lean in default and paranoid modes, con-ron and con-leche. Th
 
 ## Reproducing the checks
 
-[Lean 4.37.1](lean-toolchain) and [Mathlib](lake-manifest.json), the [sole direct dependency](lakefile.toml), are pinned. Both projects pass `--trust=0 -DwarningAsError=true`. The indexed proof exports use only `propext`, `Quot.sound` and `Classical.choice`. The proofs use no `sorry`, `admit` or `native_decide`. Matching Lean statements to the papers requires mathematical review.
+[Lean 4.37.1](lean-toolchain) and [Mathlib](lake-manifest.json), the [sole direct dependency](lakefile.toml), are pinned. All three proof libraries pass `--trust=0 -DwarningAsError=true`. The indexed proof exports use only `propext`, `Quot.sound` and `Classical.choice`. The proofs use no `sorry`, `admit` or `native_decide`. Matching Lean statements to the papers requires mathematical review.
 
-- **Koras–Russell.** Run `python3 verification/koras-russell.py` or add `--kernels` on Linux with Bubblewrap. The [recorded sandboxed replay](verification/reports/koras-russell/indexed.json) covers all 2,481 compiled constants and their dependencies.
+- **Koras–Russell.** Run `python3 verification/koras-russell.py` or add `--kernels` on Linux with Bubblewrap. The [recorded sandboxed replay](verification/reports/koras-russell/indexed.json) covers all 3,588 compiled constants and their dependencies.
 - **Complexity two.** With Elan, run `bash verification/complexity-two.sh` for a clean build and axiom audit. Add `--kernels` on Linux with Bubblewrap for independent replay.
 - **Complexity three.** The recorded checks ran on Linux with Bubblewrap. Run `sh verification/verify.sh` for the stable release or `sh verification/verify.sh --rc` for the release candidate. The [per-file check](verification/elaborate.sh) runs after `lake build Torus Challenge`.

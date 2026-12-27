@@ -352,8 +352,9 @@ $$
 $$
 
 coincide for all $d\ge2$ and exclude zero. The [statement and proof](../../KorasRussell/Cylinders/Bases/Nonpolynomial.lean#L97)
-also apply if the set is empty. Existence of a positive stabilization is
-a further assertion.
+also apply if the set is empty. For $p=2$ and odd $q\ge3$ the
+[double-cylinder theorem](DoubleCylinder.md) places $2$ in the set.
+In this case its common minimum is either $1$ or $2$.
 
 In fact every isomorphism of bases takes $x$ to a nonzero scalar
 multiple of $x$. In §9 the restrictions in both directions take $x$

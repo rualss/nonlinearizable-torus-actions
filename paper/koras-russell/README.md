@@ -4,6 +4,16 @@ Let $R_{p,q,d}=K[x,y,z,t]/(x+x^dy+z^p+t^q)$ and write $R^{[m]}$ for a polynomial
 
 ## Theorems and proofs
 
+**[Two stabilizations](DoubleCylinder.md).** For a field of characteristic zero and $q\ge1$ odd there is a $K[t]$-algebra isomorphism
+
+$$
+R_{2,1,2}^{[2]}\simeq R_{2,q,2}^{[2]}
+$$
+
+preserving the three functions $x,y,z$ modulo $t$ in the full double cylinder. The proof uses a quadric chart over the punctured line, two successive perturbations of its coordinates, polynomial approximation and finite-order gluing. The source is polynomial over $K$ by elimination of $t$. In particular, over the complex numbers the Russell cubic times the affine plane is affine five-space.
+
+For every $d\ge2$, $R_{2,q,d}^{[2]}$ is polynomial over $K$. When $q\ge3$ is odd there is a number $s_q\in\{1,2\}$ such that $R_{2,q,d}^{[m]}\simeq K^{[m+3]}$ if and only if $m\ge s_q$, for every $d\ge2$. The proof uses the following comparison of modifications.
+
 **Cylinders over the line.** Over any field of characteristic zero, for $p,q>0$ and $d,e\ge 2$,
 
 $$
@@ -53,6 +63,9 @@ For $K$ algebraically closed of characteristic zero, $F(U)=U$ and $G(X,0)=X^{r-1
 |---|---|
 | Cycle 6, *Cylinders over Koras–Russell threefolds of the first kind*, Theorem G, cylinder assertion, §§20–23 | [Equivalence and marked coordinate](../../KorasRussell/Cylinders/Equivalence.lean#L120), [line-algebra version](../../KorasRussell/Cylinders/Stabilization.lean#L96) |
 | Cycle 7, *Two stabilizations of the Russell cubic*, §1, elimination for exponent one | [Equivalence and the value of the parameter](../../KorasRussell/Stabilization/Elimination.lean#L26) |
+| Cycle 7, §§1–4, 18–21, Theorem 1 | [Marked isomorphism](../../KorasRussell/Stabilization/Family.lean#L26), [over the line](../../KorasRussell/Stabilization/Family.lean#L36), [punctured comparison](../../KorasRussell/Stabilization/Family.lean#L47), [Russell cubic](../../KorasRussell/Stabilization/Family.lean#L77) |
+| Cycle 7, §§5–18, two perturbations | [Input density](../../KorasRussell/Transport/InputDensity.lean#L95), [quartic](../../KorasRussell/Transport/Quartic.lean#L24), [output density](../../KorasRussell/Transport/OutputDensity.lean#L59), [prediction](../../KorasRussell/Transport/Predictor.lean#L74), [transition](../../KorasRussell/Transport/Transition.lean#L43) |
+| Cycle 7, §§22–26, all modification exponents | [Two stabilizations](../../KorasRussell/Stabilization/Family.lean#L71), [higher levels](../../KorasRussell/Stabilization/Family.lean#L82), [common threshold](../../KorasRussell/Stabilization/Family.lean#L117) |
 | Cycle 7, §§22–23 and §26, comparison at positive levels | [Extension by free variables](../../KorasRussell/Cylinders/Stabilization.lean#L88), [equality of levels](../../KorasRussell/Cylinders/Stabilization.lean#L113) |
 | Cycle 10, *Polynomial covers and verticality of the singular locus*, §2, Theorem 2 | [Explicit equation](../../KorasRussell/CyclicCovers/Factorial.lean#L50), [base change](../../KorasRussell/CyclicCovers/BaseChange.lean#L100), [intrinsic theorem](../../KorasRussell/CyclicCovers/Intrinsic.lean#L108), [open chart](../../KorasRussell/CyclicCovers/OpenSet.lean#L38) |
 | Cycle 7, §24, and cycle 9, *A common pair, bracket rank and speed factors*, §3, derivation tools | [Slice criterion](../../KorasRussell/Derivations/Slice.lean#L106), [local slice](../../KorasRussell/Derivations/LocalSlice.lean#L71), [factorial closure](../../KorasRussell/Derivations/Flow.lean#L209) |
@@ -70,7 +83,7 @@ For $K$ algebraically closed of characteristic zero, $F(U)=U$ and $G(X,0)=X^{r-1
 | Cycles 7, 9 and 10, common-pair arguments on the open chart | [Relative line](../../KorasRussell/RelativeCancellation/Line.lean#L90), [polynomial identity](../../KorasRussell/RelativeCancellation/PolynomialPair.lean#L37), [open cancellation](../../KorasRussell/RelativeCancellation/OpenCancellation.lean#L63) |
 | Common-pair reconstruction for $F(U)=U$ and monomial residue | [Homogeneous case](../../KorasRussell/RelativeCancellation/Homogeneous.lean#L25), [monomial residue](../../KorasRussell/RelativeCancellation/MonomialResidue.lean#L28), [Freudenburg pair](../../KorasRussell/RelativeCancellation/Freudenburg.lean#L20) |
 
-The two modifications of the equation play different roles. Cylinder comparison changes $d$ and fixes $x$. Elimination uses $q=1$ and sends $t$ to $-x-x^d y-z^p$. It does not change $q$.
+Cylinder comparison changes $d$ and fixes $x$. Double-cylinder comparison changes the odd exponent $q$ and fixes $t$ when $p=d=2$. Elimination at $q=1$ sends $t$ to $-x-x^d y-z^p$.
 
 ## Verification
 
@@ -93,11 +106,11 @@ The script fetches the pinned Mathlib cache and checks package revisions. With a
 
 | Check | Recorded outcome |
 |---|---|
-| Lean 4.37.1, strict elaboration in a temporary module tree | [213 solution modules, 28 reference modules and three earlier dependencies](../../verification/reports/koras-russell/summary.json), plus the presentation tests |
-| Editor index and compiled constants | [1,662 indexed names, 2,481 constants](../../verification/reports/koras-russell/modules.tsv) including generated and private declarations |
-| Axioms | [1,469 public queries](../../verification/reports/koras-russell/axioms.txt) and [the entire export](../../verification/reports/koras-russell/audit.txt) use only `propext`, `Classical.choice`, `Quot.sound` |
-| Lake Comparator | [75 statements accepted](../../verification/reports/koras-russell/comparator.json) |
-| Indexed replay, including 48,072 declarations with dependencies | [Six checks accepted](../../verification/reports/koras-russell/indexed.json) on Linux with Bubblewrap |
+| Lean 4.37.1, strict elaboration in a temporary module tree | [275 solution modules, 29 reference modules and three earlier dependencies](../../verification/reports/koras-russell/summary.json), plus the presentation tests |
+| Editor index and compiled constants | [2,285 indexed names, 3,588 constants](../../verification/reports/koras-russell/modules.tsv) including generated and private declarations |
+| Axioms | [2,092 public queries](../../verification/reports/koras-russell/axioms.txt) and [the entire export](../../verification/reports/koras-russell/audit.txt) use only `propext`, `Classical.choice`, `Quot.sound` |
+| Lake Comparator | [83 statements accepted](../../verification/reports/koras-russell/comparator.json) |
+| Indexed replay, including 50,007 declarations with dependencies | [Six checks accepted](../../verification/reports/koras-russell/indexed.json) on Linux with Bubblewrap |
 
 The [Atlas Lean source and attribution](Gluing.md#a-basis-of-the-integral-lattice) accompany the Quillen–Suslin proof used in the lattice argument.
 
@@ -107,10 +120,10 @@ The six checks use Lean in default and paranoid modes, lean4lean, Nanoda, con-ro
 
 The present results leave the following questions for separate arguments.
 
-- Polynomiality after one or two stabilizations for $p=2$ and odd $q\ge3$.
+- Polynomiality after one stabilization for $p=2$ and odd $q\ge3$.
 - Cylinder classification with a general perturbation $xQ(x,z,t)$.
 - Transport to affine space of the complexity-two actions in dimensions five through seven.
 - Global reconstruction for arbitrary $F,G$ under the same common-pair hypotheses.
 - The general scalar-polynomial obstruction, the higher total-degree bounds and the separate degree obstruction on Model III.
 
-A polynomial presentation after two stabilizations would leave the one-stabilization question open. A relative reconstruction theorem would require its stated invariants.
+The double-cylinder theorem gives no cancellation of a free variable. The relative results require the stated common invariants.
