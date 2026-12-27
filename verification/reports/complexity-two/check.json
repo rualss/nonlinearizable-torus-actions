@@ -1,0 +1,42 @@
+{"version": "0.1.0",
+ "sandboxed": false,
+ "report":
+ {"resolve_dependencies":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "kernel_reports":
+  {"nanoda":
+   {"output":
+    {"proc":
+     {"stdout": "Skipped exported but unpermitted axioms [\"sorryAx\"]\n",
+      "stderr": ""}},
+    "judgement": "success"},
+   "lean4lean":
+   {"output":
+    {"proc":
+     {"stdout":
+      "[anonymous]:thmDecl Polynomial.iterate_derivative_comp_one_sub_X: lean4lean took 9178\n[anonymous]:thmDecl Polynomial.iterate_derivative_derivative_mul_X: lean4lean took 9177\n[anonymous]:thmDecl Polynomial.iterate_derivative_map: lean4lean took 8279\nchecked 325919 declarations\n",
+      "stderr": ""}},
+    "judgement": "success"},
+   "con-ron":
+   {"output":
+    {"proc":
+     {"stdout": "con-ron: accepted 325922 declarations (--verified)\n",
+      "stderr": ""}},
+    "judgement": "success"},
+   "con-leche":
+   {"output":
+    {"proc":
+     {"stdout": "con-leche: accepted 325922 declarations (--verified)\n",
+      "stderr":
+      "con-leche: stats: phases: parse 0.9s (index 0.0s), check 5.9s\ncon-leche: stats: check pool: 5.906s wall, 18 workers, 325922 records, busy 105.843s (99.5%); tail 0.014s after the last start, 18 busy then, 0.018s worker-time in it (6.9%)\n"}},
+    "judgement": "success"},
+   "Lean paranoid":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+   "Lean default":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"}},
+  "check_axioms":
+  {"output":
+   {"str": {"string": "Uses axioms: propext, Classical.choice, Quot.sound"}},
+   "judgement": "success"},
+  "build_report": {"output": {"str": {"string": ""}}, "judgement": "skipped"}},
+ "judgement": "accepted"}

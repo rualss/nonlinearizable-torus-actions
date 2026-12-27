@@ -1,0 +1,39 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T1,T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,russian]{babel}
+\usepackage{amsmath,amssymb,amsthm,tempora,newtxmath,microtype,booktabs,xcolor}
+\usepackage[left=24mm,right=24mm,top=23mm,bottom=22mm,headheight=16pt,headsep=13pt]{geometry}
+\usepackage{fancyhdr,titlesec}
+\definecolor{ink}{HTML}{182936}
+\definecolor{accent}{HTML}{005F73}
+\definecolor{muted}{HTML}{415A6B}
+\usepackage[unicode,colorlinks=true,urlcolor=accent,linkcolor=accent]{hyperref}
+\hypersetup{pdftitle={\DocTitle},pdflang={ru-RU}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}Действия торов сложности два}
+\fancyhead[R]{\small\color{accent}\nouppercase{\leftmark}}
+\fancyfoot[L]{\small\color{muted}Исследовательская рукопись \enspace / \enspace 27 декабря 2026 г.}
+\fancyfoot[R]{\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\color{accent}\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{11pt}{5pt}
+\renewcommand{\sectionmark}[1]{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.18}
+\raggedbottom
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\A}{\mathbb A}
+\newcommand{\ML}{\operatorname{ML}}
+\newcommand{\LND}{\operatorname{LND}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\lead}[1]{\textbf{\color{accent}#1}}
+\newcommand{\pagetitle}[1]{{\fontsize{18}{22}\selectfont\bfseries #1\par}\vspace{2pt}}
+\newcommand{\note}[1]{\vfill{\small\raggedright\color{muted}\hrule\smallskip #1\par}}
+\newcommand{\PP}{\mathbb P}

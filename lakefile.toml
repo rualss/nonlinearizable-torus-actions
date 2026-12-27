@@ -12,3 +12,6 @@ name = "Torus"
 
 [[lean_lib]]
 name = "Challenge"
+
+[[lean_lib]]
+name = "ComplexityTwo"

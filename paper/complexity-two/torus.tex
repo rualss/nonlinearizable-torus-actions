@@ -1,0 +1,1795 @@
+% !TeX program = pdflatex
+% Build with latexmk -pdf torus.tex
+\documentclass[12pt,a4paper,twoside]{article}
+
+\ifdefined\pdfinfoomitdate
+  \pdfinfoomitdate=1
+  \pdftrailerid{}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,booktabs}
+\usepackage[hmargin=31mm,vmargin=28mm,headheight=15pt,headsep=13pt]{geometry}
+\usepackage{fancyhdr,titlesec,needspace}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{174C66}
+\usepackage[unicode,bookmarksnumbered,colorlinks,allcolors=ink]{hyperref}
+\hypersetup{
+  pdftitle={Nonlinearizable torus actions of complexity two on affine space},
+  pdfsubject={Stable polynomiality, unimodular rows, and fixed loci of finite subgroups},
+  pdflang={en-US}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[RE]{\small\itshape Nonlinearizable torus actions of complexity two}
+\fancyhead[LO]{\small\itshape\nouppercase{\rightmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{#1}}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.55em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2.6ex plus .6ex minus .4ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .4ex minus .2ex}{.75ex}
+\setlength{\parindent}{1.45em}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\G}{\mathbb{G}_m}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\wt}{wt}
+% Preserve the large delimiters and operators when copying formulas.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{parenleftbigg}{0028}
+  \pdfglyphtounicode{parenrightbigg}{0029}
+  \pdfglyphtounicode{parenleftBigg}{0028}
+  \pdfglyphtounicode{parenrightBigg}{0029}
+  \pdfglyphtounicode{hatwide}{0302}
+  \pdfglyphtounicode{hat4}{0302}
+  \pdfglyphtounicode{tildewide}{0303}
+  \pdfglyphtounicode{summationtext.1}{2211}
+  \pdfglyphtounicode{intersectiontext.1}{22C2}
+  \pdfglyphtounicode{summationdisplay.1}{2211}
+  \pdfglyphtounicode{productdisplay.1}{220F}
+\fi
+
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Id}{\operatorname{id}}
+\newcommand{\ord}{\operatorname{ord}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  \LARGE\bfseries
+  Nonlinearizable torus actions\\[.14em]
+  of complexity two on affine space
+\end{center}
+
+\begin{quotation}
+\small\noindent
+\textbf{Abstract.}
+For each $n\ge8$ we construct infinitely many pairwise nonconjugate
+$(n-2)$-dimensional tori in the polynomial automorphism group of
+complex affine $n$-space. Each torus has a unique fixed point and
+contains a finite cyclic subgroup with disconnected fixed locus.
+The construction rests on an isomorphism $M\times\A^4\simeq\A^8$
+for a family of smooth affine fourfolds $M$. We compare two
+unimodular rows over a localized completion, approximate the
+resulting change of matrix and extend an isomorphism across a
+special fiber. We also obtain polynomial retractions and inequivalent
+hypersurface embeddings. With three auxiliary variables we construct
+an isomorphism over the punctured line and prove obstructions to
+extending it by certain matrix operations.
+\end{quotation}
+
+\section{The linearization problem}\label{sec:1}
+
+The fixed points of a subgroup of a linear group form a vector
+subspace. Can a finite subgroup of a torus acting on affine space
+have a disconnected fixed locus, even when the torus itself fixes
+just one point? We give such examples in complexity two.
+
+We work over $\CC$ and write $\G$ for the multiplicative group.
+The \emph{complexity} of an action is the codimension of a general
+orbit. An action on $\A^n$ is \emph{linearizable} if a polynomial
+automorphism of $\A^n$ conjugates it to a linear action.
+
+\begin{theorem}\label{res:1}
+For every $n\ge8$ there are effective regular actions of
+$(\CC^*)^{n-2}$ on $\A^n$ that admit no linearization. For each
+such $n$ the images of the tori represent infinitely many conjugacy
+classes in $\operatorname{Aut}(\A^n)$.
+\end{theorem}
+
+Fix relatively prime integers $p,q\ge2$ and an integer $d\ge2$.
+Write $A^{[l]}$ for a polynomial ring in $l$ indeterminates over $A$.
+The main algebraic step is the following result.
+
+\begin{theorem}\label{res:2}
+Let
+\[
+  R=\CC[x,y,w,z,t]/(x+wt^q+yz^p+wyx^d),\qquad M=\Spec R .
+\]
+Then there is an isomorphism of $\CC[x]$-algebras
+\begin{equation}
+  R^{[4]}\simeq B^{[4]},\qquad B=\CC[W,Y,Z,T],\quad
+  x=-WT^q-YZ^p.\label{eq:1}
+\end{equation}
+\end{theorem}
+
+The isomorphism preserves the given function $x$ on the fourfold.
+We begin over $x\ne0$, where both cylinders have a common model
+with an $\SL_2$ factor. How much of the isomorphism must we control
+along $x=0$? We set the four auxiliary variables equal to zero
+and match only the four base coordinates along this section. Two successive changes of scale
+then recover the auxiliary coordinates. The determinant of the
+matrix used in the first step must be one \emph{before} we impose
+the equation of $M$.
+
+Sections~\ref{sec:2} and~\ref{sec:3} deduce Theorem~\ref{res:1} from
+Theorem~\ref{res:2}. Sections~\ref{sec:4}--\ref{sec:12} prove Theorem~\ref{res:2}. The single choice
+$(p,q,d)=(2,3,5)$ suffices for a counterexample in every dimension
+$n\ge8$. Thus the least dimension of a counterexample is at most eight. The argument leaves dimensions four through seven open.
+
+We study the use of three auxiliary variables in
+Sections~\ref{sec:13}--\ref{sec:17}, \ref{sec:21}--\ref{sec:22} and~\ref{sec:25}. Theorems~\ref{res:7}--\ref{res:9} describe
+obstructions to particular changes of matrix. The applications to
+retractions and embeddings in Sections~\ref{sec:18}--\ref{sec:20} and Sections~\ref{sec:23}--\ref{sec:24} use the
+four-variable construction.
+
+\section{A disconnected fixed scheme}\label{sec:2}
+
+The defining polynomial of $M$ is primitive and linear in $y$.
+Indeed, $z^p+wx^d$ is monic in $z$, whereas $x+wt^q$ is independent
+of $z$. Hence $R$ is a domain of dimension four. If $wy=0$, the
+partial derivative with respect to $x$ is one. If $wy\ne0$, the
+vanishing of the partial derivatives with respect to $z,t$ forces
+$z=t=0$. The derivative with respect to $w$ then forces $x=0$,
+and the derivative with respect to $x$ is again one. Thus $M$ is smooth.
+
+Choose two independent vectors $X,W_0$ in a rational vector space.
+Take as character lattice the group generated by the five weights
+\[
+  x:X,\qquad w:W_0,\qquad y:(1-d)X-W_0,\qquad
+ z:(dX+W_0)/p,\qquad t:(X-W_0)/q .
+\]
+The torus acts on points by multiplying the coordinates by the
+corresponding characters. The equation is homogeneous of weight
+$X$. On the open set where all five coordinates are nonzero the
+stabilizer is trivial by the choice of lattice. This set contains
+the point $x=w=z=t=1,\ y=-1$.
+
+The sublattice $\ZZ X+\ZZ W_0$ has index $pq$. The last two
+weights have respective orders $p,q$ modulo this sublattice,
+and these orders are relatively prime. Its annihilator is therefore
+a cyclic subgroup of order $pq$. Its fixed scheme is given by
+\[
+  V(z,t)\subset M,\qquad
+  x(1+wyx^{d-1})=0,\qquad
+  M^{\mu_{pq}}=\A^2\sqcup\G^2.
+\]
+Indeed, $z$ and $t$ belong to the ideal of the fixed scheme
+because the subgroup acts on them through nontrivial characters.
+It acts trivially on the quotient by $(z,t)$. The two factors of
+the remaining equation generate comaximal ideals. On the second
+component $x,w$ are invertible and determine $y$.
+
+Now let $n\ge8$. Scale the $n-4$ factors of $\A^{n-4}$ independently
+and transport the product action on $M\times\A^{n-4}$ to $\A^n$
+by~\eqref{eq:1} and the identity on the remaining factors. The action is
+regular and effective, and its general orbits have dimension
+$n-2$. The cyclic subgroup fixes all the additional coordinates.
+Its fixed scheme is still disconnected, which rules out linearization.
+
+\section{Distinguishing the tori}\label{sec:3}
+
+The full torus fixes only the origin in the product model, since all
+weights are nonzero. The linear part of the equation is $x$, so the
+cotangent space at the origin loses just the weight $X$. Conjugate
+torus images give the same list of weights up to permutation and a
+change of integral basis. Indeed, conjugation identifies the unique
+fixed points and intertwines the representations there.
+
+Every nonzero maximal minor of the weight matrix involves all the
+new coordinates and two of the four old ones. The sum of the
+absolute values of the minors is
+\[
+  (d-1)pq+dq+dp+p+q+d+1 .
+\]
+To see this, compute the six pairwise determinants in the basis
+$X,W_0$ and multiply by the lattice index $pq$. For fixed $p,q$ the
+sum increases strictly with $d$. This proves the nonconjugacy
+assertion of Theorem~\ref{res:1}, even if we allow a change of parametrization
+of the torus. For $(p,q,d)=(2,3,5)$ the weights of $x,y,w,z,t$ can
+be taken to be
+\[
+  (1,0),\quad(-5,-6),\quad(1,6),\quad(3,3),\quad(0,-2).
+\]
+
+\subsection*{Two rows over the punctured line}
+
+We turn to~\eqref{eq:1}. Put
+\[
+  K=\CC[x^{\pm1}],\quad U=t^q+x^dy,\quad V=z^p+x^dw,\quad
+  \delta=x^{d+1},\quad L=1+x^{d-1}wy .
+\]
+The equation of $M$ gives
+\[
+  UV=z^pt^q-\delta,\qquad wt^q+yz^p=-xL .
+\]
+The first identity presents $R_x=R[1/x]$ over $K$ with generators
+$z,t,U,V$, since we recover $y,w$ by dividing by $x^d$.
+Write $\widehat R$ for the $x$-adic completion and put
+$D=\widehat R[1/x]$. We always complete before inverting $x$.
+Since $L\equiv1\bmod x$, the binomial series gives rational powers
+of $L$ with residue one. Thus $L$ is a unit and the second identity
+makes $(z,t)$ a unimodular row over $D$.
+
+We seek a matrix in $\SL_2(R_x)$ whose first row can be brought
+close to $(z,t)$ in $D$ by right multiplication. To make the
+multiplication reversible when its arguments vary independently,
+we shall construct the right factor over a polynomial ring.
+
+\section{Polynomial values in the special linear group}\label{sec:4}
+
+For a commutative $\CC$-algebra $A$, let $N(A)$ consist of all
+values in $A$ of matrices in $\SL_2(\CC[\mathbf X])$, with any
+finite number of indeterminates. We can combine lists of variables
+and take adjugates, so $N(A)$ is a subgroup. It contains the
+elementary matrices.
+
+To see that $N(A)$ is normal, first take a polynomial matrix $P$
+with $P(0)=I$. For a matrix $E$ of independent indeterminates and
+$\Delta=\det E$, form
+\[
+  I+E\,\frac{P(\Delta\mathbf X)-I}{\Delta}
+  \operatorname{adj}E .
+\]
+The entries are polynomials. On $\Delta\ne0$ this is the conjugate
+of $P(\Delta\mathbf X)$ by $E$, so its determinant is identically
+one. Substituting any matrix in $\SL_2(A)$ for $E$ gives the
+desired conjugate. For general $P$, factor off $P(0)$. Every
+constant matrix in $\SL_2(\CC)$ is a product of elementary matrices,
+and each elementary matrix is the value of one with constant term $I$.
+
+Write $[a,b]$ for the class in $\SL_2(A)/N(A)$ of a matrix whose
+first row is $(a,b)$. A unimodular row has a completion by
+Bézout's identity. Two completions differ by left multiplication
+by a lower elementary matrix. We make no commutativity assumption
+on the quotient.
+
+Adding a multiple of either entry to the other preserves the class.
+So does multiplying either entry by the square of a unit. For the
+latter operation, multiply on the left and right by suitable diagonal
+matrices $\operatorname{diag}(u,u^{-1})$. To factor these into elementary
+matrices, compare the next identity with its value at $u=1$.
+\[
+  E_{12}(u) E_{21}(-u^{-1})E_{12}(u)
+  =\begin{pmatrix}0&u\\-u^{-1}&0\end{pmatrix}.
+\]
+We can change signs since
+$\mathrm i^2=-1$, and we can interchange entries. If
+$ac\equiv1\bmod b$, then $[c,b]=[a,b]^{-1}$. Invert a completion
+with lower right entry $c$ and change the sign of the second entry.
+
+\section{Polynomial paths and powers}\label{sec:5}
+
+Let $G=\bigl(\begin{smallmatrix}a&b\\ c&d_0\end{smallmatrix}\bigr)$
+be the universal matrix over $S=\CC[a,b,c,d_0]/(ad_0-bc-1)$.
+The endpoints of any unimodular row over $S[s]$ have the same class
+over $S$. To prove this, complete the row to $H(s)$ and write
+\[
+ H(s)H(0)^{-1}=I+\sum_{j>0}s^j C_j .
+\]
+Lift the $C_j$ to polynomials in four independent variables. Set $\Delta=ad_0-bc$. Replace $(c,d_0)$ by
+$(c,d_0)/\Delta$ and set $s=\Delta^m$. Since every $j$ is positive,
+a sufficiently large $m$ clears all denominators. On $\Delta\ne0$
+the determinant is one, hence it is one identically. Specialization
+at $\Delta=1$ gives $H(1)H(0)^{-1}$ as a polynomial value.
+
+For $j\ge1$ put $S_j=\sum_{i=0}^{j-1}(ad_0)^i$ and
+\[
+  Q_j=\begin{pmatrix}a^j&b\\c S_j&d_0^j\end{pmatrix}.
+\]
+Since $bc=ad_0-1$, we have $\det Q_j=1$. The first row of
+$Q_{j+1}Q_j^{-1}$ is
+\[
+  \big(a-(1-a)bcS_j,\ a^j b(1-a)\big).
+\]
+Replace $1-a$ by $1-sa$ in both entries and go from $s=1$ to $s=0$.
+In any residue field, the first entry is one if $a=0$ and is a
+unit if $b=0$ or $sa=1$. Next replace $S_j$ in the first entry by
+$1+s(S_j-1)$ and again go from one to zero. The same tests at
+$a=0$ and $b=0$ apply. Neither row vanishes modulo any maximal
+ideal of $S[s]$, so both paths are unimodular.
+
+In the resulting row $(a-bc,a^j b)$ subtract the first entry
+times $b\sum_{i=0}^{j-1}a^{j-1-i}(bc)^i$ from the second. This gives
+$b^{j+1}c^j$. The path $(a-sbc,b^{j+1}c^j)$ is unimodular because
+$ad_0=1$ whenever $bc=0$. At $s=0$ the second entry is congruent to
+$(-1)^j b$ modulo the first. Thus $Q_{j+1}Q_j^{-1}$ has the class
+of $G$. Induction from $Q_1=G$, interchange of entries and
+specialization of the universal matrix give
+\begin{equation}
+  [a^j,b]=[a,b]^j=[a,b^j].\label{eq:2}
+\end{equation}
+
+\section{Comparing the rows in the localized completion}\label{sec:6}
+
+Choose $i,j>0$ with $qi-pj=1$ and put
+\[
+  m=z^it^j,\quad r=\delta^{i+j+1},\quad
+ \kappa=r^q\delta^j,\quad \tau=r^p\delta^i,\quad \rho=\kappa^{-1}.
+\]
+Then $m^q=z(\delta+UV)^j$ and $tm^p=(\delta+UV)^i$.
+The row $(rm,\rho U)$ is unimodular already over $R_x$, since
+$t(rm)^p\equiv\tau\bmod U$ and $\tau$ is a unit.
+In the quotient group over $D$ write $g=[rm,\rho U]$ and $h=[z,t]$.
+By~\eqref{eq:2} we have
+\[
+  \begin{split}
+     g^q&=[\kappa z,\rho U]=[z,U]=[z,t^q/L]=h^q,\\
+     g^p&=[\tau^{-1}t,\rho U]^{-1}
+  =[\tau^{-1}t,-z^p/(\rho\delta L)]=h^p .
+ \end{split}
+\]
+For the first line reduce the first entry modulo $U$ and use a
+diagonal matrix. The equality $wU=-x-yz^p$ gives $U=t^q/L$
+modulo $z$. More explicitly,
+\[
+ UL-t^q=-x^{d-1}y^2z^p,\qquad
+ Uz^p+\delta L=t^q(z^p-x^dw).
+\]
+Since $L$ is a square in $D$, the factor $1/L$ does not affect the
+class. For the second line invert the first entry modulo the second,
+then invert the second entry modulo the first, using
+$Uz^p=-\delta L\bmod t$. The product of the multipliers of $t$ and
+$z^p$ is $-r^{q-p}\delta^{j-i-1}/L$. The exponent of $\delta$ has
+the parity of $(q-p+1)(i+j+1)$. This is even if $p,q$ have opposite
+parities. If both are odd, $qi-pj=1$ makes $i+j$ odd. Thus the
+product is a square. A diagonal matrix and a square rescaling
+remove the multipliers. Interchanging the entries gives $h^p$.
+Consequently $g=(g^q)^i(g^p)^{-j}=h$.
+
+Put $Z_*=zL^{-1/p}$ and $T_*=tL^{-1/q}$. Each multiplier is again
+a square, so $[Z_*,T_*]=h$. Take
+\[
+  G_*=\begin{pmatrix}
+ Z_*&T_*\\
+ wT_*^{q-1}/x+yZ_*&-yZ_*^{p-1}/x+yT_*
+ \end{pmatrix}.
+\]
+Its determinant is one because $wT_*^q+yZ_*^p=-x$. For every
+completion $G_0$ of $(rm,\rho U)$ we have proved
+$G_0^{-1}G_*\in N(D)$.
+
+\section{Approximation in independent variables}\label{sec:7}
+
+Fix such a $G_0$ over $R_x$. By definition of $N(D)$ we can write
+$G_0^{-1}G_*=P(\mathbf b)$ for a single polynomial matrix $P$ of
+determinant identically one and finitely many $b_\lambda\in D$.
+Write $b_\lambda=x^{-c_\lambda}a_\lambda$ with
+$a_\lambda\in\widehat R$ and $c_\lambda\ge0$. To approximate the
+product to a prescribed finite order $\nu$, choose representatives
+in $R$ of the $a_\lambda$ modulo $x^N$ and lift them to
+$\CC[x,y,w,z,t]$.
+
+Let $c=\max c_\lambda$ and let $\deg P$ be the largest total degree
+of an entry. Subtracting products one factor at a time bounds the
+substitution error in each entry by $O(x^{N-c\deg P})$. Here
+$O(x^a)$ means membership in $x^a\widehat R$, entry by entry when
+appropriate. Multiplication by $G_0$ costs only a fixed number of
+powers of $x$. For all sufficiently large $N$ we obtain
+\begin{equation}
+  P_\nu\in\SL_2(K[Y_0,W_0,Z_0,T_0]),\qquad
+  G_0P_\nu(y,w,z,t)=G_*+O(x^\nu).\label{eq:3}
+\end{equation}
+The coefficients of $P_\nu$ and of its inverse have pole order at
+most $c\deg P$, independently of $\nu$, since the inverse is the
+adjugate. We have approximated the arguments of $P$. This preserves
+the determinant in the polynomial ring on four independent variables.
+A determinant identity in $R_x$ alone would not suffice.
+
+\subsection*{How the approximation will be used}
+
+We construct two charts over $K$ with common model
+$\SL_2\times\A^4$. On the zero section the source chart gives
+$G_0$ and four scalars equal to $y,w,z,t$. Between charts we
+multiply on the right by $P_\nu$ from~\eqref{eq:3} evaluated at the four scalars. The
+target chart gives coordinates on $\Spec B_x^{[4]}$. We need the
+correct residues modulo $x$ only for the four base functions on
+the zero section. Sections~\ref{sec:11}--\ref{sec:12} explain why this suffices.
+
+\section{The source chart}\label{sec:8}
+
+In $R_x[a,b_1,b_2,b_3]$ put
+\[
+ (w',z',t')=(w+b_1,z+b_2,t+b_3),\qquad c=rm+aU,\qquad b=\rho U .
+\]
+Define
+\[
+  \begin{split}
+ D_0(w,z,t)&=\frac{zV}{\rho\delta}
+  \sum_{\lambda=0}^{j-1}(z^pt^q/\delta)^\lambda,\\
+ H(w,z,t)&=-\frac{tV}{\rho\delta}
+  \sum_{\lambda=0}^{i(p-1)-1}(z^pt^q/\delta)^\lambda ,
+  \qquad V=z^p+x^dw,\\
+ e&=c^{p-1}t/\tau,\quad C_1=(ce-1)/b,\\
+ s&=(z-c^q/\kappa)/b+D_0(w',z',t'),\\
+ C&=C_1+sc,\qquad D'=e+sb,\qquad h_0=(t-\tau(D')^p)/b,\\
+ y'&=h_0-H(w',z',t')+(U-(t')^q)/x^d .
+ \end{split}
+\]
+Then $G=\bigl(\begin{smallmatrix}c&b\\ C&D'\end{smallmatrix}\bigr)$
+has determinant one. All divisions by $b$ are exact. Indeed, modulo
+$U$ we have $c^p t=\tau$ and $c^q=\kappa z$, so $ce=1$ and
+$\tau e^p=t$. On the zero section $a=b_1=b_2=b_3=0$ we have
+\[
+  (z-c^q/\kappa)/b=-D_0(w,z,t),\quad
+  (t-\tau e^p)/b=H(w,z,t),
+\]
+since $z^pt^q/\delta-1=UV/\delta$ and
+$\tau e^p=t(z^pt^q/\delta)^{i(p-1)}$. Thus $s=0$ and $y'=y$.
+We now choose $G_0$ to be the restriction of $G$ to this section.
+
+The entries of $G$ and the scalars $y',w',z',t'$ give coordinates
+on the product $\SL_2\times\A^4$ over $K$. To prove this we must
+recover the original variables even on the divisor $U=0$.
+
+\section{Inverting the source chart and entering the target chart}\label{sec:9}
+
+Given $G,y',w',z',t'$, put
+\[
+  \begin{split}
+ U&=b/\rho,\quad h_0=y'+H(w',z',t')-(U-(t')^q)/x^d,\\
+ t&=\tau(D')^p+b h_0,\qquad
+ s=-D'C\sum_{\lambda=0}^{p-2}(cD')^\lambda-c^{p-1}h_0/\tau,\\
+ z&=c^q/\kappa+b(s-D_0(w',z',t')),\\
+ a&=(c-rz^it^j)/U,\qquad V=(z^pt^q-\delta)/U .
+ \end{split}
+\]
+The expression for $s$ expands $(D'-c^{p-1}t/\tau)/b$ using
+$1-cD'=-bC$. For the last two divisions, use
+$cD'=1\bmod U$, $r\tau^j/\kappa^i=1$ and $\tau^q/\kappa^p=\delta$.
+Indeed, modulo $U$ we obtain
+\[
+ rz^it^j=c(cD')^{pj}=c,\qquad z^pt^q=\delta(cD')^{pq}=\delta .
+\]
+Now $w=(V-z^p)/x^d$ and $y=(U-t^q)/x^d$, and subtraction recovers
+the $b_i$. The formulas give inverse maps on $U\ne0$. Both
+coordinate rings are domains, so the compositions are the identity
+everywhere.
+
+Keeping the four free scalars fixed, multiply $G$ on the right by
+$P_\nu(y',w',z',t')$. By~\eqref{eq:3} this is an automorphism of the product.
+Write the result as
+$\widetilde G=\bigl(\begin{smallmatrix} Z&T\\ C&D'\end{smallmatrix}\bigr)$,
+reusing the notation for the bottom row. Expand
+\[
+  -x(ZD'-TC)^{p+q-1}=W_*T^q+Y_*Z^p=-x .
+\]
+Assign the terms in which the exponent of $T$ is at least $q$ to
+the first summand. All others are divisible by $Z^p$. This gives
+a polynomial choice of $W_*,Y_*$.
+
+At $G_*$ we can recover $y$ from the matrix and $w'=w$. Put
+\[
+  u=C-w'T^{q-1}/x,\quad v=D'+u Z^{p-2}/x,\qquad
+  y^\#=uD'-vC.
+\]
+For these exact data $u=yZ_*$ and $v=yT_*$. The determinant
+identity gives $y^\#=y$.
+
+\section{Matching the zero section}\label{sec:10}
+
+For fixed $\widetilde G,w',z',t'$ make the translation
+\begin{equation}
+  \begin{split}
+  \sigma&=y'+(y^\# W_*-w'Y_*)/x^2-y^\#,\\
+  W&=W_*+x\sigma Z^p,\qquad Y=Y_*-x\sigma T^q .
+ \end{split}\label{eq:4}
+\end{equation}
+Then $WT^q+YZ^p=-x$. The output consists of $W,Y,Z,T$ and the
+four free scalars $w',z',t',\eta$, where
+\[
+  (C,D')=(WT^{q-1}/x,-YZ^{p-1}/x)+\eta(Z,T).
+\]
+Both bottom rows complete $(Z,T)$ to a matrix of determinant one.
+Subtracting the rows and using unimodularity gives the unique
+coefficient $\eta=C(-YZ^{p-1}/x)-D'WT^{q-1}/x$.
+
+For the inverse, recover the bottom row from $\eta$ and set
+\[
+  \sigma=(Y W_*-W Y_*)/x^2 .
+\]
+Substitution of~\eqref{eq:4} proves this formula. Conversely, for two
+solutions of $WT^q+YZ^p=-x$, substitution of this value of $\sigma$
+recovers~\eqref{eq:4}. Undo the translation in $y'$, multiply on the right by
+$P_\nu^{-1}$ and apply the inverse chart of Section~\ref{sec:9}. This proves that
+the construction is an isomorphism over the whole punctured line.
+
+On the zero section the four input scalars are $y,w,z,t$.
+For the exact matrix $G_*$ the inverse formula for $\sigma$ and
+$y^\#=y$ give $W=w,\ Y=y$. Also $Z_*-z,T_*-t\in x\widehat R$.
+The four output functions are fixed polynomials in the matrix
+entries and scalars with only finitely many powers of $x$ in their
+denominators. Thus for sufficiently large finite $\nu$ in~\eqref{eq:3},
+the differences from $w,y,z,t$ all lie in $x\widehat R$.
+They also lie in $R_x$, hence in $xR$.
+
+Here and below we use the following elementary test. For a ring $A$
+in which $x$ is a nonzerodivisor, the preimage of $x^j\widehat A$
+under $A_x\to\widehat A[1/x]$ is $x^jA$ for every integer $j$.
+Indeed, multiplication by $x$ is injective on the completion, as
+one sees by dividing compatible residues modulo $x^{k+1}$ by $x$
+modulo $x^k$. Clear a common denominator and reduce modulo the
+resulting finite power of $x$. In particular our argument requires
+no regularity of $\sigma$ or $\eta$ along $x=0$.
+
+\section{The first dilation and the derivative matrix}\label{sec:11}
+
+Write $C=R[u_1,\ldots,u_l]$. Suppose we have an isomorphism
+$B_x[\xi_1,\ldots,\xi_l]\simeq C_x$ over $K$ such that at $u=0$
+the images of $B$ lie in $R$ and induce an isomorphism
+$B/xB\to R/xR$. In Sections~\ref{sec:8}--\ref{sec:10} we obtained precisely these conditions
+for $l=4$. Reduction simply renames the variables in the same equation.
+
+Let $\sigma_N$ denote the substitution $u\mapsto x^N u$ over $R$.
+Apply $\sigma_{N_0}$ to the images of a finite set of generators of
+$B$. Choose $N_0$ large enough to clear the poles of all terms of
+positive $u$-degree with one power of $x$ to spare. The substitution
+is invertible over $x\ne0$. It gives a map $\alpha:B\to C$ whose
+reduction modulo $x$ is the prescribed isomorphism independently
+of $u$. Continue to denote the auxiliary coordinates after this
+substitution by $\xi$.
+
+The map $\phi_\alpha:B[u]\to C$ extending $\alpha$ and fixing $u$
+is an isomorphism modulo $x$, hence modulo every $x^j$. Indeed,
+multiplication by $x^{j-1}$ identifies the kernel of reduction
+from level $j$ to level $j-1$ with the reduction modulo $x$ in
+each ring. Induction on the resulting short exact sequences proves
+the assertion. Passing to the limit gives an isomorphism of completions.
+
+Use this isomorphism to express $\xi$ as a column $F(u)$ in
+$\widehat{B[u]}[1/x]$. Its coefficients have a common denominator
+and tend to zero $x$-adically as the degree increases, since after
+clearing the denominator every finite reduction is polynomial.
+Put $F_0=F(0)$ and $J=F'(0)$. In the open chart $u=H(\xi)$ for a
+polynomial map over $B_x$. Thus $H(F(u))=u$ and $H'(F_0)J=I$.
+In particular $J\in\GL_l(\widehat B[1/x])$.
+
+Consider the $B$-module of rows
+\[
+  M'=\{v\in B_x^l:vJ\in\widehat B^l\}.
+\]
+Choose $c\ge1$ bounding the pole orders of $F$ and $J^{-1}$.
+Then $x^cB^l\subset M'\subset x^{-c}B^l$. For the second inclusion
+write $v=(vJ)J^{-1}$ and use the test in Section~\ref{sec:10}.
+
+\section{The second dilation and saturation}\label{sec:12}
+
+The map $v\mapsto vJ$ followed by reduction induces an isomorphism
+$M'/xM'\simeq(B/xB)^l$. Its kernel on $M'$ is $xM'$ by definition.
+To prove surjectivity approximate the rows of $J^{-1}$ by rows in
+$x^{-c}B^l$ modulo $x^{c+1}\widehat B^l$. Multiplying by $J$ and
+reducing gives the standard basis.
+
+The module $M'$ is finite because $B$ is Noetherian. At every
+prime over $x$, Nakayama's lemma gives $l$ generators. They are
+independent since $M'$ has rank $l$ over the fraction field.
+Away from $x$ the module is free. Hence $M'$ is projective.
+The Quillen--Suslin theorem~\cite{Quillen} applies to the polynomial
+ring $B=\CC[W,Y,Z,T]$ and makes $M'$ free. Let $K_1$ be the matrix
+whose rows form a basis. It is invertible over $B_x$, and $K_1J$
+is invertible over $\widehat B$ because its reduction is invertible.
+
+Choose $n>2c$ and $P\in B_x^l$ with
+$F_0-P\in x^{n+c+1}\widehat B^l$. Then
+\[
+  x^{-n}K_1(F(x^n u)-P)=K_1Ju+O(x),
+\]
+since terms of degree at least two in $F(x^n u)$ have order at
+least $2n-c$ before multiplication. Put $\beta=\sigma_n\alpha$ and
+\[
+  \eta=x^{-n}\beta(K_1)\big(\sigma_n(\xi)-\beta(P)\big).
+\]
+For the same substitution $\tau_n$ over $B$ we have
+$\phi_\beta\tau_n=\sigma_n\phi_\alpha$. Applying $\phi_\beta$
+to the preceding congruence therefore gives $\eta\in\widehat C^l$.
+As $\eta\in C_x^l$, the test in Section~\ref{sec:10} gives $\eta\in C^l$.
+
+Extend $\beta$ to a map $B^{[l]}\to C$ by sending the new variables
+to $\eta$. Over $x\ne0$ this is an isomorphism because every change
+of coordinates there is invertible. Modulo $x$ it is an isomorphism
+because $K_1J$ is invertible and the map on the base is the
+prescribed one.
+
+Localization gives injectivity. For $b\in C$ take the least
+$a\ge0$ such that $x^a b$ is in the image. If $a>0$, injectivity
+on the special fiber implies that the preimage is divisible by $x$.
+Cancelling $x$ contradicts minimality. Thus the map is surjective.
+Taking $l=4$ proves Theorem~\ref{res:2} and completes the proof of Theorem~\ref{res:1}.
+\hfill$\square$
+
+\section{A chart with three auxiliary variables}\label{sec:13}
+
+We now ask what part of the construction survives if we use only
+three auxiliary variables. In this section and the next take
+$(p,q,d)=(2,3,5)$. Since $\delta=x^6$ is a square, the comparison
+in Section~\ref{sec:6} works with $r=\rho=1$. Indeed the extra factors in the two
+power identities are then squares. Take
+\[
+ G_0=\begin{pmatrix}zt&U\\ V/\delta&zt^2/\delta\end{pmatrix}.
+\]
+Adjoin $a,b_1,b_2$ and set
+\[
+  \begin{split}
+ \zeta&=z+b_1,\quad V'=V+b_2,\quad c=zt+aU,\quad e=ct/\delta,\\
+ C_1&=(ce-1)/U,\quad s=(z-c^3/\delta)/U+\zeta V'/\delta,\\
+ C&=C_1+sc,\quad D'=e+sU,\quad h_0=(t-\delta(D')^2)/U,\\
+ \theta&=t+V'-\delta C,\qquad r_0=h_0+\theta C .
+ \end{split}
+\]
+All divisions are exact by $z^2t^3=\delta\bmod U$, as in Section~\ref{sec:8}.
+The matrix $G=\bigl(\begin{smallmatrix}c&U\\ C&D'\end{smallmatrix}\bigr)$
+has determinant one. Given $G,\zeta,\theta,r_0$, the inverse is
+\[
+  \begin{split}
+ h_0&=r_0-\theta C,\quad t=\delta(D')^2+Uh_0,\quad
+  V'=\theta-t+\delta C,\\
+ s&=-D'C-ch_0/\delta,\qquad z=c^3/\delta+U(s-\zeta V'/\delta),\\
+ a&=(c-zt)/U,\qquad V=(z^2t^3-\delta)/U .
+ \end{split}
+\]
+Recover $y,w,b_1,b_2$ from their definitions. Modulo $U$ we have
+$zt=c(cD')^2=c$ and $z^2t^3=\delta(cD')^6=\delta$. Thus the inverse
+is regular without inverting $U$. The two compositions are the
+identity on $U\ne0$, hence everywhere.
+
+When the three auxiliary variables vanish, $s=0$, $C=V/\delta$
+and $h_0=-tV/\delta$. Thus the zero section maps exactly to
+$(G_0,z,t,0)$. In particular $K[G_0,z,t]=R_x$, since the two
+off-diagonal entries recover $U,V$. This leaves one free scalar
+whose value on the section is zero.
+
+\section{A finite criterion for extension}\label{sec:14}
+
+Suppose an automorphism over $K$ of the product in Section~\ref{sec:13} carries the
+marked section to $(G_m,\zeta_m,\theta_m,0)$, where
+$G_m=\bigl(\begin{smallmatrix}Z&T\\C&D'\end{smallmatrix}\bigr)$.
+Suppose also that
+\[
+  Z-z,\ T-t\in x^5R,\qquad xC,xD'\in R .
+\]
+For $v=TC$ set
+\[
+  W_*=xC^3(4+3v),\qquad Y_*=-x(D')^2(1-2v+3v^2).
+\]
+These solve $W_*T^3+Y_*Z^2=-x$ by the identity
+$(1+v)^2(1-2v+3v^2)=1+4v^3+3v^4$. With the value
+$\sigma_0=(yW_*-wY_*)/x^2$ for $\sigma$, formulas~\eqref{eq:4} give
+\[
+  W-w=(W_*/x)E,\quad Y-y=(Y_*/x)E,\quad E=x+wT^3+yZ^2 .
+\]
+Since $E\in x^5R$ and the two coefficients have poles of order at
+most four, both differences belong to $xR$.
+
+It suffices that $\sigma_0$ differ from an element of
+$K[G_m,\zeta_m,\theta_m]$ by an element of $R$. In fact, translate
+the last free scalar by a polynomial representing that element.
+The error in $W,Y$ is a multiple of $x$. The construction of Section~\ref{sec:10}
+now gives an open isomorphism with two unchanged scalars and $\eta$
+as auxiliary variables. Apply Sections~\ref{sec:11}--\ref{sec:12} with $l=3$. The stronger
+condition $K[G_m,\zeta_m,\theta_m]=R_x$ would suffice as well.
+
+\subsection*{One reversible step}
+
+Suppose $G_{i+1}=G_i P_i(z,t,H_i)$ with
+$P_i\in\SL_2(K[\zeta,\theta,r_0])$, and suppose we can express $H_i$
+polynomially both in $G_i,z,t$ and in $G_{i+1},z,t$ over $K$.
+First translate $r_0$ by the first expression, then multiply on the
+right and subtract the second expression from $r_0$. Each operation
+is invertible on the entire product. The criterion requires a whole
+sequence of such steps with the specified accuracy at the end.
+The open chart alone gives no such sequence.
+
+\section{A partition of unity with high divisibility}\label{sec:15}
+
+Return to arbitrary $p,q,d$ as in Section~\ref{sec:1}. Write
+$A=K[U,V,z,t]/(UV-H)$, where $H=z^pt^q-\delta$. Consider
+\[
+  D_z=V\partial_z+H_z\partial_U,\qquad
+  D_t=V\partial_t+H_t\partial_U .
+\]
+These derivations respect the relation and are locally nilpotent
+by triangularity. Let $\Gamma$ be the group generated by the
+exponentials of $t^jD_z$ and $z^jD_t$ for $j\ge0$, with arbitrary
+complex times. All its elements fix $V$.
+
+\begin{lemma}\label{res:3}
+For each $N\ge1$ there are finitely many $\phi_i\in\Gamma$ and
+polynomials $f_i$ over $K$ such that in $A$ itself
+\begin{equation}
+  1=\sum_i U_i^N f_i(U_i,z_i,t_i),\qquad
+  (U_i,z_i,t_i)=\phi_i(U,z,t).\label{eq:5}
+\end{equation}
+\end{lemma}
+
+Let $\mathcal W$ be the $K$-linear span of the translates of
+$U^N K[U,z,t]$ under $\Gamma$. It is stable under the indicated
+vector fields. Indeed, interpolation expresses the coefficients
+of a polynomial flow as linear combinations of its values at
+distinct complex times.
+
+We prove by descending induction from $k=N$ to $k=0$ that
+$\mathcal W$ contains every monomial $U^k z^a t^b$ with $a,b\ge0$
+such that
+\begin{equation}
+  p(b+1)\ne q(a+1).\label{eq:6}
+\end{equation}
+The initial case is immediate. For the step from $k$ to $k-1$
+consider
+\[
+  D_z(U^k z^{a+1}t^b),\qquad D_t(U^k z^a t^{b+1}).
+\]
+If the first input monomial fails~\eqref{eq:6}, then $p(b+1)=q(a+2)$.
+Thus $q\mid b+1$ and $b\ge1$. Move one factor $t$ from the
+argument to the vector field. The new argument satisfies~\eqref{eq:6} and
+the result is unchanged. For the second expression move one factor
+$z$ in the same way if necessary. Both expressions therefore
+belong to $\mathcal W$.
+
+\section{Factorization of unipotent matrices}\label{sec:16}
+
+Using $UV=H$ we can write the two expressions of Section~\ref{sec:15} as the column
+\[
+  U^{k-1}z^at^b
+ \begin{pmatrix}
+ kp+a+1&-(a+1)\\
+ kq+b+1&-(b+1)
+ \end{pmatrix}
+ \binom{z^p t^q}{\delta}.
+\]
+The determinant is the nonzero constant $k(q(a+1)-p(b+1))$.
+Since $\delta$ is a unit we obtain $U^{k-1}z^at^b\in\mathcal W$.
+For $(a,b)=(0,0)$ condition~\eqref{eq:6} holds because $p\ne q$. Thus
+$1\in\mathcal W$, which proves Lemma~\ref{res:3}. \hfill$\square$
+
+\begin{proposition}\label{res:4}
+If $N_0$ is a $2\times2$ matrix over $K[V]$ and $N_0^2=0$, then
+$I+N_0$ is a product of matrices from the groups
+$\SL_2(K[U_i,z_i,t_i])$ for triples as in Section~\ref{sec:15}.
+\end{proposition}
+
+\begin{proof}
+Every $\phi_i$ fixes $V$, so $V=(z_i^pt_i^q-\delta)/U_i$.
+Take $N\ge1$ at least as large as the degrees in $V$ of all
+entries of $N_0$. By~\eqref{eq:5} and $N_0^2=0$,
+\[
+  I+N_0=\prod_i (I+U_i^N f_i N_0)
+\]
+is the required factorization. The factor $U_i^N$ clears all
+denominators. Each determinant is one in $A$, hence already in
+the polynomial ring on the triple, since the three elements are
+algebraically independent over $K$.
+\end{proof}
+
+If we allow arbitrary triples of elements of $A$, every single
+unipotent matrix has a simple form. The ring $A$ is factorial.
+Indeed $U$ is prime since $H$ is irreducible. On the torus the
+equation $H=0$ fixes the value of a primitive character, and it
+has no solutions on $zt=0$. Now $A_U=K[U^{\pm1},z,t]$ is factorial,
+so Nagata's criterion for localization at a prime element applies.
+
+For a nonzero square-zero matrix $N_0$ over $A$, divide a nonzero
+column by the greatest common divisor of its entries to obtain a
+primitive column $(b,c)^t$. Both columns are multiples of it over
+$A$, by rank one and factoriality. The row of multipliers annihilates
+this column. Hence
+\[
+  I+N_0=I+a\binom bc(c,-b),\qquad a,b,c\in A .
+\]
+The determinant on the right is identically one in three independent
+variables. The three elements need not give coordinates in an open chart.
+
+\section{Two limitations of the factorization}\label{sec:17}
+
+For a polynomial path $P(s)\in\SL_2(A[s])$ one might try to
+combine~\eqref{eq:5} with the identity in independent parameters
+\[
+  P(s)^{-1}P(s+v)=I+vQ(s,v).
+\]
+At each step $s$ is the sum of the preceding terms of~\eqref{eq:5}.
+It can have poles in the current triple, and the triple itself
+depends on $N$. Even for a fixed element of $A$ the pole orders
+need not be bounded uniformly over $\Gamma$.
+
+For example, compose $z\mapsto z+Vt$ and $t\mapsto t+Vz$ with
+$V$ fixed. These transformations belong to $\Gamma$ and act
+successively on the column $(z,t)^t$ by the product
+\[
+  S=\begin{pmatrix}1&V\\ V&1+V^2\end{pmatrix}.
+\]
+By induction the $(1,1)$ entry of $S^{-m}$ has leading term
+$V^{2m}$ and the $(1,2)$ entry has smaller degree. Consequently
+$z$ has pole order exactly $2m$ in $U_m$ when written in the
+$m$th triple. The leading numerator
+$z_m(z_m^pt_m^q-\delta)^{2m}$ does not vanish identically on
+$U_m=0$ in the affine space of the triple. Thus the partition of
+unity gives no automatic pole bound for a factorization of the
+general matrix in~\eqref{eq:3}.
+
+There is a second issue. Even given a factorization with three
+arguments per factor, we must change the arguments by reversible
+operations on a \emph{single} product $\SL_2\times\A^3$.
+The data needed for a step may cease to be recoverable after the
+step. The constructions in Sections~\ref{sec:15}--\ref{sec:16} alone do not ensure the
+criterion of Section~\ref{sec:14}. If $s(M)$ denotes the least $l$ for which
+$M\times\A^l\simeq\A^{4+l}$, our conclusion remains $s(M)\le4$.
+
+\section{Retractions onto threefolds of the first kind}\label{sec:18}
+
+Consider the polynomials
+\[
+ f=x+ux^d+z^p+t^q,\qquad
+ g=x_0+w t_0^q+y z_0^p+w y x_0^d .
+\]
+We shall construct a polynomial retraction of $\A^4$ onto the
+Koras--Russell threefold $V(f)$. First, Theorem~\ref{res:2} gives a polynomial
+retraction $\rho:\A^5\to V(g)$. Indeed, take the embedding
+$V(g)\to V(g)\times\A^4\simeq\A^8$ given by the zero section.
+Extend its components to polynomials on $\A^5$, apply the inverse
+isomorphism and project to $V(g)$.
+
+Choose $a<0<b$ with $pa+qb=1$. On $u\ne0$ define
+\[
+  \iota(x,u,z,t)=(x_0,y,w,z_0,t_0)=(x,u^{pa},u^{qb},zu^{-a},tu^{-b}).
+\]
+Then $g\circ\iota=f$. Choose $r>0$ with $r\equiv-1\bmod p$ and
+$r\equiv1\bmod q$, and put
+\[
+  m=rqb,\; n=-rpa,\; A=y^mw^n,\;
+ B_1=y^{(m+1)/p}w^{n/p},\; C_1=y^{m/q}w^{(n+1)/q}.
+\]
+The exponents are nonnegative integers, and
+$B_1^p=Ay,\ C_1^q=Aw$. On the image of $\iota$ the values of
+$A,B_1,C_1$ are $1,u^a,u^b$, respectively. Set
+\[
+  P=Ax_0,\quad K_0=1+wyx_0^{d-1},\quad H=K_0-1-wyP^{d-1}.
+\]
+Set $D=(d-1)\max(m,n)$. The factorization
+$H=wyx_0^{d-1}(1-A^{d-1})$ shows that $P^{d-1}$ divides $H^D$.
+With
+\[
+ L_0=\sum_{j=0}^{D-1}\binom{-1/(pq)}{j}H^j
+\]
+we have $K_0L_0^{pq}\equiv1\bmod P^{d-1}$. We can therefore define a
+polynomial map in all five variables by
+\[
+  \Theta=\left(P,\frac{K_0 L_0^{pq}-1}{P^{d-1}},
+  B_1z_0L_0^q,C_1t_0L_0^p\right).
+\]
+Direct substitution in the polynomial ring gives
+$f(\Theta)=A L_0^{pq}g$. On the image of $\iota$ we have $H=0$,
+so $\Theta\circ\iota=\Id$. For the second coordinate multiply by
+$x^{d-1}$ and cancel in the domain.
+
+\section{Removing the pole and allowing deformations}\label{sec:19}
+
+Over $u\ne0$ the map $R_*=\Theta\circ\rho\circ\iota$ satisfies
+\[
+  f(R_*)=0,\qquad R_*=\Id+fu^{-e}B_*
+\]
+for some $e\ge0$ and polynomial tuple $B_*$. Indeed,
+$\rho-\Id$ is divisible by $g$ and $g\circ\iota=f$.
+Precompose with $J=(x-f,u,z,t)$. We have
+\[
+  f(J)=u\big((x-f)^d-x^d\big)\in uf\CC[x,u,z,t].
+\]
+Since $J$ fixes $u$, the polynomial $f(J^{\circ e})$ is divisible
+by $u^ef$. Thus $R_*\circ J^{\circ e}$ is polynomial and is the
+identity modulo $f$. It satisfies the equation even at $u=0$ by
+injectivity of localization. This gives a polynomial retraction
+$\A^4\to V(f)$ for the given embedding.
+
+The threefold is not isomorphic to $\A^3$. For $x\ne0$ we can
+eliminate $u$, so the general fibers of $x$ are affine planes.
+The fiber at zero is singular. On $\A^3$, Kaliman's
+theorem~\cite{Kaliman} would make $x$ a coordinate and every
+fiber an affine plane.
+
+\subsection*{Deformations of the cusp}
+
+Suppose $Q\in\CC[x,z,t]$ and $Q(0,z,t)$ is congruent to a nonzero
+constant modulo $\mathfrak j=(z^{p-1},t^{q-1})$. Then
+\[
+ g_Q=xQ+x^du+z^p+t^q=0
+\]
+also defines a polynomial retract of the given $\A^4$.
+We give the cylinder argument needed for this assertion.
+
+After scaling $(u,z,t)$ by $(c^{pq},c^q,c^p)$ and dividing the
+equation by $c^{pq}$ we may assume $Q(0,z,t)\equiv1\bmod\mathfrak j$.
+In $\CC[u,z,t][[x]]$ construct a formal change of variables
+$\theta=(U,Z,T)$ over $x$ with
+\[
+ \theta\equiv\Id\bmod x,\qquad
+ g_Q\circ\theta=A f,\qquad A\equiv1\bmod x,\qquad
+ \det\frac{\partial(U,Z,T)}{\partial(u,z,t)}=1 .
+\]
+Start with the identity and $A=1$. Corrections $xB,xC$ to $Z,T$
+remove the first-order error since it belongs to $\mathfrak j$.
+Suppose, for $n\ge2$, that the equation holds modulo $x^n$ and
+the Jacobian is one modulo $x^{n-1}$. For $H=1+x^{n-1}B_0$ replace
+$Z,T,A$ by $H^{1/p}Z,H^{1/q}T,HA$. The error $g_Q\circ\theta-Af$
+at order $n$ changes by
+\[
+ B_0\bigl((z\partial_z/p+t\partial_t/q)Q(0,z,t)-Q(0,z,t)\bigr).
+\]
+The expression in parentheses is a unit modulo $\mathfrak j$,
+since its constant term is $-1$. Choose $B_0$ so that the new error
+coefficient belongs to $\mathfrak j$. Adding $x^{n-1}B_1$ to $U$
+changes the Jacobian coefficient of order $n-1$ by $\partial_u B_1$
+and leaves the equation unchanged through order $n$ because $d\ge2$.
+Integrate in $u$ to correct the Jacobian. Finally remove the remaining
+error by adding multiples of $x^n$ to $Z,T$. The corrections converge
+$x$-adically and the identity reduction gives a formal inverse.
+
+For any $N>d$ we can realize this change modulo $x^{N+1}$ by a
+polynomial automorphism $\psi$ over $\CC[x]$. Here are the details.
+At step $j$ the remaining formal change has the form
+$v\mapsto v+x^j D(v)\bmod x^{j+1}$, with $v=(u,z,t)$.
+Its determinant gives $\operatorname{div}D=0$. Every such vector
+field is a sum of fields $aL(v)^s$ with $a$ constant, $L$ linear
+and $L(a)=0$. Indeed, contraction of the volume form with $D$
+gives a closed polynomial two-form. Each part of coefficient degree
+$r$ has a primitive obtained by contracting with the Euler field
+and dividing by $r+2$, by Cartan's formula. Expanding this primitive
+gives fields of the form
+$P_{v_b}\partial_{v_a}-P_{v_a}\partial_{v_b}$. Polarization writes
+each homogeneous part of $P$ as a sum of multiples of powers of
+linear forms, giving the asserted fields. The shears
+$v\mapsto v+x^j aL(v)^s$ have determinant one and inverse obtained
+by changing the sign. Their composition adds the fields modulo
+$x^{j+1}$. Successive corrections for $j=1,\ldots,N$ give $\psi$.
+
+On $V(f)\times\A^1_s$ put
+\[
+ \begin{aligned}
+ u_0&=u+x^{N-d}s,& (\eta,Z,T)&=\psi(x;u_0,z,t),\\
+ S&=g_Q(x,\eta,Z,T)/x^N,& U&=\eta-x^{N-d}S .
+ \end{aligned}
+\]
+Since the numerator is $x^Ns$ modulo $x^{N+1}$, division is exact.
+We have $g_Q(x,U,Z,T)=0$. Both coordinate rings are domains by
+primitivity and linearity in $u$. Interchanging $f,g_Q$ and using
+$\psi^{-1}$ gives the inverse, since
+$f\circ\theta^{-1}=(A\circ\theta^{-1})^{-1}g_Q$. Indeed, the first step recovers
+$\eta$, then $\psi^{-1}$ recovers $u_0,z,t$, and
+$f(x,u_0,z,t)/x^N=s$. The same verification works in reverse.
+This proves the cylinder isomorphism over $x$.
+
+The product of a retract with a line is a retract, and the zero
+section of the cylinder is a retract of the cylinder. To pass to
+the given embedding of $V(g_Q)$, extend its coordinate functions
+in the ambient space of the constructed retraction to polynomials
+on $\A^4$ and compose with that retraction. This uses no stable
+polynomiality assertion for the threefold.
+
+\section{An embedding defined by a polynomial without critical points}\label{sec:20}
+
+On $\A^5$ consider the polynomial
+\[
+  F=U+t^q+y(wU-yz^p)^d .
+\]
+Here $U$ is a new variable. The zero fiber is isomorphic to $M$ by
+$U=-t^q-yx^d$ in one direction and $x=wU-yz^p$ in the other,
+with the remaining four variables unchanged. Both identities follow
+by substitution without division. Giving $U$ weight $X-W_0$ in
+the notation of Section~\ref{sec:2} makes $F$ homogeneous of this nonzero weight.
+Euler's identity for a one-parameter subgroup pairing nontrivially
+with the weight puts every critical point on the zero fiber.
+That fiber is smooth, so there are no critical points. Scaling
+identifies all nonzero fibers.
+
+Let $\lambda\ne0$ and let $\ell$ be a prime divisor of $p$.
+The group of order $\ell$ scaling $z$ on $F=\lambda$ has fixed locus
+\[
+  D=\{U+t^q+yw^d U^d=\lambda\}.
+\]
+On $w\ne0$ this is $\G\times D_d$ via $y'=yw^d$, where $D_d$ is
+the surface $U+t^q+y'U^d=\lambda$. On $D_d$ the open set $U\ne0$
+is $\G\times\A^1$. The fiber over zero consists of $q$ disjoint
+lines, each of multiplicity one. The surface is smooth, as the
+derivative with respect to $U$ is one on these lines.
+
+Use $\mathbb F_\ell$ coefficients. By the Gysin
+sequence $\dim H^2(D_d,\mathbb F_\ell)=q-1$. Indeed, the
+meridian class of $U$ maps to $(1,\ldots,1)$ in the direct sum of
+the $q$ copies of $\mathbb F_\ell$ contributed by the lines, and
+the open set has zero second cohomology. The divisor $w=0$ in $D$
+is a smooth affine plane. The variety $D$ is smooth there since
+the derivative with respect to $U$ is one. The plane has vanishing
+first cohomology, so the Gysin sequence gives a surjection
+$H^2(D)\to H^2(D\setminus V(w))$. Thus $H^2(D)\ne0$.
+
+By the fixed point theorem for $\ell$-groups
+of Illusie and Zheng~\cite[Theorem\nobreakspace 6.3]{IZ} and cohomological
+comparison over $\CC$, the fiber $F=\lambda$ cannot be acyclic
+modulo $\ell$. Products with affine spaces preserve this obstruction.
+After adjoining four variables the zero fiber is $\A^8$ by Theorem~\ref{res:2}.
+The resulting embedding $\A^8\hookrightarrow\A^9$ cannot be
+straightened. Otherwise its reduced equation would be a coordinate
+up to a nonzero constant, and all fibers would be affine spaces.
+
+\section{Conjugates of the elementary group}\label{sec:21}
+
+Return to the ring $A$ and the group $\Gamma$ of Section~\ref{sec:15}. Let
+$\mathcal H\subset\SL_2(A)$ be generated by the subgroups
+$\SL_2(K[\phi(U),\phi(z),\phi(t)])$ for $\phi\in\Gamma$.
+Write $\mathrm E_2(A)$ for the elementary subgroup. For the row in Section~\ref{sec:6} choose
+the completion
+\[
+  G=\begin{pmatrix}
+ r z^it^j&\rho U\\ V/(\rho\delta)&z^{p-i}t^{q-j}/(r\delta)
+ \end{pmatrix},\qquad 1\le i<p,\quad j=(qi-1)/p .
+\]
+Here $1\le j<q$ and the determinant is one. This matrix and $G_0$
+in Section~\ref{sec:8} have the same first row, so they differ by a lower elementary
+factor on the left. For $(2,3,5)$ we may take $r=\rho=1$ as in Section~\ref{sec:13}.
+
+\begin{theorem}\label{res:5}
+For every $m\in\ZZ$ we have
+\[
+  G^m \mathrm E_2(A)G^{-m}\subseteq\mathcal H .
+\]
+\end{theorem}
+
+First, $\mathrm E_2(A)\subseteq\mathcal H$. It suffices to show
+that the sum of the indicated polynomial subrings as $K$-modules
+is $A$. This sum contains $K[U,z,t]$ and is stable under $D_z$
+by interpolation. Applying $D_z^b$ to $z^{a+b}t^c$ therefore gives
+all monomials $V^b z^a t^c$ up to nonzero constants. Together
+these monomials and $K[U,z,t]$ span $A$ by $UV=H$.
+
+Let $\phi\in\Gamma$. Since $\phi$ fixes $V$ and preserves $z,t$
+modulo $V$, both diagonal entries of $G$ change by multiples of $V$.
+Consequently
+\[
+  \phi(G)=L G R_1
+\]
+for upper elementary matrices $L,R_1$ over $A$. Add a multiple
+of the second row to the first to correct the first diagonal
+entry, then a multiple of the first column to the second to correct
+the other. The lower left entry stays fixed. The determinant now
+forces the upper right entry, since $V$ is a nonzerodivisor.
+
+\section{A pole bound in each triple}\label{sec:22}
+
+We prove Theorem~\ref{res:5} by induction on $|m|$, the case $m=0$ having
+just been proved. For negative powers start with
+$\phi(G^{-1})=R_1^{-1}G^{-1}L^{-1}$. By the induction hypothesis
+\[
+  \phi(G)^m=L' G^m R',\qquad L'\in\mathcal H,
+  \quad R'\text{  is upper elementary}.
+\]
+Indeed, in multiplying $|m|$ copies of the three factors, move
+the intervening elementary matrices to the left. This conjugates
+them only by powers of strictly smaller absolute value.
+
+Cayley--Hamilton gives $G^m=\alpha G+\beta I$ with
+$\alpha,\beta\in K[z,t]$, also for negative powers since
+$G^{-1}=\operatorname{tr}(G)I-G$. Thus the second column is
+polynomial in $U,z,t$ and the first has at most a simple pole in
+$U$. After applying $\phi$, this bound holds in the \emph{image}
+triple independently of the length of the word representing $\phi$.
+
+The conjugate by $G^m$ of a lower elementary matrix with coefficient
+in $K[U,z,t]$ uses only the second column, so it belongs to
+$\mathcal H$. For an upper elementary matrix with coefficient
+$\phi(U^2 f)$, $f\in K[U,z,t]$, conjugation by $\phi(G)^m$ uses
+the first column quadratically. The factor $\phi(U^2)$ clears
+the pole. We may replace $\phi(G)^m$ by $G^m$ because $R'$ commutes
+with the upper elementary matrix and $L'\in\mathcal H$.
+
+Thus the allowed upper coefficients contain the whole span
+$\mathcal W$ of Section~\ref{sec:15} with $N=2$, in particular one. This span also
+contains every $V^b z^a t^c$ for $b>0$. At least one of the inputs
+$z^{a+b}t^c$, $z^a t^{b+c}$ satisfies~\eqref{eq:6}, since the two equalities
+excluded there cannot hold simultaneously for $b>0$. Apply $D_z^b$
+or $D_t^b$, respectively. Both directions now admit the coefficients
+$\pm1$, so $\mathcal H$ contains the conjugate by $G^m$ of the
+rotation matrix in Section~\ref{sec:4}. This interchanges the upper and lower
+coefficients up to sign. Adding coefficients gives all of $A$ in
+both directions and proves Theorem~\ref{res:5}. \hfill$\square$
+
+\section{Isomorphic hypersurfaces with different complements}\label{sec:23}
+
+Consider the functions on $M$ and on $\A^4_{y,w,z,t}$, respectively,
+\[
+  V=z^p+wx^d,\qquad J=z^p+(-1)^d w^{d+1}t^{qd}.
+\]
+Their zero schemes are isomorphic. On $M$ we have $x=-wt^q-yV$,
+so in the quotient by $V$ eliminating $x$ gives exactly $J=0$.
+
+\begin{theorem}\label{res:6}
+After adjoining four variables we obtain two closed embeddings
+of the same hypersurface in $\A^8$ whose complements remain
+nonisomorphic after any further stabilization. In fact, for any
+$a,b\ge0$ there is no dominant morphism
+\[
+  (M\setminus V(V))\times\A^a
+  \longrightarrow (\A^4\setminus V(J))\times\A^b .
+\]
+Here $V(V)$ denotes the zero set of the function $V$.
+\end{theorem}
+
+On the left we can eliminate $y$, leaving $x,w,z,t$ subject to
+$z^p+wx^d\ne0$ and the additional coordinates. On $x\ne0$ we
+can prescribe $x,V\ne0$, $z,t$ and the additional coordinates
+independently. For fixed $x,V$ the fiber is an affine space.
+On every line in it the pullback of $J$ is a nonzero constant,
+since a line has no nonconstant units.
+
+Call this constant $c$. On a line through a point at which the
+images of $w,t$ are nonzero, the polynomial $Z$ giving the image
+of $z$ must be constant. Otherwise, if its degree were $m>0$,
+$Z^p-c$ would have $pm$ zeros counted with multiplicity. Each
+multiplicity is at least two by the exponents $d+1,qd$. The zeros
+lie over the $p$ distinct $p$th roots of $c$, all nonzero, so
+at a zero of multiplicity $k$ the derivative $Z'$ vanishes to
+order $k-1$. It would have at least $pm/2\ge m$ zeros counted with
+multiplicity, which is impossible.
+
+\section{Dominance and the first infinitesimal neighborhood}\label{sec:24}
+
+Once $Z$ is constant the product of the powers of the images of
+$w,t$ is a nonzero constant. Thus both images are constant.
+Dominance would give a point with these two images nonzero on a
+general fiber of $(x,V)$. Joining that point to any other point
+of the same fiber by a line shows that
+$Z,w_{\rm out},t_{\rm out}$ depend rationally only on $x,V$.
+Equivalently, all coefficients of nonconstant monomials in the
+free variables vanish on a dense subset of the base. The three
+target functions are algebraically independent, contradicting
+dominance. After four stabilizations Theorem~\ref{res:2} identifies the
+first ambient space with $\A^8$. This proves Theorem~\ref{res:6}.
+\hfill$\square$
+
+\subsection*{The normal direction}
+
+With the canonical identification of the zero fibers, an
+identification over the same base parameter already fails modulo
+its square. In $R$ we have
+\[
+  J\equiv V\big(1-(-1)^d d\,w^d t^{q(d-1)}y\big)\pmod{V^2}
+\]
+by $x=-wt^q-yV$. Changing the lifts of the variables by multiples
+of $V$ changes the coefficient only by elements of the ideal
+\[
+  (J_z,J_w,J_t)=(z^{p-1},w^d t^{qd},w^{d+1}t^{qd-1})
+\]
+in the coordinate ring of the zero fiber. The polynomial $J$
+itself lies in this ideal. The monomial $w^dt^{q(d-1)}y$ does
+not, even after adjoining free variables. Hence we cannot make
+the coefficient one with the prescribed reduction.
+
+For this choice of base the obstruction persists under every
+stabilization. It distinguishes embeddings and leaves open the
+abstract question whether $M\simeq\A^4$.
+
+\section{Changing triples on the initial section}\label{sec:25}
+
+For $(p,q,d)=(2,3,5)$ the changes of triples in Section~\ref{sec:15} can be realized
+on the initial section by automorphisms of the whole product.
+Write the matrix as
+$G=\bigl(\begin{smallmatrix}a&b\\ C&D'\end{smallmatrix}\bigr)$,
+put $V=\delta C$ and denote the free scalars by $z,t,r_0$.
+Keep $r_0$ fixed. For $\lambda=\lambda(t)$ take
+\[
+  z'=z+\lambda V,\qquad G'=E_{12}(\delta\lambda t)\,G\,E_{12}(\lambda t^2).
+\]
+For $\lambda=\lambda(z)$ take
+\[
+  t'=t+\lambda V,\qquad G'=E_{12}(\delta\lambda z)\,G\,
+ E_{12}\big(z(2\lambda t+\lambda^2 V)\big).
+\]
+First recover the changed scalar using the unchanged $C$, then
+recover the matrix. At $G=G_0$ the new matrix is $G_0$ for the
+transformed triple, since the diagonal entries, lower left entry
+and determinant agree. Polynomiality extends the identity across
+$V=0$.
+
+For $N\ge2$ the map
+\[
+ (G_0,z,t,0)\longmapsto(G_0E_{12}(U^N),z,t,0)
+\]
+cannot be the restriction of an automorphism. On $V=0$ we have
+$z^2t^3=\delta$ and only the upper right entry changes, by
+$U\mapsto U+zt\,U^N$. After fixing $x,z,t$ this identifies zero
+with a nonzero solution of $U^{N-1}=-(zt)^{-1}$.
+
+A second example illustrates the telescoping problem of Section~\ref{sec:17}.
+For $z'=z+V$ we have $U=U'-2z't^3+Vt^3$, with
+$V=((z')^2t^3-\delta)/U'$. Put $s=U^N,\ v=(U')^N$.
+For the path $E_{12}(s^3)$ the increment $(s+v)^3-s^3$ has
+pole order exactly $N$ in $U'$ from the term $3s^2v$. We can
+insert $s,v$ and their negatives at the beginning of any partition
+in~\eqref{eq:5}. Thus the intermediate factors can have poles even when
+the final matrix is elementary.
+
+\section{Relation to other results}\label{sec:26}
+
+The freeness theorem used in Section~\ref{sec:12} applies to $B$ as a polynomial
+ring over a field. It makes no demand that the chosen function
+$x$ be a polynomial coordinate. The proof of Theorems~\ref{res:1}
+and~\ref{res:2} uses no classification of torus actions.
+
+Liendo and Petitjean~\cite[Theorem\nobreakspace 1]{LP} study smooth contractible
+affine varieties with a faithful torus action of complexity two,
+a unique fixed point and quotient $\A^2/\!/\mu$ for a finite
+cyclic group $\mu$. Such a classification by itself does not
+identify a given variety with affine space. Here the identification
+comes from~\eqref{eq:1}. The actions of complexity three in~\cite{Three}
+have a different torus rank.
+
+For related counterexamples to cancellation in dimension four and
+in every dimension at least four, see~\cite{Cancel,Chitayat}.
+For a counterexample to the Abhyankar--Sathaye conjecture,
+see~\cite{Embedding}. The equation in Section~\ref{sec:20} also has no critical
+points. In Sections~\ref{sec:23}--\ref{sec:24} the two embeddings have a singular hypersurface
+as their common source. We make no claim of failure of cancellation
+for $M$ itself, since we have not proved $M\not\simeq\A^4$.
+
+The open chart of Section~\ref{sec:13} and Theorem~\ref{res:5} do not supply the missing
+hypotheses of Section~\ref{sec:14}. To clarify the limits of this construction we
+now prove three obstructions. None gives a lower bound for the
+dimension of a counterexample to linearization.
+
+\section{A single right factor with an arbitrary third argument}\label{sec:27}
+
+In the notation of Section~\ref{sec:3} let $m=z^it^j$, $n=z^{p-i}t^{q-j}$ for
+arbitrary $1\le i<p$, $1\le j<q$. We no longer require a Bézout
+relation between $i$ and $j$. For any $r,\rho\in K^*$, including
+$r=\rho=1$, set
+\[
+  G=\begin{pmatrix}rm&\rho U\\ V/(\rho\delta)&n/(r\delta)\end{pmatrix}.
+\]
+
+\begin{theorem}\label{res:7}
+For every $H\in R_x$ and every $P\in\SL_2(K[H,z,t])$, writing
+\[
+  GP=\begin{pmatrix}Z&T\\C_0&D_0\end{pmatrix}
+\]
+we cannot have both
+\begin{equation}
+  Z-z,\ T-t\in xR,\qquad xC_0,xD_0\in R .\label{eq:7}
+\end{equation}
+\end{theorem}
+
+In particular the matrix of Section~\ref{sec:13} cannot meet the criterion of Section~\ref{sec:14}
+by a single such multiplication, regardless of the degrees allowed.
+Even matching the first row modulo $x$ is impossible under the
+stated bound on the bottom row.
+
+Write $S=K[H,z,t]$. Changes $H\mapsto x^a H+B(x,z,t)$ with
+$a\in\ZZ$ and $B\in K[z,t]$ preserve $S$. We can arrange that
+$H\in R$ and either $H=0$ or its residue $\bar H$ is transcendental
+over $\CC(z,t)$. Indeed, first clear a power of $x$. The special
+fiber ring $R/(x)$ embeds in $\CC[z,t,s]$ by
+\[
+  w=z^ps,\qquad y=-t^qs .
+\]
+The special fiber is integral by primitivity of $wt^q+yz^p$ as a
+linear polynomial in $y$, and the map is injective after inverting
+$z$. If $\bar H$ is algebraic over $\CC(z,t)$, it is independent
+of $s$ and hence belongs to $\CC[z,t]$. Subtract it and divide by $x$.
+
+This process terminates. For $H\in K[z,t]$ simply subtract $H$.
+Otherwise consider the derivation $E=U\partial_y-V\partial_w$.
+It preserves the equation and has eigenvalues $x^d,-x^d$ on $U,V$.
+Expanding in powers of $U,V$ and using $UV=z^pt^q-\delta$ gives
+$\ker E|_{R_x}=K[z,t]$. Each step lowers the $x$-adic order of
+the nonzero element $E(H)$ by one. This order is finite since
+$\bigcap_k x^kR=0$ in the Noetherian domain $R$.
+
+\section{Using both columns}\label{sec:28}
+
+After normalization we have
+\[
+  S\cap R=\CC[x,H,z,t]=S_0,\qquad S\cap x^k R=x^k S_0\quad(k\ge0),
+\]
+since $S_0/(x)\to R/(x)$ is injective and we can eliminate
+negative powers of $x$ one at a time. When $H=0$ we omit the
+extra variable in $S_0$.
+
+Assume~\eqref{eq:7}, put $b=q-j$ and let $k=\ord_x(r\rho)$.
+First suppose $k\ge1-d$. Write
+\begin{equation}
+  \begin{pmatrix}A&B\\ C&D\end{pmatrix}
+  =\delta\operatorname{diag}(r,\rho)P
+  =\begin{pmatrix}n&-\delta r\rho U\\-V&\delta r\rho m\end{pmatrix}
+  \begin{pmatrix} Z&T\\ C_0&D_0\end{pmatrix}.\label{eq:8}
+\end{equation}
+The contribution of the bottom row on the right is divisible by
+$x^{d+k}$, with $d+k\ge1$. Thus $A,B,C,D\in S_0$ by the intersection
+formula. The determinant on the left is $x^{2d+2}r\rho$.
+Multiplication gives
+\[
+  z^{p-i}(z^iA+t^b C)+x^dwA=x^{2d+1}r\rho\,(xC_0)
+\]
+and the analogous identity for $B,D$ with $D_0$.
+
+Since $z$ is a nonzerodivisor modulo $x$, induction shows that
+it is a nonzerodivisor modulo every power of $x$. The expression
+in parentheses is therefore divisible by $x^d$ in $R$ and then
+in $S_0$. Write $A=\sum A_\nu x^\nu$ with coefficients in the
+independent variables $H,z,t$, and similarly for the other entries.
+By~\eqref{eq:8}, $A_0=nz$ and $B_0=nt$. Divide the last identity and its
+companion by $x^d$. Their right sides vanish modulo $x$, giving
+\begin{equation}
+  z^i A_d+t^b C_d=-wt^b z,\qquad
+  z^i B_d+t^b D_d=-wt^{b+1} .\label{eq:9}
+\end{equation}
+Here the coefficients are evaluated at $H=\bar H$.
+The right sides depend on $s$, ruling out $H=0$. Since they are
+linear in $s$, we get $\bar H=h_0(z,t)+h_1(z,t)s$ and
+$h_1\mid z^pt^b$ by taking the greatest common divisor of their
+linear coefficients.
+
+\section{The determinant and a specialization}\label{sec:29}
+
+The description of $R/(x)$ shows that $h_1\in(z^p,t^q)$.
+As $b<q$, translation and multiplication by a constant give
+$\bar H=wt^a$ with $0\le a\le b$. At $z=0$ the second identity
+of~\eqref{eq:9} in the polynomial ring $\CC[\bar H,z,t]$ gives
+$t^b D_d=-\bar Ht^{b+1-a}$. Hence $a\le1$.
+
+If $a=1$, then at $z=0$ we have $D_d=-\bar H$ and $C_d=0$.
+For $i>1$ the coefficient of $z$ in the first identity would force
+$t^b$ to divide $\bar Ht^{b-1}$. For $i=1$ we get
+$A_d|_{z=0}\equiv-\bar Ht^{b-1}\bmod t^b$. At every order
+$\nu<d$ we have $z^i A_\nu+t^b C_\nu=0$ and likewise for
+$B_\nu,D_\nu$. All four coefficients at such orders vanish modulo
+$(z,t^b)$. Thus the coefficient of $x^{2d}$ in the determinant
+in~\eqref{eq:8} is $\bar H^2t^{b-1}$ modulo this ideal, impossible for a
+constant. We conclude that $\bar H=w$.
+
+Write $T=t+xT_1$, $c_0=xC_0$ and $d_0=xD_0$.
+From $Zd_0-Tc_0=x$ we see that $c_0,d_0$ vanish at the origin.
+Indeed $x$ lies in the square of the maximal ideal there and
+$Z,T$ have independent linear parts. At $t=0$ we have $yV=-x$ and
+\[
+  P_{12}/(\rho x^{d+1})=D_0/V=d_0/(xV) .
+\]
+To see this, use $P_{12}=-\rho U D_0$ on this section. In
+$R/(t)=\CC[x,w,z,y]/(x+yV)$ invert $z,V$, obtaining
+$\CC[x,w,z,1/z,1/V]$. Here $Zd_0=x(1+T_1c_0)$ and $Z$ is a
+unit modulo $x$, so $x$ divides $d_0$. As $H\equiv w\bmod x$,
+the independence of the residues of $H,z$ rules out negative
+powers of $x$ on the left. Its residue lies in $\CC[w,z]$.
+
+On the right the determinant gives $(1+T_1c_0)/z^{p+1}$ at
+$x=t=0$ with $z$ invertible and $y=0$. The numerator is a
+polynomial in $w,z$ with value one at the origin. This contradicts
+polynomiality of the residue and finishes the first case.
+
+\section{The linear term in the fiber parameter}\label{sec:30}
+
+It remains to consider $k\le-d$. Continue to assume~\eqref{eq:7}. Put
+$c_0=xC_0$, $d_0=xD_0$ and use the embedding
+$R/(x)\subset\CC[z,t,s]$ of Section~\ref{sec:27}. From $z\bar d_0=t\bar c_0$
+we get
+\[
+  \bar c_0=z\lambda,\qquad \bar d_0=t\lambda,
+  \qquad\lambda\in\CC[z,t,s].
+\]
+The polynomial $\lambda$ need not lie in $R/(x)$. Its coefficient
+$\lambda_1$ of $s$ satisfies
+\begin{equation}
+  \lambda_1\equiv z^{p-1}t^{q-1}\pmod{(z^p,t^q)}.\label{eq:10}
+\end{equation}
+
+To verify this, subtract $\lambda|_{s=0}(Z,T)$ from $(c_0,d_0)$.
+This leaves the determinant and $\lambda_1$ unchanged. Use the
+modified pair only to compute~\eqref{eq:10}. It vanishes modulo
+$I=(w,y)\subset R$, since $w=y=0$ implies $x=0$. In $R/I^2$
+eliminate $x$ by $x=-wt^q-yz^p$. We obtain a free module on
+$1,w,y$ over $\CC[z,t]$. Write the modified entries as
+$wA+yB$, $wC+yD$ in this quotient. Since $Z-z,T-t\in I$,
+the determinant gives
+\[
+  zC-tA=-t^q,\qquad zD-tB=-z^p.
+\]
+Consequently $A=t^{q-1}+zA'$ and $B=zB'$. Substituting
+$w=z^ps,\ y=-t^qs$ yields $z\lambda_1=z^p A-t^q B$, which
+proves~\eqref{eq:10}. We return to the original pair and the original matrix.
+
+\section{Two divisibility conditions}\label{sec:31}
+
+Put $\ell=1-k$, $\mu=x^{-k}r\rho\in\CC^*$.
+Now let $A,B,C,D$ be the entries, in row order, of
+$x^\ell\operatorname{diag}(r,\rho)P$. Take $\epsilon=1$ if $k=-d$
+and $\epsilon=0$ if $k<-d$. By~\eqref{eq:8} all four entries belong to
+$S_0$ and their reductions form the matrix
+\[
+  \begin{pmatrix}zt^b L&tt^b L\\-zz^i L&-tz^i L\end{pmatrix},
+  \qquad L=\epsilon z^{p-i}-\mu t^j\lambda .
+\]
+Indeed, before reduction the first column is
+$(x^{-k-d}n Z-\mu Uc_0,-x^{-k-d}VZ+\mu m c_0)^t$.
+The coefficient of $s$ in $L$ is nonzero by~\eqref{eq:10}, so $H\ne0$
+after normalization. The four entries imply $L\in\CC[\bar H,z,t]$.
+First divide over $\CC(z,t)[\bar H]$. Each coefficient in the
+expansion in powers of $\bar H$ becomes polynomial on multiplication
+by any of four monomials with greatest common divisor one.
+Thus it is already polynomial.
+
+We have $VA+nC=\mu x^{d+1}c_0$, and similarly for $B,D$.
+Comparing the coefficients of order $d$ as in Section~\ref{sec:28} gives
+\[
+  z^it^b sL\in\CC[\bar H,z,t].
+\]
+Indeed, dividing by $z^{p-i}$ in the special fiber as in the
+derivation of~\eqref{eq:9} yields the products of this expression with
+$z,t$, respectively, up to sign. Their coprimality gives the
+claim. Taking a ratio now gives $s\in\CC(z,t)(\bar H)$. Since
+$\bar H$ is polynomial in $s$, multiplicativity of degrees of
+rational functions shows that its degree is one. Write
+$\bar H=h_0+h_1s$.
+
+Compare the linear coefficient of $L$ and the quadratic coefficient
+of $z^it^b sL$ in $s$. We obtain
+\[
+  h_1\mid t^j\lambda_1,\qquad
+  h_1^2\mid z^i t^q\lambda_1 .
+\]
+Write $h_1=z^a t^c R_1$ with $(R_1,zt)=1$.
+By~\eqref{eq:10} the first divisibility forces $a<p$ and the second forces
+$c<q$.
+
+\section{The monomial ideal on the special fiber}\label{sec:32}
+
+As in Section~\ref{sec:29} we have $h_1\in(z^p,t^q)$, so
+\[
+  R_1\in(z^{p-a},t^{q-c}).
+\]
+Combining the two divisibilities of Section~\ref{sec:31} gives
+\[
+  z^a t^{\max(0,2c-q)}R_1^2\mid\lambda_1 .
+\]
+The first supplies the exponent of $z$, the second the exponent
+of $t$ and the square of $R_1$. This divisor itself belongs to
+$(z^p,t^q)$. In the square of the preceding ideal every term
+containing $z^{p-a}$ becomes divisible by $z^p$ after multiplication,
+and the term containing $t^{2(q-c)}$ becomes divisible by $t^q$.
+This contradicts~\eqref{eq:10} and proves Theorem~\ref{res:7}. \hfill$\square$
+
+\subsection*{Scope of the obstruction}
+
+Theorem~\ref{res:7} allows any third function $H$, any number of factors
+with entries in the \emph{same} ring $K[H,z,t]$, and all scales
+in $K^*$. It also rules out obtaining~\eqref{eq:7} by substituting
+$H\in\widehat R[1/x]$ into a polynomial matrix of determinant
+identically one in three independent variables. Indeed, approximate
+$H$ by an element of $R_x$ to arbitrarily high finite order. All
+expressions have fixed finite degree, so the conditions of~\eqref{eq:7}
+persist in the completion. The test in Section~\ref{sec:10} brings them back to $R$.
+
+Different third functions in successive factors are still possible.
+In particular the equality of classes in Section~\ref{sec:6} permits arbitrarily
+many polynomial arguments. Our eight-dimensional construction uses
+four independent arguments. The theorem also leaves open changes
+of the two retained variables and other requirements on the bottom
+row of the target matrix.
+
+\section{Arbitrary identifications of the special fiber}\label{sec:33}
+
+\begin{theorem}\label{res:8}
+Theorem~\ref{res:7} remains true if we replace the conditions on $Z,T$ by
+$Z,T\in R$ and equality of the ideals $(\bar Z,\bar T)=(z,t)$ in
+$R/(x)$. In particular the obstruction persists under every
+automorphism of the special fiber.
+\end{theorem}
+
+Indeed $(z,t)$ defines the reduced singular locus of this fiber.
+Write $P,Q$ for the residues, $P_0,Q_0$ for their constant terms
+in $s$ and $P_{\rm mat}$ for the correcting matrix. The equality
+$(P,Q)=(z,t)$ holds also in $\CC[z,t,s]$. Setting $s=0$ gives
+$(P_0,Q_0)=(z,t)$ in $\CC[z,t]$. Both pairs are coprime and the
+linear parts of $P_0,Q_0$ are independent. Thus $c_0,d_0$ again
+vanish at the origin by the determinant identity.
+
+For $k\ge1-d$ the argument of Section~\ref{sec:28} puts $nP,nQ$ in
+$\CC[z,t,\bar H]$ and gives
+\[
+  z^i(A_d,B_d)+t^b(C_d,D_d)=-wt^b(P,Q).
+\]
+Taking ratios shows that $s$ is rational in $\bar H$ over
+$\CC(z,t)$, so $\bar H=h_0+h_1s$. The coefficients of $s$
+on the right imply $h_1\mid z^pt^b$ since $P_0,Q_0$ are coprime.
+Again we may take $\bar H=wt^a$. The coefficient of $\bar H$ on
+the right is $-t^{b-a}(P_0,Q_0)$. At $z=0$ independence of the
+linear parts gives $a\le1$. If $a=1$, comparison of the term
+$zt^{b-1}$ forces $i=1$.
+
+In this last case, at $z=0$ the coefficients of $\bar H$ in
+$(C_d,D_d)$ are $-(P_0,Q_0)/t$, and those in $(A_d,B_d)$ are
+$-t^{b-1}\partial_z(P_0,Q_0)$ modulo $t^b$. The terms independent
+of $\bar H$ in all four entries at order $d$ vanish modulo
+$(z,t^b)$, as do all entries at lower orders. Hence at $z=0$ the
+coefficient of $x^{2d}\bar H^2t^{b-1}$ in the determinant is the
+nonzero determinant of the linear parts. This is impossible.
+
+\section{Completing the argument for arbitrary residues}\label{sec:34}
+
+For $\bar H=w$ we have $wt^b(P,Q)$ in $\CC[w,z,t]$ and
+$P,Q\in\CC[w,z,t,1/z]$, so $P,Q\in\CC[w,z,t]$. They vanish at
+$z=t=0$ on the original fiber where $w,y$ are free. Thus at $t=0$
+we can write $Z=zf(H,z)+xZ_1$, $T=zg(H,z)+xT_1$ with regular
+$Z_1,T_1$. As in Section~\ref{sec:29},
+\[
+  \frac{f\cdot(P_{\rm mat})_{12}-g\cdot(P_{\rm mat})_{11}}{\rho x^{d+1}}
+  =\frac{f d_0-g c_0}{xV}=\frac{1-Z_1d_0+T_1c_0}{zV} .
+\]
+Here $f,g$ stand for the indicated polynomial factors. The left
+side must reduce to a polynomial in $w,z$, whereas the last
+numerator at $x=t=y=0$ is one at the origin and the denominator
+reduces to $z^{p+1}$. This finishes the case $k\ge1-d$.
+
+Suppose $k\le-d$. Coprimality gives
+$\bar c_0=P\lambda,\ \bar d_0=Q\lambda$. Choose
+$R_1=(r_{ij})$ over $\CC[z,t]$ with
+$(z,t)^t=R_1(P_0,Q_0)^t$. Subtracting $\lambda_0(Z,T)$ as in Section~\ref{sec:30}
+gives $P_0C-Q_0A=-t^q$ and $P_0D-Q_0B=-z^p$. A particular solution is
+\[
+  (A,C)=t^{q-1}(r_{22},-r_{21}),\quad
+ (B,D)=z^{p-1}(r_{12},-r_{11}).
+\]
+The solutions differ by multiples of $(P_0,Q_0)$ in each pair.
+Using $P_0\lambda_1=z^p A-t^q B$ and
+$zr_{22}-tr_{12}=(\det R_1)P_0$ gives~\eqref{eq:10} with its right side
+multiplied by $\det R_1(0,0)\ne0$.
+
+The calculation of Section~\ref{sec:31} now puts $PL,QL$ and their products with
+$z^it^b s$ in $\CC[z,t,\bar H]$. Taking ratios again and translating
+gives $\bar H=h_1s$. For each irreducible $\pi\in\CC[z,t]$ assign
+to a nonzero polynomial $\sum a_j s^j$ the value
+\[
+ \min_{a_j\ne0}\bigl(\ord_\pi(a_j)-j\ord_\pi(h_1)\bigr).
+\]
+It is additive on products by Gauss's lemma after the substitution
+$s=S/h_1$. The smaller of the values of $P,Q$ is nonpositive
+since $P_0,Q_0$ are coprime. Thus $L,z^it^b sL$ have nonnegative
+values for every $\pi$, which means that both lie in
+$\CC[z,t,h_1s]$. We recover both divisibilities of Section~\ref{sec:31}. The
+contradiction of Section~\ref{sec:32} proves Theorem~\ref{res:8}. \hfill$\square$
+
+\section{Two factors with a common set of arguments}\label{sec:35}
+
+We now allow multiplication on both sides, at the cost of a
+stronger requirement on the first row and restrictions on the
+third function. Put $I=(z,t)$ in $R$. In the remaining sections
+$H$ denotes the third function.
+
+\begin{theorem}\label{res:9}
+Let $G$ be as in Section~\ref{sec:27}, $H\in R_x$ and
+$P,Q\in\SL_2(K[H,z,t])$. Write
+\[
+  E=\operatorname{diag}(1,x)QGP=
+  \begin{pmatrix}Z&T\\ c&e\end{pmatrix}
+\]
+Then the simultaneous conditions
+\begin{equation}
+  Z-z,\ T-t\in x^dR,\qquad c,e\in R\label{eq:11}
+\end{equation}
+cannot hold in either of the following cases. We allow the
+preliminary normalizations of Section~\ref{sec:27} that preserve the ring of arguments.
+\begin{enumerate}
+\item $H\in R$ and $\bar H\in\CC[z,t,s]$ has degree at least three in $s$.
+\item After normalization $H\in R$ and its restriction to $x=z=t=0$
+depends nontrivially on both $y$ and $w$. This includes
+$H=w+\kappa y$ for $\kappa\in\CC^*$ and $H=yw$.
+\end{enumerate}
+\end{theorem}
+
+For the parameters of Section~\ref{sec:14} the required accuracy there gives~\eqref{eq:11}.
+Both cases use the identity $Ze-Tc=x$. Locally along the plane
+$x=z=t=0$ we have $x\in I^2$ since $1+wyx^{d-1}$ is invertible
+there. Modulo $(x,z,t)^2$ the only linear relation is $x=0$, so
+$z,t$ are independent over $\CC[y,w]$ in the linear part.
+Thus $c,e$ vanish identically on this plane.
+
+\section{Replacing the third function by an indeterminate}\label{sec:36}
+
+In case 1 write $P,Q$ using an independent indeterminate $h$ in
+place of $H$. Their determinants are still one, since transcendence
+of $\bar H$ over $\CC(z,t)$ gives independence before reduction
+as well. We work in $R[h]$.
+
+For an expression
+\[
+  F=A+B_1 y+C_1 w+D_1 yw
+\]
+with coefficients in $K[h,z,t]$, we claim that $F(H)\in x^lR$
+implies $F(h)\in x^lR[h]$ for any integer $l$. Clear a common
+denominator. It suffices to prove a single step of divisibility by
+$x$ with coefficients polynomial in $x$. If $F(H)$ vanishes
+modulo $x$, then
+\[
+  \bar A+(-t^q\bar B_1+z^p\bar C_1)s-z^pt^q\bar D_1s^2=0
+  \quad\text{at }h=\bar H .
+\]
+The extension $\CC(z,t,s)$ of $\CC(z,t,\bar H)$ has degree
+$\deg_s\bar H\ge3$. Consequently $\bar A=\bar D_1=0$ and
+$(\bar B_1,\bar C_1)=\nu(z^p,t^q)$ by coprimality, already in
+the polynomial ring on the independent variables. Subtract a lift
+of $\nu$ times the defining polynomial $x+yz^p+wt^q+x^dyw$.
+All coefficients are now divisible by $x$. Division preserves the
+form of the expression and allows us to repeat the argument.
+
+Apply this observation to $Z-z,T-t,c,e$. Thus~\eqref{eq:11} holds after
+replacing $H$ by the independent variable $h$. Clearing the poles
+as above gives a matrix over $\CC[x,h,z,t,y,w]$ representing the
+same matrix in $R[h]$. Its top row has the form
+$(z,t)+x^d(\ldots)$ and its bottom row vanishes at $x=z=t=0$ for
+all $h,y,w$ by Section~\ref{sec:35}. The changes to the original entries over the
+punctured line are multiples of the defining equation with
+coefficients in $K[h,z,t]$.
+
+\section{The mixed coefficient of the determinant}\label{sec:37}
+
+At $z=t=0$ the equation becomes $x+x^dyw$. Hence the preceding
+corrections leave the coefficients of $y$ and $w$ separately
+unchanged there. In the original matrix with independent $h$ the
+coefficient of $yw$ in the determinant is $-x^d$, since in the
+free variables
+\[
+  x\det G=(z^pt^q-UV)/x^d
+\]
+and $U=t^q+x^dy$, $V=z^p+x^dw$. That matrix is affine linear
+in $y,w$. The mixed contribution from the two linear coefficient
+matrices is therefore $-x^d$ even at $z=t=0$. Yet their top rows
+are divisible by $x^d$ and their bottom rows by $x$. This
+contradiction proves case 1.
+
+\subsection*{Varying the matrix at fixed third argument}
+
+For case 2 set
+\[
+  x=u^{pq},\qquad z=u^q a,\qquad t=u^p b,\qquad
+  l=(d-1)pq .
+\]
+Take $a,b$ invertible and work in
+\[
+  \mathcal B=\CC[u,a^{\pm1},b^{\pm1},y,w]/
+  (1+w b^q+y a^p+u^l wy).
+\]
+Here $u$ is a nonzerodivisor since it does not divide the defining
+polynomial in the free ring. Eliminating $w$ gives
+$\mathcal B/(u)=\CC[a^{\pm1},b^{\pm1},y]$. Put
+\[
+  U'=b^q+u^l y,\qquad V'=a^p+u^l w,\qquad
+  \partial=U'\partial_y-V'\partial_w .
+\]
+This derivation preserves the equation and fixes $x,z,t$. By~\eqref{eq:11}
+it sends both top entries of $E$ into $x^d\mathcal B$. It sends
+both bottom entries into $u\mathcal B$ because they vanish on
+the entire plane of Section~\ref{sec:35}.
+
+\section{The leading term of the derivative}\label{sec:38}
+
+Differentiate the entries before taking the determinant. The
+preceding bounds give $\det(\partial E)\in x^d u\mathcal B$.
+After inverting $u$ the derivatives of $P,Q$ vanish modulo
+$\partial H$ by the chain rule. Hence
+\[
+  \det(\partial E)\equiv x\det(\partial G)=x^d U'V'
+  \pmod{\partial H}\quad\text{in }\mathcal B[1/u].
+\]
+The sign follows from $\partial U=x^d U'$ and $\partial V=-x^d V'$.
+We first differentiate and then reduce. We do not assume that
+$\partial$ preserves the ideal $(\partial H)$.
+
+In particular $\partial H$ cannot vanish identically. If
+$\partial H=u^N F$ with $F\in\mathcal B$ and $\bar F\ne0$ modulo
+$u$, then $\bar F$ must be a unit. Indeed, $u$ is a nonzerodivisor
+in $\mathcal B/(F)$. In an equality $uA=FB$, reduction modulo $u$
+forces $u\mid B$ since $\bar F$ is a nonzerodivisor, and we can
+cancel $u$. Thus the preceding congruence divided by $x^d$ holds
+in $\mathcal B/(F)$ itself. Reduction modulo $u$ makes the unit
+$a^pb^q$ vanish in the quotient by $\bar F$. The leading term
+must consequently have the form $\gamma a^i b^j$ with
+$\gamma\in\CC^*$ and $i,j\in\ZZ$.
+
+In case 2 put $H_0=H|_{x=z=t=0}$. Modulo $u$ the derivative is
+\[
+ b^q(H_0)_y-a^p(H_0)_w .
+\]
+This is not identically zero. For general $y,w$ with both partial
+derivatives nonzero the ratio $b^q/a^p$ varies on the line
+$w b^q+y a^p=-1$ in the variables $a^p,b^q$. Yet the derivative
+has a zero with $a,b$ invertible. Choose $y,w$ with both partial
+derivatives and $D=y(H_0)_y+w(H_0)_w$ nonzero. Such a choice
+exists since the Euler field does not annihilate a nonconstant
+polynomial in characteristic zero. Take
+\[
+ a^p=-(H_0)_y/D,\qquad b^q=-(H_0)_w/D .
+\]
+This contradicts the unit condition and proves Theorem~\ref{res:9}.
+\hfill$\square$
+
+\begingroup
+\small
+\phantomsection
+\addcontentsline{toc}{section}{\refname}
+\begin{thebibliography}{9}
+
+\bibitem{Chitayat}
+M.~Chitayat.
+\href{https://arxiv.org/abs/2611.38340}%
+{\emph{Counterexamples to Zariski cancellation in characteristic zero
+in every dimension at least four}}.
+arXiv:2611.38340 (2026).
+
+\bibitem{IZ}
+L.~Illusie and W.~Zheng.
+\href{https://arxiv.org/abs/1001.1982}%
+{\emph{Odds and ends on finite group actions and traces}}.
+arXiv:1001.1982v3 (2011).
+
+\bibitem{Kaliman}
+Sh.~Kaliman.
+\href{https://msp.org/pjm/2002/203-1/pjm-v203-n1-p08-s.pdf}%
+{\emph{Polynomials with general $\CC^2$-fibers are variables}}.
+Pacific J. Math. \textbf{203} (2002), no.~1, 161--190.
+
+\bibitem{LP}
+A.~Liendo and C.~Petitjean.
+\href{https://doi.org/10.1016/j.jpaa.2025.107911}%
+{\emph{Codimension two torus actions on the affine space}}.
+J. Pure Appl. Algebra \textbf{229} (2025), no.~5, 107911.
+\href{https://arxiv.org/abs/2411.14645}{arXiv:2411.14645}.
+
+\bibitem{Three}
+\href{https://github.com/rualss/nonlinearizable-torus-actions/blob/main/paper/torus.pdf}%
+{\emph{Nonlinearizable torus actions of complexity three on affine space}}.
+Companion paper.
+
+\bibitem{Cancel}
+OpenAI.
+\href{https://github.com/openai/math/tree/main/preprints/An-explicit-failure-of-complex-affine-space-cancellation-September-23-2026}%
+{\emph{An explicit failure of complex affine-space cancellation}}.
+Preprint, 23 September 2026.
+
+\bibitem{Embedding}
+OpenAI.
+\href{https://github.com/openai/math/tree/main/preprints/An-explicit-noncoordinate-polynomial-with-affine-three-space-zero-fibre-September-24-2026}%
+{\emph{An explicit noncoordinate polynomial with affine three-space zero fibre}}.
+Preprint, 24 September 2026.
+
+\bibitem{Quillen}
+D.~Quillen.
+\href{https://gdz.sub.uni-goettingen.de/id/PPN356556735_0036?tify=%7B%22pages%22%3A%5B173%5D%7D}%
+{\emph{Projective modules over polynomial rings}}.
+Invent. Math. \textbf{36} (1976), 167--171.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

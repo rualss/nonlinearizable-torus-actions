@@ -1,0 +1,71 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+OK  ComplexityTwo/Gluing.lean
+OK  ComplexityTwo/Paths.lean
+OK  ComplexityTwo/Rows.lean
+OK  ComplexityTwo/Power.lean
+OK  ComplexityTwo/Compare.lean
+OK  ComplexityTwo/Universal.lean
+OK  ComplexityTwo/Roots.lean
+OK  ComplexityTwo/Approx.lean
+OK  ComplexityTwo/Bridge.lean
+OK  ComplexityTwo/Source.lean
+OK  ComplexityTwo/Target.lean
+OK  ComplexityTwo/Projective.lean
+OK  ComplexityTwo/Lattice.lean
+OK  ComplexityTwo/FiniteSplit.lean
+OK  ComplexityTwo/Dilation.lean
+OK  ComplexityTwo/Bezout.lean
+OK  ComplexityTwo/Retract.lean
+OK  ComplexityTwo/Transfer.lean
+OK  ComplexityTwo.lean
+'ComplexityTwo.Rows.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.Rows.power_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.Rows.power_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.Rows.compare_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.Rows.basic_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.Rows.series_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.Roots.inverse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.Approx.matrix_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.Bridge.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.Source.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.Source.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.Source.forward_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.Source.backward_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.Target.split_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.Target.difference' depends on axioms: [propext, Quot.sound]
+'ComplexityTwo.Target.recover_y' depends on axioms: [propext, Quot.sound]
+'ComplexityTwo.Target.cancellation' depends on axioms: [propext, Quot.sound]
+'ComplexityTwo.Target.coordinateEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.Gluing.completion_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.Gluing.completion_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.Gluing.completion_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.Gluing.completion_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.Lattice.lattice_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.Gluing.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.Gluing.global_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.bezout_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.Dilation.finite_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.Dilation.taylor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.Dilation.normalized_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.FiniteSplit.approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.FiniteSplit.finite_description' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.FiniteSplit.product_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.FiniteSplit.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.FiniteSplit.projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.FiniteSplit.idempotent' depends on axioms: [propext, Quot.sound]
+'ComplexityTwo.FiniteSplit.matrixBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.FiniteSplit.basis_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.Retract.theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.Retract.theta_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.Retract.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.Retract.stable_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.Retract.stable_implies_retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTwo.Retract.polynomial_retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 43 axiom reports.
+Compiler index: 222 names. Union with source: 228 names.
+Indexed declarations present in the export: 228/228
+Declarations including dependencies: 18210
+Axioms in export: [Classical.choice, Quot.sound, propext]
+Nanoda accepted the export with unpermitted_axiom_hard_error = true.
+Lake accepted the same export in paranoid mode.
