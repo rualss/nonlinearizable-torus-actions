@@ -34,6 +34,7 @@ public import KorasRussell.RelativeCancellation.Line
 public import KorasRussell.RelativeCancellation.MonomialResidue
 public import KorasRussell.RelativeCancellation.OpenCancellation
 public import KorasRussell.Stabilization.Elimination
+public import KorasRussell.Stabilization.Family
 
 /-!
 Selected results for statement comparison. The constructions and their
@@ -400,5 +401,34 @@ theorem freudenburgSlice (k : Type*) [Field k] [CharZero k] [IsAlgClosed k] :
       φ (Polynomial.C v) = Polynomial.C v ∧
       ∀ p, D (φ p) = φ (Polynomial.derivative p) :=
   Relative.freudenburgSlice k
+
+theorem markedDouble (k : Type*) [Field k] [CharZero k] (q : ℕ) (hq : Odd q) :
+    ∃ e : MvPolynomial (Fin 2) (KR k 2 1 2) ≃ₐ[k] MvPolynomial (Fin 2) (KR k 2 q 2),
+      e (MvPolynomial.C (KR.t k 2 1 2)) = MvPolynomial.C (KR.t k 2 q 2) ∧
+      MvPolynomial.C (KR.t k 2 q 2) ∣ e (MvPolynomial.C (KR.x k 2 1 2)) - MvPolynomial.C (KR.x k 2 q 2) ∧
+      MvPolynomial.C (KR.t k 2 q 2) ∣ e (MvPolynomial.C (KR.y k 2 1 2)) - MvPolynomial.C (KR.y k 2 q 2) ∧
+      MvPolynomial.C (KR.t k 2 q 2) ∣ e (MvPolynomial.C (KR.z k 2 1 2)) - MvPolynomial.C (KR.z k 2 q 2) :=
+  oddDoubleCylinder k q hq
+
+theorem doubleOverLine : type_of% @KorasRussell.oddDoubleOverLine :=
+  @KorasRussell.oddDoubleOverLine
+
+theorem punctured : type_of% @KorasRussell.puncturedComparison :=
+  @KorasRussell.puncturedComparison
+
+theorem localizes : type_of% @KorasRussell.localizedTransition :=
+  @KorasRussell.localizedTransition
+
+theorem family : type_of% @KorasRussell.oddPolynomial :=
+  @KorasRussell.oddPolynomial
+
+theorem cubic : type_of% @KorasRussell.russellCubic :=
+  @KorasRussell.russellCubic
+
+theorem higher : type_of% @KorasRussell.oddPolynomialHigher :=
+  @KorasRussell.oddPolynomialHigher
+
+theorem threshold : type_of% @KorasRussell.stabilizationThreshold :=
+  @KorasRussell.stabilizationThreshold
 
 end KorasRussell.Results

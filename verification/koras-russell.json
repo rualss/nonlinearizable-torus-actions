@@ -76,7 +76,15 @@
     "KorasRussell.Results.cubicProjection",
     "KorasRussell.Results.monomialResidue",
     "KorasRussell.Results.monomialSlice",
-    "KorasRussell.Results.freudenburgSlice"
+    "KorasRussell.Results.freudenburgSlice",
+    "KorasRussell.Results.markedDouble",
+    "KorasRussell.Results.doubleOverLine",
+    "KorasRussell.Results.punctured",
+    "KorasRussell.Results.localizes",
+    "KorasRussell.Results.family",
+    "KorasRussell.Results.cubic",
+    "KorasRussell.Results.higher",
+    "KorasRussell.Results.threshold"
   ],
   "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
 }

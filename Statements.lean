@@ -27,3 +27,4 @@ public import Statements.RelativeLine
 public import Statements.Projection
 public import Statements.MonomialResidue
 public import Statements.Freudenburg
+public import Statements.Stabilization

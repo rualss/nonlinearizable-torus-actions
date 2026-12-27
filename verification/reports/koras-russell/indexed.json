@@ -8,20 +8,20 @@
    {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
    "lean4lean":
    {"output":
-    {"proc": {"stdout": "checked 46219 declarations\n", "stderr": ""}},
+    {"proc": {"stdout": "checked 48104 declarations\n", "stderr": ""}},
     "judgement": "success"},
    "con-ron":
    {"output":
     {"proc":
-     {"stdout": "con-ron: accepted 46222 declarations (--verified)\n",
+     {"stdout": "con-ron: accepted 48107 declarations (--verified)\n",
       "stderr": ""}},
     "judgement": "success"},
    "con-leche":
    {"output":
     {"proc":
-     {"stdout": "con-leche: accepted 46222 declarations (--verified)\n",
+     {"stdout": "con-leche: accepted 48107 declarations (--verified)\n",
       "stderr":
-      "con-leche: stats: phases: parse 0.2s (index 0.0s), check 2.4s\ncon-leche: stats: check pool: 2.417s wall, 18 workers, 46222 records, busy 43.076s (99.0%); tail 0.021s after the last start, 18 busy then, 0.046s worker-time in it (12.0%)\ncon-leche: stats: peak RSS 0.81 GiB\n"}},
+      "con-leche: stats: phases: parse 0.3s (index 0.0s), check 2.9s\ncon-leche: stats: check pool: 2.964s wall, 18 workers, 48107 records, busy 52.236s (97.8%); tail 0.065s after the last start, 18 busy then, 0.141s worker-time in it (12.0%)\ncon-leche: stats: peak RSS 0.80 GiB\n"}},
     "judgement": "success"},
    "Lean paranoid":
    {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},

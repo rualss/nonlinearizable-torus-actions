@@ -171,3 +171,54 @@ example : Gluing.Closed x f ↔ (∀ a, f x ∣ f a → x ∣ a) ∧ (∀ b, ∃
   Gluing.closed_iff x f
 
 end Gluing
+
+section Russell
+
+open MvPolynomial
+namespace DirectCylinder
+
+noncomputable section
+
+/-- Literal presentation, independent of the model used by the construction. -/
+def relation (d q : ℕ) : MvPolynomial (Fin 4) ℂ :=
+  X 0 + X 0 ^ d * X 1 + X 2 ^ 2 + X 3 ^ q
+
+abbrev R (d q : ℕ) := MvPolynomial (Fin 4) ℂ ⧸ Ideal.span {relation d q}
+
+def c (q : ℕ) (i : Fin 4) : MvPolynomial (Fin 2) (R 2 q) :=
+  C (Ideal.Quotient.mk (Ideal.span {relation 2 q}) (X i))
+
+example : Nonempty (MvPolynomial (Fin 2) (R 2 3) ≃ₐ[ℂ] MvPolynomial (Fin 5) ℂ) :=
+  KorasRussell.russellCubic
+
+example (q d : ℕ) (hq : Odd q) (hd : 2 ≤ d) :
+    Nonempty (MvPolynomial (Fin 2) (R d q) ≃ₐ[ℂ] MvPolynomial (Fin 5) ℂ) :=
+  KorasRussell.oddPolynomial ℂ q d hq hd
+
+/-- Check the structural homomorphism of the line and all three congruences
+without using the predicates describing a step of the construction. -/
+example (q : ℕ) (hq : Odd q) :
+    ∃ φ : MvPolynomial (Fin 2) (R 2 1) ≃ₐ[ℂ] MvPolynomial (Fin 2) (R 2 q),
+      φ.toAlgHom.comp (Polynomial.aeval (R := ℂ) (c 1 3)) = Polynomial.aeval (c q 3) ∧
+      ∀ i : Fin 4, i ≠ 3 → φ (c 1 i) - c q i ∈ Ideal.span {c q 3} := by
+  obtain ⟨φ,ht,hx,hy,hz⟩ := KorasRussell.oddDoubleCylinder ℂ q hq
+  refine ⟨φ, ?_, ?_⟩
+  · apply Polynomial.algHom_ext
+    rw [AlgHom.comp_apply, Polynomial.aeval_X, Polynomial.aeval_X]
+    exact ht
+  · intro i hi
+    rw [Ideal.mem_span_singleton]
+    fin_cases i
+    · exact hx
+    · exact hy
+    · exact hz
+    · exact (hi rfl).elim
+
+example (q : ℕ) : Stable.t ℂ q = c q 3 := rfl
+example (q : ℕ) : Stable.xyz ℂ q 0 = c q 0 := rfl
+example (q : ℕ) : Stable.xyz ℂ q 1 = c q 1 := rfl
+example (q : ℕ) : Stable.xyz ℂ q 2 = c q 2 := rfl
+
+end
+end DirectCylinder
+end Russell
