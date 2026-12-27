@@ -1,0 +1,63 @@
+{"version": "0.1.0",
+ "sandboxed": true,
+ "report":
+ {"resolve_dependencies":
+  {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+  "kernel_reports":
+  {"nanoda":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+   "lean4lean":
+   {"output":
+    {"proc": {"stdout": "checked 26104 declarations\n", "stderr": ""}},
+    "judgement": "success"},
+   "con-ron":
+   {"output":
+    {"proc":
+     {"stdout": "con-ron: accepted 26107 declarations (--verified)\n",
+      "stderr": ""}},
+    "judgement": "success"},
+   "con-leche":
+   {"output":
+    {"proc":
+     {"stdout": "con-leche: accepted 26107 declarations (--verified)\n",
+      "stderr":
+      "con-leche: stats: phases: parse 0.1s (index 0.0s), check 0.8s\ncon-leche: stats: check pool: 0.862s wall, 18 workers, 26107 records, busy 15.272s (98.3%); tail 0.013s after the last start, 18 busy then, 0.039s worker-time in it (16.1%)\ncon-leche: stats: peak RSS 0.35 GiB\n"}},
+    "judgement": "success"},
+   "Lean paranoid":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+   "Lean default":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"}},
+  "export_solution":
+  {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+  "export_challenge":
+  {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+  "config":
+  {"theorem_names":
+   ["KorasRussell.Results.cylinders",
+    "KorasRussell.Results.levels",
+    "KorasRussell.Results.elimination",
+    "KorasRussell.Results.cover",
+    "KorasRussell.Results.comparisonEquiv",
+    "KorasRussell.Results.intrinsic",
+    "KorasRussell.Results.slice",
+    "KorasRussell.Results.localSliceEquiv",
+    "KorasRussell.Results.closed",
+    "KorasRussell.Results.logarithmic"],
+   "solution_module": "KorasRussell",
+   "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+   "definition_names": null,
+   "challenge_module": "Statements"},
+  "compare_statements":
+  {"output": {"str": {"string": ""}}, "judgement": "success"},
+  "check_axioms": {"output": {"str": {"string": ""}}, "judgement": "success"},
+  "build_solution":
+  {"output":
+   {"proc":
+    {"stdout": "Build completed successfully (4597 jobs).\n", "stderr": ""}},
+   "judgement": "success"},
+  "build_challenge":
+  {"output":
+   {"proc":
+    {"stdout": "Build completed successfully (4600 jobs).\n", "stderr": ""}},
+   "judgement": "success"}},
+ "judgement": "accepted"}

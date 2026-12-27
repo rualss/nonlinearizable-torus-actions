@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Statements",
+  "solution_module": "KorasRussell",
+  "theorem_names": [
+    "KorasRussell.Results.cylinders",
+    "KorasRussell.Results.levels",
+    "KorasRussell.Results.elimination",
+    "KorasRussell.Results.cover",
+    "KorasRussell.Results.comparisonEquiv",
+    "KorasRussell.Results.intrinsic",
+    "KorasRussell.Results.slice",
+    "KorasRussell.Results.localSliceEquiv",
+    "KorasRussell.Results.closed",
+    "KorasRussell.Results.logarithmic"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}
