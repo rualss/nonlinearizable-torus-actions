@@ -334,12 +334,15 @@ preserving the chosen element. Consequently it equals a polynomial in $x$.
 The [formal proof](../../KorasRussell/Cylinders/Bases/MakarLimanov.lean#L163)
 uses injectivity of the map to the fraction field to return to $R_d$.
 
-## 11. Polynomiality and stabilization levels
+### Polynomiality and stabilization levels
 
 In a polynomial ring with at least two variables, every generator lies
 in the kernel of a nonzero partial derivative. Thus the Derksen invariant
 is the whole ring. In $R_d$ it is proper by the boundary witness of §9.
-Transporting the partial derivatives rules out a polynomial presentation.
+Transporting the partial derivatives rules out a polynomial presentation in at least two variables.
+The [version for every index set](../../KorasRussell/Cylinders/Bases/Coordinates.lean#L90)
+uses the common kernel calculation. In a polynomial presentation of the threefold ring, $x$ would be annihilated by every partial derivative in the new
+coordinates and hence be constant, contradicting injectivity on $k[x,z,t]$.
 In particular, $\operatorname{Spec}R_d$ is not affine three-space.
 
 It follows from §4 that the sets
@@ -351,3 +354,236 @@ $$
 coincide for all $d\ge2$ and exclude zero. The [statement and proof](../../KorasRussell/Cylinders/Bases/Nonpolynomial.lean#L97)
 also apply if the set is empty. Existence of a positive stabilization is
 a further assertion.
+
+In fact every isomorphism of bases takes $x$ to a nonzero scalar
+multiple of $x$. In §9 the restrictions in both directions take $x$
+to a multiple of itself. Composing and cancelling $x$ shows that
+the multipliers are units of polynomial rings. See
+[the axis theorem](../../KorasRussell/Cylinders/Bases/Axis.lean#L24).
+
+## 11. Two consequences for the one-variable cylinder
+
+The first consequence concerns the original free variable $s$. If
+$g\in A^\times$, then $f+sg$ cannot be a coordinate in a polynomial
+presentation of $A[s]$ over $k$. Indeed the fibre at zero is isomorphic
+to $A$, by evaluation at $s=-f/g$, and a coordinate fibre would be
+polynomial. The formal proof of
+[`unitSlopeNotCoordinate`](../../KorasRussell/Cylinders/UnitSlope.lean#L83)
+constructs the induced equivalence on coefficient rings. This argument
+does not cover a nonunit slope or a coordinate independent of $s$.
+
+For the second consequence assume $k$ algebraically closed and put
+$D=\partial_s$. Let $E$ be any locally nilpotent derivation on $A[s]$
+with $Ex\ne0$. Then the bracket rank of $D,E$ in the
+[finite rank criterion](BracketRank.md) is at least three, and there is
+no pair of algebraically independent common invariants. Indeed their
+kernels differ. If the first three fields $D,E,[D,E]$ were dependent,
+the criterion for restriction to the kernel would make $E|_A$ a regular
+multiple of a locally nilpotent derivation on $A$. Section 10 would give
+$Ex=0$. The algebra $A[s]$ is factorial by
+[polynomial base change](Factorial.md) and has
+[transcendence degree four](../../KorasRussell/Cylinders/Transcendence.lean#L54),
+as required by the rank theorem.
+
+This is [`movingXRank`](../../KorasRussell/Cylinders/MovingRank.lean#L67).
+It isolates the moving-$x$ case of Theorem 2 in the ninth-cycle manuscript
+on common invariants. The result does not imply that every coordinate
+derivation of a hypothetical polynomial presentation of the cylinder
+moves $x$.
+
+## 12. The degree of x in a free variable
+
+**Theorem.** Suppose $k$ is algebraically closed of characteristic zero,
+$p,q\ge 2$ are coprime and $d\ge 2$. For every $k$-algebra isomorphism
+$R_d[s]\simeq T[w]$ the degree of $x$ in $w$ differs from one.
+The coefficient algebra $T$ can be arbitrary. Equivalently, if $E$ is a
+locally nilpotent derivation of $R_d[s]$ with a global slice, then
+$E^2x=0$ implies $Ex=0$.
+
+See [`cylinderXNotLinear`](../../KorasRussell/Cylinders/Linear/AxisObstruction.lean#L91)
+and [`sliceXNotLinear`](../../KorasRussell/Cylinders/Linear/AxisObstruction.lean#L107).
+For the second assertion, a slice $w$ with $Ew=1$ gives
+$R_d[s]=(\ker E)[w]$ by the [slice theorem](Relative.md).
+If $E^2x=0$, both $Ex$ and $x-(Ex)w$ belong to the kernel.
+Conversely use $E=\partial_w$ in a proposed decomposition.
+The theorem permits degree zero, as happens in the original presentation.
+It concerns the expression for $x$ in a new variable. Section 11 considers
+the degree of a proposed coordinate in the original variable $s$.
+
+We follow the ninth-cycle manuscript *The first function of the cylinder
+cannot be linear in a slice*, §§1–6. Our proof uses a reduced fraction
+at the exceptional fibre, Krull's height theorem on ordinary fibres and
+faithfully flat descent on an auxiliary surface.
+
+Suppose $x=aw+b$ with $a,b\in T$ and $a\ne0$. Then $T$ is a finitely
+generated factorial domain of transcendence degree three. Indeed, the
+polynomial ring $T[w]$ has these properties with transcendence degree
+four. Finite generation descends by evaluation at zero, and unique
+factorization descends by the same retraction and Noetherianity.
+See [Coefficients.lean](../../KorasRussell/CyclicCovers/Coefficients.lean).
+Write $B=T[w]$.
+
+## 13. Two distinct prime factors of the slope
+
+Specializing at $x=0$ and parametrizing the cusp gives
+$$
+ \rho:B\longrightarrow N=k[\lambda,y,s],\qquad
+ z\mapsto\lambda^q,\qquad t\mapsto\epsilon\lambda^p,
+ \qquad \epsilon^q=-1.
+$$
+The kernel is $(x)$, by reduction in $z$ and comparison of exponents
+modulo $p$. No image has order one in $\lambda$, since differentiation
+in $\lambda$ sends every image into $(\lambda)$. Also
+$\lambda^M N\subseteq\rho(B)$ for $M=pq-p-q+1$ by the two-generator
+Frobenius number theorem. See
+[SpecialMap.lean](../../KorasRussell/Cylinders/Linear/SpecialMap.lean)
+and [SpecialFibre.lean](../../KorasRussell/Cylinders/Linear/SpecialFibre.lean).
+
+Write $F=\rho|_T$. This map is injective by comparison of degrees in
+$w$. For every $u\in\rho(B)$ some $F(a)^n u$ belongs to $F(T)$,
+since $F(a)\rho(w)=-F(b)$. Apply this to $\lambda^M$ and
+$\lambda^{M+1}$, use a common denominator and cancel common factors
+in $T$. We obtain nonzero relatively prime $u,v\in T$ with
+$$
+ F(u)=\lambda F(v).
+$$
+The gap at order one forces $F(v)=\lambda r$ for some $r\in N$.
+
+Put $m=M+2$. Both quotients $F(v)^m/F(u)$ and $F(u)^m/F(v)$ lie in
+$\rho(B)$ by the conductor bound. For example, the first is
+$\lambda^M r^{M+1}$. Clearing powers of $F(a)$ shows that
+$u\mid a^i v^m$ and $v\mid a^j u^m$ for some $i,j$. Thus each divides
+a power of $a$. Choose prime factors $f\mid u$ and $g\mid v$ with
+$\lambda\mid F(f)$ and $\lambda\mid F(g)$. They are relatively prime
+and both divide $a$. Moreover
+$$
+ v^m\in(f,b),\qquad u^m\in(g,b)
+$$
+in $T$. For the first containment, write $F(v)^m=F(u)\rho(G)$ with
+$G\in B$. Then $v^m-uG\in(aw+b)$, and evaluation at $w=0$ suffices.
+The formal argument appears in
+[Clearing.lean](../../KorasRussell/Cylinders/Linear/Clearing.lean)
+and [Columns.lean](../../KorasRussell/Cylinders/Linear/Columns.lean).
+
+## 14. A derivation on the surface
+
+Let $D$ be the original translation $\partial_s$, transported to $B$.
+It cannot kill $T$, since $Dx=0$ would force $Dw=0$ as well.
+Let $m$ now denote the maximal degree in $w$ of the values of $D$ on
+$T$. It exists by finite generation and the Leibniz rule.
+The equation $D(aw+b)=0$ gives $\deg_w Dw\le m+1$. The homogeneous
+derivation of shift $m$ acts by
+$$
+ D_0(t)=w^m\delta(t)\quad(t\in T),\qquad D_0w=h w^{m+1}
+$$
+where $\delta(t)$ and $h$ are the respective coefficients.
+The coefficient of degree $n+jm$ in $D^j P$ for $\deg P\le n$
+is the one obtained by applying $D_0^j$ to the term of degree $n$.
+Thus $D_0$ is locally nilpotent. It kills $w$ by divisibility and
+kills $aw$ by the initial equation. Hence $\delta$ is nonzero, locally
+nilpotent, and kills $a$. See
+[UnivariateLeading.lean](../../KorasRussell/Cylinders/Linear/UnivariateLeading.lean)
+and [TopDerivation.lean](../../KorasRussell/Cylinders/Linear/TopDerivation.lean).
+
+Write $S=T/(f)$, and continue to denote residue classes by the same
+letters. The derivation $\delta$ fixes $f,g,v$ by factorial closure.
+Divide $\delta$ by the largest common power of $f$ in its values.
+Since $f$ is invariant, the quotient is still locally nilpotent
+and induces a nonzero locally nilpotent derivation on $S$. Its kernel
+contains $g,v$ and also $b$, since $b$ divides the nonzero class of
+$v^m$ with the exponent from §13.
+
+Here $\operatorname{trdeg}_k S\le2$. Indeed, lift a transcendence
+basis of $S$ to $T$. The algebra generated by the lifts embeds into $S$.
+If $f$ were algebraic over this algebra, some nonzero element of it
+would be divisible by $f$, by taking a polynomial relation with nonzero
+constant term. This contradicts the embedding. Consequently, once $b$
+is known to be transcendental, $g$ must be algebraic over $k[b]$ in $S$.
+Otherwise a derivation fixing both would vanish by characteristic zero.
+See [PrimitiveRestriction.lean](../../KorasRussell/Cylinders/Linear/PrimitiveRestriction.lean)
+and [SurfaceDependence.lean](../../KorasRussell/Cylinders/Linear/SurfaceDependence.lean).
+
+## 15. Nonempty fibres and generic primality
+
+At every $\alpha\ne0$, elimination of $y$ gives
+$B/(x-\alpha)\simeq k[z,t,s]$. The restriction of the quotient map to
+$T$ is again injective, and again every element becomes an image from
+$T$ after multiplication by a power of $a$. The image of $f$ is a
+nonunit because all units are scalars. At $\alpha=0$, the same follows
+from $\lambda\mid F(f)$. Modulo $f$, the class of $x$ is $b$.
+Consequently $b-\alpha$ is a nonunit in $S$ for every $\alpha$, and
+in particular $b$ is transcendental over $k$.
+
+Write $a=f^r c$ with $f\nmid c$. In all but finitely many nonzero
+fibres, the images of $f$ and $c$ are relatively prime. Indeed, the
+preimage $P$ of a common prime divisor is a prime ideal of $B$ generated
+by $x-\alpha$ and a lift of the prime element. Its height is at most
+two by Krull's height theorem. Since $(0)\subsetneq(f)\subsetneq P$,
+it is minimal over $(f,c)$. There are finitely many such minimal primes,
+and $P$ determines $\alpha$ uniquely.
+See [OrdinaryFibre.lean](../../KorasRussell/Cylinders/Linear/OrdinaryFibre.lean)
+and [GenericCoprimality.lean](../../KorasRussell/Cylinders/Linear/GenericCoprimality.lean).
+
+In such a fibre suppose $\bar f=u_1u_2$. Clear denominators to write
+$\bar a^{m_i}u_i=\bar v_i$ with $v_i\in T$. Injectivity gives
+$v_1v_2=a^{m_1+m_2}f$ in $T$. Write $v_1=f^j h$ with $f\nmid h$,
+so $h$ divides a power of $c$. Thus $\bar h$ is relatively prime to
+$\bar f$. Comparing
+$$
+ \bar f^{rm_1}\bar c^{m_1}u_1=\bar f^j\bar h
+$$
+gives two cases. If $j\le rm_1$, then $u_1\mid\bar h$, so $u_1$
+is a unit. Otherwise $\bar f\mid u_1$, so $u_2$ is a unit.
+Thus $\bar f$ is prime in the polynomial fibre. The quotient by
+$\bar f$ is $(S/(b-\alpha))[w]$, proving that $b-\alpha$ is prime
+in $S$ for all but finitely many $\alpha$.
+See [PrimePersistence.lean](../../KorasRussell/Cylinders/Linear/PrimePersistence.lean)
+and [SurfaceFibres.lean](../../KorasRussell/Cylinders/Linear/SurfaceFibres.lean).
+
+## 16. Descent to the parameter algebra
+
+We use the following independent
+[descent theorem](../../KorasRussell/Cylinders/Linear/PolynomialDescent.lean#L59).
+Let $S$ be a finite type integral $k$-algebra and $b\in S$
+transcendental. Assume each $b-\alpha$ is a nonunit and all but finitely
+many are prime. Every $g\in S$ algebraic over $R=k[b]$ belongs to $R$.
+
+The $R$-module $S$ is flat since $R$ is a principal ideal domain and
+$S$ is torsion-free. It is faithfully flat because every nonunit of
+$R$ remains a nonunit. For a nonzero nonunit, take a linear factor.
+Consider $Z=S\otimes_R S$ and its two maps $\eta,\xi:S\to Z$.
+It suffices by faithfully flat descent to prove
+$\eta(g)=\xi(g)$. Every nonzero element of $S$ has regular image
+under $\eta$, by flatness of $Z$ over the left copy of $S$.
+
+Take a nonzero polynomial relation $P(g)=0$ over $R$, with leading
+coefficient $r$. On every integral fibre on which the image of $r$
+is nonzero, the relation specializes to a nonzero polynomial over $k$.
+Thus $g$ reduces to a scalar there. Put $L=r\prod_\alpha(b-\alpha)$,
+where the product ranges over the exceptional parameters for primality.
+At every $k$-point of $Z$ the two values of $b$ agree. It follows that
+$\eta(L)(\eta(g)-\xi(g))$ vanishes at every such point and hence is
+nilpotent, since $Z$ is of finite type over $k$. Regularity of $\eta(L)$
+gives nilpotence of $\eta(g)-\xi(g)$.
+
+Choose a relation $P$ of minimal degree. Then $P'(g)\ne0$.
+Put $a=\eta(g)$ and $c=\xi(g)$. Over $Z$ write
+$P(X)=(X-a)Q(X)$. We have $(a-c)Q(c)=0$, while
+$Q(a)=\eta(P'(g))$ is regular. Since $a-c$ divides $Q(a)-Q(c)$,
+the equality $(a-c)^{n+1}=0$ gives $(a-c)^nQ(a)=0$ for every $n\ge1$
+with this property. Successive cancellation shows $a=c$.
+See [FlatParameter.lean](../../KorasRussell/Cylinders/Linear/FlatParameter.lean),
+[ScalarSpecialization.lean](../../KorasRussell/Cylinders/Linear/ScalarSpecialization.lean),
+[NilDifference.lean](../../KorasRussell/Cylinders/Linear/NilDifference.lean)
+and [SimpleRoots.lean](../../KorasRussell/Cylinders/Linear/SimpleRoots.lean).
+
+## 17. Finishing the degree-one obstruction
+
+Apply §16 to $S=T/(f)$, with $g$ the second prime of §13.
+We have $g=P(b)\bmod f$ with $P\in k[X]$. All of $F(f),F(g),F(b)$
+are divisible by $\lambda$, so $P(0)=0$. Since $F(b)=-F(a)\rho(w)$
+and $f\mid a$, this proves $F(f)\mid F(g)$. Interchange $f$ and $g$
+to obtain the opposite divisibility. All units of $N$ are scalars.
+Injectivity on $T$ would then make $f$ and $g$ associates, contrary
+to their coprimality. This is the contradiction in
+[ColumnComparison.lean](../../KorasRussell/Cylinders/Linear/ColumnComparison.lean).

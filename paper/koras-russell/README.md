@@ -30,6 +30,23 @@ is a domain with unique factorization. Its units are exactly $K^\times$, and $u-
 
 **Common invariants.** Let $D,E$ be nonzero locally nilpotent derivations with distinct kernels on a factorial domain of transcendence degree four over a field of characteristic zero. The transcendence degree of their common kernel plus the rank of the five fields $D,E,[D,E],[D,[D,E]],[E,[D,E]]$ equals four. A common algebraically independent pair exists exactly when the three fields $D,E,[D,E]$ are dependent. See the [bracket criterion](BracketRank.md) and [explicit direction schemes](Directions.md), including polynomial kernels with no admissible direction or a unique projective direction in the given coordinates.
 
+**The first function in a one-variable cylinder.** For an algebraically closed field of characteristic zero, $p,q\ge2$ coprime and $d\ge2$, a decomposition $R_{p,q,d}[s]=T[w]$ cannot have $\deg_w x=1$. The [proof](Cylinders.md#12-the-degree-of-x-in-a-free-variable) requires no polynomiality of $T$. For any locally nilpotent derivation $E$ with a global slice one obtains $E^2 x=0\Rightarrow Ex=0$.
+
+**Splitting in polynomial covers.** In characteristic zero under the polynomial base change hypotheses, put $B=R_{p,q,d}^{[m]}=T[w]$ and $x=g(w)$, with $g,Q$ nonconstant. Set $L=\operatorname{Frac}(T)$. The generic curve $Q(u)=g(w)$ over $L$ is smooth and geometrically integral. For each prime element $f$ of $T$, let $r_f$ count irreducible factors over the function field of the divisor. Put $s$ equal to the number of irreducible factors over $L$ of $Y^{\gcd(\deg Q,\deg g)}-\operatorname{lc}(g)/\operatorname{lc}(Q)$. Then
+
+$$
+\big(L[w,u]/(Q(u)-g(w))\big)^\times\simeq L^\times\times\mathbb Z^N,
+\qquad N=\sum_{f\,/\,\sim}(r_f-1)<s.
+$$
+
+Only finitely many terms are nonzero. The [splitting theorems](Splitting.md) cover arbitrary polynomial base changes and give additional divisibility results for cyclic covers. For double covers the [norm and Pell tests](Discriminant.md#4-the-split-divisor-and-the-pell-equation) characterize the possible split prime, up to association, including the case of nonsquare leading coefficient.
+
+**Relative cancellation.** Write $A=K[x,y,z]$, $u=xz-y^m$, $S=xG(x,u)+F(u)y$, and $xv=S^m+uF(u)^m$. The [divided difference](PolynomialPair.md) gives $v$ as an actual polynomial. If $K$ has characteristic zero, $m\ge2$, $F\ne0$, $A^{[n]}=C^{[n]}$ and $u,v\in C$, then after inverting $F(u)v$ the algebra $C$ becomes a polynomial line over the corresponding open part of the marked plane. The proof uses [relative line cancellation](RelativeLine.md) over factorial domains containing $\mathbb Q$.
+
+For $K$ algebraically closed of characteristic zero, $F(U)=U$ and $G(X,0)=X^{r-1}$ with $r\ge2$, the [global theorem](HomogeneousCancellation.md) gives an equivalence $A\simeq C$ preserving both marks. The theorem includes all numbers of free variables. Its slice version gives an automorphism conjugating a locally nilpotent derivation with $Du=Dv=0$ and $D(s)=1$ on $A[l]$ to $\partial_l$ while preserving the marks.
+
+**Gluing over a principal divisor.** The [finite-order theorem](Gluing.md) starts with integral functions that generate off the divisor and reduce to a prescribed isomorphism on the divisor. It produces an equivalence between the polynomial extensions, with the same base functions modulo the parameter. Constructing the input functions is a separate step for each application.
+
 ### Correspondence with the research manuscripts
 
 | Source and scope | Lean entry points |
@@ -44,6 +61,14 @@ is a domain with unique factorization. Its units are exactly $K^\times$, and $u-
 | Cycle 10, *Primitive discriminant*, §1, square leading term | [Primality](../../KorasRussell/Discriminant/Primitive.lean#L68), [pencil](../../KorasRussell/Discriminant/Pencil.lean#L77) |
 | Cycle 9, *A common pair*, Theorem 1 | [Rank](../../KorasRussell/Derivations/Rank.lean#L158), [matrix test](../../KorasRussell/Derivations/Generators.lean#L121), [restrictions to kernels](../../KorasRussell/Derivations/CommonKernel.lean#L124) |
 | Cycle 9, *Two direction schemes*, §§1–3, and cycle 10, *The direction scheme*, §7 | [Quadrics](../../KorasRussell/Derivations/Directions/Quadrics.lean#L87), [ideals](../../KorasRussell/Derivations/Directions/Ideals.lean#L52), [examples](../../KorasRussell/Derivations/Directions/Interpretation.lean#L111) |
+| Cycle 7, §§20–21, polynomial target | [Lattice normalization](../../KorasRussell/Gluing/FiniteLattice.lean#L159), [global equivalence](../../KorasRussell/Gluing/Polynomial.lean#L77) |
+| Cycle 9, *A common pair*, Theorem 2, case $Ex\ne0$ | [Bracket rank on the cylinder](../../KorasRussell/Cylinders/MovingRank.lean#L67) |
+| Cycle 9, *The first function of the cylinder cannot be linear in a slice*, §§1–6 | [Degree-one obstruction](../../KorasRussell/Cylinders/Linear/AxisObstruction.lean#L91), [slice form](../../KorasRussell/Cylinders/Linear/AxisObstruction.lean#L107), [descent](../../KorasRussell/Cylinders/Linear/PolynomialDescent.lean#L59) |
+| Cycle 10, *Polynomial covers*, §§3–5 | [Jacobian radical](../../KorasRussell/CyclicCovers/Jacobian.lean#L51), [projection degree](../../KorasRussell/CyclicCovers/Projection/Bound.lean#L69), [cubic case](../../KorasRussell/CyclicCovers/Projection/Cubic.lean#L55) |
+| Cycle 10, *Vertical components*, Theorem 1 | [Generic curve](../../KorasRussell/CyclicCovers/Splitting/Geometry.lean#L54), [generic units](../../KorasRussell/CyclicCovers/Splitting/UnitLattice.lean#L63), [cyclic splitting](../../KorasRussell/CyclicCovers/Splitting/Cyclic.lean#L56), [factor count](../../KorasRussell/CyclicCovers/Splitting/Infinity.lean#L69) |
+| Cycle 10, *Primitive discriminant*, §§1–4 | [Double covers](../../KorasRussell/Discriminant/Splitting.lean#L27), [quadratic case](../../KorasRussell/Discriminant/Splitting.lean#L58) |
+| Cycles 7, 9 and 10, common-pair arguments on the open chart | [Relative line](../../KorasRussell/RelativeCancellation/Line.lean#L90), [polynomial identity](../../KorasRussell/RelativeCancellation/PolynomialPair.lean#L37), [open cancellation](../../KorasRussell/RelativeCancellation/OpenCancellation.lean#L63) |
+| Common-pair reconstruction for $F(U)=U$ and monomial residue | [Homogeneous case](../../KorasRussell/RelativeCancellation/Homogeneous.lean#L25), [monomial residue](../../KorasRussell/RelativeCancellation/MonomialResidue.lean#L28), [Freudenburg pair](../../KorasRussell/RelativeCancellation/Freudenburg.lean#L20) |
 
 The two modifications of the equation play different roles. Cylinder comparison changes $d$ and fixes $x$. Elimination uses $q=1$ and sends $t$ to $-x-x^d y-z^p$. It does not change $q$.
 
@@ -68,11 +93,13 @@ The script fetches the pinned Mathlib cache and checks package revisions. With a
 
 | Check | Recorded outcome |
 |---|---|
-| Lean 4.37.1, strict elaboration in a temporary module tree | [89 solution modules and 13 reference modules](../../verification/reports/koras-russell/summary.json), plus the presentation tests |
-| Editor index and compiled constants | [738 indexed names, 1,134 constants](../../verification/reports/koras-russell/modules.tsv) including generated and private declarations |
-| Axioms | [696 public queries](../../verification/reports/koras-russell/axioms.txt) and [the entire export](../../verification/reports/koras-russell/audit.txt) use only `propext`, `Classical.choice`, `Quot.sound` |
-| Lake Comparator | [41 statements accepted](../../verification/reports/koras-russell/comparator.json) |
-| Indexed replay, including 32,393 declarations with dependencies | [Six checks accepted](../../verification/reports/koras-russell/indexed.json) on Linux with Bubblewrap |
+| Lean 4.37.1, strict elaboration in a temporary module tree | [213 solution modules, 28 reference modules and three earlier dependencies](../../verification/reports/koras-russell/summary.json), plus the presentation tests |
+| Editor index and compiled constants | [1,662 indexed names, 2,481 constants](../../verification/reports/koras-russell/modules.tsv) including generated and private declarations |
+| Axioms | [1,469 public queries](../../verification/reports/koras-russell/axioms.txt) and [the entire export](../../verification/reports/koras-russell/audit.txt) use only `propext`, `Classical.choice`, `Quot.sound` |
+| Lake Comparator | [75 statements accepted](../../verification/reports/koras-russell/comparator.json) |
+| Indexed replay, including 48,072 declarations with dependencies | [Six checks accepted](../../verification/reports/koras-russell/indexed.json) on Linux with Bubblewrap |
+
+The [Atlas Lean source and attribution](Gluing.md#a-basis-of-the-integral-lattice) accompany the Quillen–Suslin proof used in the lattice argument.
 
 The six checks use Lean in default and paranoid modes, lean4lean, Nanoda, con-ron and con-leche. A separate Nanoda run rejects any unpermitted axiom. The report includes SHA-256 digests of the checked sources, configuration and audit scripts.
 
@@ -83,6 +110,7 @@ The present results leave the following questions for separate arguments.
 - Polynomiality after one or two stabilizations for $p=2$ and odd $q\ge3$.
 - Cylinder classification with a general perturbation $xQ(x,z,t)$.
 - Transport to affine space of the complexity-two actions in dimensions five through seven.
-- Reconstruction of a polynomial kernel under additional common-invariant hypotheses, and the proposed coordinate degree obstructions.
+- Global reconstruction for arbitrary $F,G$ under the same common-pair hypotheses.
+- The general scalar-polynomial obstruction, the higher total-degree bounds and the separate degree obstruction on Model III.
 
 A polynomial presentation after two stabilizations would leave the one-stabilization question open. A relative reconstruction theorem would require its stated invariants.

@@ -10,10 +10,20 @@ Write $R_d=K[x,y,z,t]/(x+x^d y+z^p+t^q)$. The new [Lean library](KorasRussell.le
 - **[Separation of the bases](KorasRussell/Cylinders/Cancellation.lean#L19).** If $p,q\ge2$ are coprime, the original threefolds for distinct $d$ are nonisomorphic, even with no condition on $x$. Each is [nonpolynomial](KorasRussell/Cylinders/Bases/Nonpolynomial.lean#L68). The [Derksen](KorasRussell/Cylinders/Bases/Derksen.lean#L98) and [Makar-Limanov](KorasRussell/Cylinders/Bases/MakarLimanov.lean#L163) invariants are $K[x,z,t]$ and $K[x]$.
 - **[Factoriality after base change](KorasRussell/CyclicCovers/Intrinsic.lean#L108).** Over an algebraically closed field, for $p,d>0$, $q\ge0$, $\gcd(p,q)=1$ and every nonzero $Q\in K[u]$, the algebra $R_d[u]/(Q(u)-x)$ is a unique factorization domain with only scalar units and integral parameter fibres. These properties persist under any finite polynomial extension.
 - **[Locally nilpotent derivations](paper/koras-russell/Relative.md).** The library constructs polynomial flows and proves the slice criterion, local slice theorem, factorial closure and a [finite bracket test for common invariants](paper/koras-russell/BracketRank.md).
+- **[Degree along a free variable](KorasRussell/Cylinders/Linear/AxisObstruction.lean#L91).** For coprime $p,q\ge2$ and $d\ge2$ over an algebraically closed field of characteristic zero, $R_d[s]=T[w]$ implies $\deg_w x\ne 1$. The algebra $T$ can be arbitrary.
 
-The [proof guide](paper/koras-russell/) also covers [local contact](paper/koras-russell/Contact.md), [verticality](paper/koras-russell/Verticality.md), [primitive discriminants](paper/koras-russell/Discriminant.md) and [direction schemes](paper/koras-russell/Directions.md).
+### [Relative cancellation with two marked polynomials](paper/koras-russell/HomogeneousCancellation.md)
 
-Cylinder comparison by itself does not establish polynomiality of the Russell cubic after stabilization.
+Let $K$ be algebraically closed of characteristic zero, $m,r\ge2$ and $A=K[x,y,z]$. Define
+
+$$
+u=xz-y^m,\qquad S=xG(x,u)+uy,\qquad xv=S^m+u^{m+1},
+\qquad G(X,0)=X^{r-1}.
+$$
+
+If $A^{[n]}=C^{[n]}$ with $u,v\in C$, there is an [isomorphism of bases preserving both marks](KorasRussell/RelativeCancellation/MonomialResidue.lean#L28). This holds for every finite $n$. The [general polynomial pair](paper/koras-russell/PolynomialPair.md) has a separate theorem on the open chart where $F(u)v$ is invertible.
+
+The [proof guide and verification matrix](paper/koras-russell/) also cover [vertical components and generic units](paper/koras-russell/Splitting.md), [quadratic discriminants](paper/koras-russell/Discriminant.md), [direction schemes](paper/koras-russell/Directions.md) and [finite-order gluing](paper/koras-russell/Gluing.md). Cylinder comparison by itself does not establish polynomiality of the Russell cubic after stabilization.
 
 ## [Nonlinearizable torus actions of complexity two on affine space](paper/complexity-two/torus.pdf)
 
@@ -58,6 +68,6 @@ Both releases used Lean in default and paranoid modes, con-ron and con-leche. Th
 
 [Lean 4.37.1](lean-toolchain) and [Mathlib](lake-manifest.json), the [sole direct dependency](lakefile.toml), are pinned. Both projects pass `--trust=0 -DwarningAsError=true`. The indexed proof exports use only `propext`, `Quot.sound` and `Classical.choice`. The proofs use no `sorry`, `admit` or `native_decide`. Matching Lean statements to the papers requires mathematical review.
 
-- **Koras–Russell.** Run `python3 verification/koras-russell.py` or add `--kernels` on Linux with Bubblewrap. The [recorded sandboxed replay](verification/reports/koras-russell/indexed.json) covers all 1,134 compiled constants and their dependencies.
+- **Koras–Russell.** Run `python3 verification/koras-russell.py` or add `--kernels` on Linux with Bubblewrap. The [recorded sandboxed replay](verification/reports/koras-russell/indexed.json) covers all 2,481 compiled constants and their dependencies.
 - **Complexity two.** With Elan, run `bash verification/complexity-two.sh` for a clean build and axiom audit. Add `--kernels` on Linux with Bubblewrap for independent replay.
 - **Complexity three.** The recorded checks ran on Linux with Bubblewrap. Run `sh verification/verify.sh` for the stable release or `sh verification/verify.sh --rc` for the release candidate. The [per-file check](verification/elaborate.sh) runs after `lake build Torus Challenge`.
