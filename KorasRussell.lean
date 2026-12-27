@@ -1,5 +1,6 @@
 module
 
+public import KorasRussell.Actions.Main
 public import KorasRussell.CyclicCovers.Contact
 public import KorasRussell.CyclicCovers.Intrinsic
 public import KorasRussell.CyclicCovers.Jacobian
@@ -430,5 +431,41 @@ theorem higher : type_of% @KorasRussell.oddPolynomialHigher :=
 
 theorem threshold : type_of% @KorasRussell.stabilizationThreshold :=
   @KorasRussell.stabilizationThreshold
+
+theorem complexityTwo : type_of% @KorasRussell.Actions.complexity_two :=
+  @KorasRussell.Actions.complexity_two
+
+theorem fixedExponent : type_of% @KorasRussell.Actions.fixed_odd :=
+  @KorasRussell.Actions.fixed_odd
+
+theorem varyingOdd : type_of% @KorasRussell.Actions.varying_odd :=
+  @KorasRussell.Actions.varying_odd
+
+theorem exactThreshold : type_of% @KorasRussell.Actions.at_threshold :=
+  @KorasRussell.Actions.at_threshold
+
+theorem classifyActions : type_of% @KorasRussell.Actions.classification :=
+  @KorasRussell.Actions.classification
+
+theorem tangentPeriods : type_of% @KorasRussell.Actions.periods :=
+  @KorasRussell.Actions.periods
+
+theorem tangentCharacters : type_of% @KorasRussell.Actions.tangent_weights :=
+  @KorasRussell.Actions.tangent_weights
+
+theorem cyclicEquations : type_of% @KorasRussell.Actions.cyclic_fixed :=
+  @KorasRussell.Actions.cyclic_fixed
+
+theorem orbitIdeal : type_of% @KorasRussell.Actions.Action.orbit_ideal :=
+  @KorasRussell.Actions.Action.orbit_ideal
+
+theorem orbitDimension : type_of% @KorasRussell.Actions.Action.orbit_dimension :=
+  @KorasRussell.Actions.Action.orbit_dimension
+
+theorem linearChanges : type_of% @KorasRussell.Actions.Action.linearizable_iff :=
+  @KorasRussell.Actions.Action.linearizable_iff
+
+theorem dimensionDomain : type_of% @KorasRussell.Actions.dimension_domain :=
+  @KorasRussell.Actions.dimension_domain
 
 end KorasRussell.Results

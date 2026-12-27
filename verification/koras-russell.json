@@ -84,7 +84,19 @@
     "KorasRussell.Results.family",
     "KorasRussell.Results.cubic",
     "KorasRussell.Results.higher",
-    "KorasRussell.Results.threshold"
+    "KorasRussell.Results.threshold",
+    "KorasRussell.Results.complexityTwo",
+    "KorasRussell.Results.fixedExponent",
+    "KorasRussell.Results.varyingOdd",
+    "KorasRussell.Results.exactThreshold",
+    "KorasRussell.Results.classifyActions",
+    "KorasRussell.Results.tangentPeriods",
+    "KorasRussell.Results.tangentCharacters",
+    "KorasRussell.Results.cyclicEquations",
+    "KorasRussell.Results.orbitIdeal",
+    "KorasRussell.Results.orbitDimension",
+    "KorasRussell.Results.linearChanges",
+    "KorasRussell.Results.dimensionDomain"
   ],
   "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
 }

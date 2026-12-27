@@ -1,3 +1,3 @@
-Indexed declarations present in the export: 3588/3588
-Declarations including dependencies: 50007
+Indexed declarations present in the export: 3924/3924
+Declarations including dependencies: 51759
 Axioms in export: [Classical.choice, Quot.sound, propext]

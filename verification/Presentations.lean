@@ -222,3 +222,96 @@ example (q : ℕ) : Stable.xyz ℂ q 2 = c q 2 := rfl
 end
 end DirectCylinder
 end Russell
+
+namespace DirectActions
+
+open MvPolynomial KorasRussell.Actions
+noncomputable section
+
+abbrev T (m : ℕ) (R : Type) [CommRing R] := Rˣ × (Fin m → Rˣ)
+abbrev P (n : ℕ) := MvPolynomial (Fin n) ℂ
+
+variable {n m q d : ℕ} (A B : Action n m) {R : Type} [CommRing R] [Algebra ℂ R]
+
+example (g h : T m R) (x : Fin n → R) :
+    A.act 1 x = x ∧ A.act (g*h) x = A.act g (A.act h x) :=
+  ⟨A.identity x,A.mult g h x⟩
+
+example : A.Effective ↔ ∀ {S : Type} [CommRing S] [Algebra ℂ S] (t : T m S),
+    (∀ p : Fin n → S, A.act t p = p) → t = 1 := Iff.rfl
+
+example : A.GenericallyFree ↔ ∃ f : P n, (∃ x : Fin n → ℂ, aeval x f ≠ 0) ∧
+    ∀ {S : Type} [CommRing S] [Algebra ℂ S] (x : Fin n → S), IsUnit (aeval x f) →
+      ∀ ⦃g h : T m S⦄, A.act g x = A.act h x → g = h := Iff.rfl
+
+example : A.OrbitDimensions ↔ ∃ f : P n, (∃ x : Fin n → ℂ, aeval x f ≠ 0) ∧
+    ∀ x : Fin n → ℂ, aeval x f ≠ 0 →
+      let I := vanishingIdeal ℂ (Set.range fun t : T m ℂ => A.act t x)
+      ringKrullDim (P n ⧸ I) = ↑(m+1) ∧
+      ringKrullDim (P n ⧸ I) + 2 = ringKrullDim (P n) := Iff.rfl
+
+example (x : Fin n → ℂ) : A.Fixed x ↔ ∀ g : T m ℂ, A.act g x = x := Iff.rfl
+
+example : A.Conjugate B ↔
+    ∃ (J : Change n) (α : T m ℂ ≃* T m ℂ), ∀ g p,
+      J.app (A.act g p) = B.act (α g) (J.app p) := Iff.rfl
+
+example : A.ImagesConjugate B ↔
+    ∃ J : Change n,
+      (∀ g : T m ℂ, ∃ h : T m ℂ, ∀ x, J.app (A.act g x) = B.act h (J.app x)) ∧
+      (∀ h : T m ℂ, ∃ g : T m ℂ, ∀ x, J.app (A.act g x) = B.act h (J.app x)) := Iff.rfl
+
+example (g : T m R) (p : Fin n → R) (i : Option (Fin m)) :
+    arguments g p (.inl (.inl i)) = ↑(i.elim g.1 g.2) ∧
+    arguments g p (.inl (.inr i)) = (↑(i.elim g.1 g.2)⁻¹ : R) ∧
+    ∀ j, arguments g p (.inr j) = p j := ⟨rfl,rfl,fun _ => rfl⟩
+
+example (e : Chart q d n m) (g : T m R) (x : Fin n → R) :
+    let p := chart e x
+    let y := chart e ((action e).act g x)
+    y.1.x = (↑(g.1 ^ (2*(q:ℤ))) : R) * p.1.x ∧
+    y.1.y = (↑(g.1 ^ (-(2*(q:ℤ)*(d-1)))) : R) * p.1.y ∧
+    y.1.z = (↑(g.1 ^ (q:ℤ)) : R) * p.1.z ∧
+    y.1.t = (↑(g.1 ^ (2:ℤ)) : R) * p.1.t ∧
+    ∀ i, y.2 i = (g.2 i : R) * p.2 i := by
+  dsimp only
+  rw [chart_act]
+  exact ⟨rfl,rfl,rfl,rfl,fun _ => rfl⟩
+
+example (g : T m ℂ) :
+    A.FixedRing g = (P n ⧸ Ideal.span (Set.range (fun i : Fin n =>
+      A.act (Torus.groupMap (Algebra.ofId ℂ (P n)) g) X i - X i))) := rfl
+
+/-- Direct test on affine space with the dimension bound, a literal
+vanishing ideal and all polynomial coordinate systems. -/
+example (n : ℕ) (hn : 5 ≤ n) :
+    ∃ ρ : ℕ → Action n (n-3),
+      (∀ i, (ρ i).Regular ∧ (ρ i).Effective ∧ (ρ i).GenericallyFree ∧
+        (∃! x : Fin n → ℂ, ∀ g : T (n-3) ℂ, (ρ i).act g x = x) ∧
+        (∃ f : P n, (∃ x : Fin n → ℂ, aeval x f ≠ 0) ∧
+          ∀ x : Fin n → ℂ, aeval x f ≠ 0 →
+            ringKrullDim (P n ⧸ vanishingIdeal ℂ
+              (Set.range fun g : T (n-3) ℂ => (ρ i).act g x)) = ↑(n-2)) ∧
+        (∃ g : T (n-3) ℂ, IsPrimitiveRoot g (2*(2*i+3)) ∧
+          ¬ PreconnectedSpace (PrimeSpectrum ((ρ i).FixedRing g))) ∧
+        ¬ ∃ F G : Fin n → P n,
+          (∀ x : Fin n → ℂ, aeval (aeval x ∘ F) ∘ G = x) ∧
+          (∀ x : Fin n → ℂ, aeval (aeval x ∘ G) ∘ F = x) ∧
+          ∀ t : T (n-3) ℂ, ∃ L : (Fin n → ℂ) →ₗ[ℂ] (Fin n → ℂ),
+            ∀ x : Fin n → ℂ, aeval ((ρ i).act t x) ∘ F = L (aeval x ∘ F)) ∧
+      ∀ i j (F G : Fin n → P n),
+        (∀ x : Fin n → ℂ, aeval (aeval x ∘ F) ∘ G = x) →
+        (∀ x : Fin n → ℂ, aeval (aeval x ∘ G) ∘ F = x) →
+        (∀ a : T (n-3) ℂ, ∃ b : T (n-3) ℂ, ∀ x : Fin n → ℂ,
+          aeval ((ρ i).act a x) ∘ F = (ρ j).act b (aeval x ∘ F)) →
+        (∀ b : T (n-3) ℂ, ∃ a : T (n-3) ℂ, ∀ x : Fin n → ℂ,
+          aeval ((ρ i).act a x) ∘ F = (ρ j).act b (aeval x ∘ F)) → i = j := by
+  obtain ⟨hr,ρ,h,hsep⟩ := complexity_two n hn
+  refine ⟨ρ,fun i => ?_,fun i j F G hl hr' ha hb =>
+    hsep i j (Or.inr ⟨Change.ofPolynomial F G hl hr', ha, hb⟩)⟩
+  obtain ⟨ha,hb,hc,-,⟨f,hf,hd⟩,hp,-,-,hg,hl⟩ := h i
+  exact ⟨ha,hb,hc,hp,⟨f,hf,fun x hx => (hd x hx).1.trans (congrArg Nat.cast hr)⟩,
+    hg,fun H => hl ((ρ i).linearizable_iff.mpr H)⟩
+
+end
+end DirectActions
