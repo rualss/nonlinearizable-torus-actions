@@ -2,6 +2,12 @@
 
 Which torus actions on complex affine space become linear in polynomial coordinates? Write $\mathbb{G}_m$ for the multiplicative group. Complexity is the codimension of a general orbit.
 
+## [Complexity two in every dimension at least five](paper/koras-russell/Actions.md)
+
+**[Theorem](KorasRussell/Actions/Main.lean#L96).** For every $n\ge5$ there are infinitely many regular effective actions of $\mathbb G_m^{n-2}$ on $\mathbb A^n_{\mathbb C}$ with pairwise nonconjugate images. Each action is free on a nonempty principal open, has a unique fixed point and admits no polynomial linearization. The [general orbit closure](KorasRussell/Actions/Orbit.lean#L58) has Krull dimension $n-2$. A [finite cyclic subgroup](KorasRussell/Actions/FixedScheme.lean#L49) has disconnected fixed scheme.
+
+Use the hypersurface $x+x^dy+z^2+t^q=0$ with $q\ge3$ odd and $d\ge2$, and give its four coordinates weights $2q,-2q(d-1),q,2$. Scale the $n-3$ free variables independently. The [classification](KorasRussell/Actions/Classification.lean#L48) recovers both $q$ and $d$ from the action, even allowing abstract automorphisms of the torus of complex points. Thus one may fix either parameter and vary the other. The affine-space chart is supplied by the following theorem.
+
 ## [Two stabilizations of the Russell cubic](paper/koras-russell/DoubleCylinder.md)
 
 For the Russell cubic $X=\{x+x^2y+z^2+t^3=0\}$ over $\mathbb C$, the [Lean theorem](KorasRussell/Stabilization/Family.lean#L77) proves
@@ -43,7 +49,7 @@ The [proof guide and verification matrix](paper/koras-russell/) also cover [vert
 
 ## [Nonlinearizable torus actions of complexity two on affine space](paper/complexity-two/torus.pdf)
 
-**Theorem 1.** For every $n\ge 8$ there are infinitely many effective regular actions of $\mathbb{G}_m^{n-2}$ on $\mathbb{A}^n$ whose images are pairwise nonconjugate. Each action has a unique fixed point, yet a finite cyclic subgroup has disconnected fixed locus. This rules out linearization. Eight is an upper bound on the least dimension of a counterexample in complexity two. The paper leaves $4\le n\le 7$ open.
+**Theorem 1.** For every $n\ge 8$ there are infinitely many effective regular actions of $\mathbb{G}_m^{n-2}$ on $\mathbb{A}^n$ whose images are pairwise nonconjugate. Each action has a unique fixed point, yet a finite cyclic subgroup has disconnected fixed locus. This rules out linearization. This paper gave eight as an upper bound on the least dimension of a counterexample in complexity two and left $4\le n\le 7$ open. The [double-cylinder construction](paper/koras-russell/Actions.md) now covers dimensions five through seven as well. Dimension four remains open.
 
 **Theorem 2.** For coprime $p,q\ge 2$ and $d\ge 2$, the fourfold
 
@@ -53,7 +59,7 @@ $$
 
 satisfies $M\times\mathbb{A}^4\simeq\mathbb{A}^8$ over the $x$-line, with $x=-WT^q-YZ^p$ on the target. Whether $M$ itself is isomorphic to $\mathbb{A}^4$ is left open.
 
-**Partial Lean formalization.** The [18 modules](ComplexityTwo/) cover row comparison, matrix approximation, chart identities, parts of the gluing argument and a conditional retraction theorem. Neither Theorem 1 nor Theorem 2 has an end-to-end Lean proof here. See the [section guide and hypotheses](paper/complexity-two/verification.md), [43 axiom queries](verification/reports/complexity-two/lean.txt) and [six kernel checks on 228 declarations and their dependencies](verification/reports/complexity-two/indexed.json).
+**Formalization of the original construction.** The [18 modules](ComplexityTwo/) cover row comparison, matrix approximation, chart identities, parts of the gluing argument and a conditional retraction theorem. The original construction and Theorem 2 remain partially formalized. The assertion of Theorem 1 follows from the [stronger theorem for $n\ge5$](KorasRussell/Actions/Main.lean#L96). See the [section guide and hypotheses](paper/complexity-two/verification.md), [43 axiom queries](verification/reports/complexity-two/lean.txt) and [six kernel checks on 228 declarations and their dependencies](verification/reports/complexity-two/indexed.json).
 
 [English source](paper/complexity-two/torus.tex) · [Russian original](paper/complexity-two/torus-ru.tex) · [Lean imports](ComplexityTwo.lean)
 
@@ -84,6 +90,6 @@ Both releases used Lean in default and paranoid modes, con-ron and con-leche. Th
 
 [Lean 4.37.1](lean-toolchain) and [Mathlib](lake-manifest.json), the [sole direct dependency](lakefile.toml), are pinned. All three proof libraries pass `--trust=0 -DwarningAsError=true`. The indexed proof exports use only `propext`, `Quot.sound` and `Classical.choice`. The proofs use no `sorry`, `admit` or `native_decide`. Matching Lean statements to the papers requires mathematical review.
 
-- **Koras–Russell.** Run `python3 verification/koras-russell.py` or add `--kernels` on Linux with Bubblewrap. The [recorded sandboxed replay](verification/reports/koras-russell/indexed.json) covers all 3,588 compiled constants and their dependencies.
+- **Koras–Russell.** Run `python3 verification/koras-russell.py` or add `--kernels` on Linux with Bubblewrap. The [recorded sandboxed replay](verification/reports/koras-russell/indexed.json) covers all 3,924 compiled constants and their dependencies.
 - **Complexity two.** With Elan, run `bash verification/complexity-two.sh` for a clean build and axiom audit. Add `--kernels` on Linux with Bubblewrap for independent replay.
 - **Complexity three.** The recorded checks ran on Linux with Bubblewrap. Run `sh verification/verify.sh` for the stable release or `sh verification/verify.sh --rc` for the release candidate. The [per-file check](verification/elaborate.sh) runs after `lake build Torus Challenge`.

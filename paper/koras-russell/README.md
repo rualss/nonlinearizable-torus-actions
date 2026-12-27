@@ -4,6 +4,8 @@ Let $R_{p,q,d}=K[x,y,z,t]/(x+x^dy+z^p+t^q)$ and write $R^{[m]}$ for a polynomial
 
 ## Theorems and proofs
 
+**[Complexity two](Actions.md).** For each $n\ge5$, infinitely many effective actions of $\mathbb G_m^{n-2}$ on affine $n$-space over $\mathbb C$ have pairwise nonconjugate images. Each is regular, generically free and nonlinearizable with a unique fixed point. Each has a cyclic subgroup with disconnected fixed scheme. The proof classifies the images for all pairs $(q,d)$ in the construction by the set $\{1,2,q,2q(d-1)\}$ of periods of tangent stabilizers. It uses the affine-space charts provided by the next result.
+
 **[Two stabilizations](DoubleCylinder.md).** For a field of characteristic zero and $q\ge1$ odd there is a $K[t]$-algebra isomorphism
 
 $$
@@ -67,6 +69,9 @@ For $K$ algebraically closed of characteristic zero, $F(U)=U$ and $G(X,0)=X^{r-1
 | Cycle 7, §§5–18, two perturbations | [Input density](../../KorasRussell/Transport/InputDensity.lean#L95), [quartic](../../KorasRussell/Transport/Quartic.lean#L24), [output density](../../KorasRussell/Transport/OutputDensity.lean#L59), [prediction](../../KorasRussell/Transport/Predictor.lean#L74), [transition](../../KorasRussell/Transport/Transition.lean#L43) |
 | Cycle 7, §§22–26, all modification exponents | [Two stabilizations](../../KorasRussell/Stabilization/Family.lean#L71), [higher levels](../../KorasRussell/Stabilization/Family.lean#L82), [common threshold](../../KorasRussell/Stabilization/Family.lean#L117) |
 | Cycle 7, §§22–23 and §26, comparison at positive levels | [Extension by free variables](../../KorasRussell/Cylinders/Stabilization.lean#L88), [equality of levels](../../KorasRussell/Cylinders/Stabilization.lean#L113) |
+| Cycle 7, §29, Corollary 9 | [Affine-space actions](../../KorasRussell/Actions/Main.lean#L96), [fixed odd exponent](../../KorasRussell/Actions/Main.lean#L86), [exact threshold](../../KorasRussell/Actions/Main.lean#L111) |
+| Cycle 7, §29, geometry of the action | [Orbit dimension](../../KorasRussell/Actions/Orbit.lean#L58), [fixed spectrum](../../KorasRussell/Actions/FixedScheme.lean#L49), [linearization obstruction](../../KorasRussell/Actions/Line.lean#L21) |
+| Cycle 7, §29, tangent characters and separation | [Weights](../../KorasRussell/Actions/Tangent.lean#L69), [periods](../../KorasRussell/Actions/Periods.lean#L119), [two-parameter classification](../../KorasRussell/Actions/Classification.lean#L48) |
 | Cycle 10, *Polynomial covers and verticality of the singular locus*, §2, Theorem 2 | [Explicit equation](../../KorasRussell/CyclicCovers/Factorial.lean#L50), [base change](../../KorasRussell/CyclicCovers/BaseChange.lean#L100), [intrinsic theorem](../../KorasRussell/CyclicCovers/Intrinsic.lean#L108), [open chart](../../KorasRussell/CyclicCovers/OpenSet.lean#L38) |
 | Cycle 7, §24, and cycle 9, *A common pair, bracket rank and speed factors*, §3, derivation tools | [Slice criterion](../../KorasRussell/Derivations/Slice.lean#L106), [local slice](../../KorasRussell/Derivations/LocalSlice.lean#L71), [factorial closure](../../KorasRussell/Derivations/Flow.lean#L209) |
 | Cycle 7, §§24–26, original rings | [Derksen invariant](../../KorasRussell/Cylinders/Bases/Derksen.lean#L98), [Makar-Limanov invariant](../../KorasRussell/Cylinders/Bases/MakarLimanov.lean#L163), [nonpolynomiality](../../KorasRussell/Cylinders/Bases/Nonpolynomial.lean#L68), [cancellation for the pair](../../KorasRussell/Cylinders/Cancellation.lean#L19) |
@@ -106,11 +111,11 @@ The script fetches the pinned Mathlib cache and checks package revisions. With a
 
 | Check | Recorded outcome |
 |---|---|
-| Lean 4.37.1, strict elaboration in a temporary module tree | [275 solution modules, 29 reference modules and three earlier dependencies](../../verification/reports/koras-russell/summary.json), plus the presentation tests |
-| Editor index and compiled constants | [2,285 indexed names, 3,588 constants](../../verification/reports/koras-russell/modules.tsv) including generated and private declarations |
-| Axioms | [2,092 public queries](../../verification/reports/koras-russell/axioms.txt) and [the entire export](../../verification/reports/koras-russell/audit.txt) use only `propext`, `Classical.choice`, `Quot.sound` |
-| Lake Comparator | [83 statements accepted](../../verification/reports/koras-russell/comparator.json) |
-| Indexed replay, including 50,007 declarations with dependencies | [Six checks accepted](../../verification/reports/koras-russell/indexed.json) on Linux with Bubblewrap |
+| Lean 4.37.1, strict elaboration in a temporary module tree | [291 solution modules, 30 reference modules and 19 earlier dependencies](../../verification/reports/koras-russell/summary.json), plus the presentation tests |
+| Editor index and compiled constants | [2,454 indexed names, 3,924 constants](../../verification/reports/koras-russell/modules.tsv) including generated and private declarations |
+| Axioms | [2,261 public queries](../../verification/reports/koras-russell/axioms.txt) and [the entire export](../../verification/reports/koras-russell/audit.txt) use only `propext`, `Classical.choice`, `Quot.sound` |
+| Lake Comparator | [95 statements accepted](../../verification/reports/koras-russell/comparator.json) |
+| Indexed replay, including 51,759 declarations with dependencies | [Six checks accepted](../../verification/reports/koras-russell/indexed.json) on Linux with Bubblewrap |
 
 The [Atlas Lean source and attribution](Gluing.md#a-basis-of-the-integral-lattice) accompany the Quillen–Suslin proof used in the lattice argument.
 
@@ -122,7 +127,7 @@ The present results leave the following questions for separate arguments.
 
 - Polynomiality after one stabilization for $p=2$ and odd $q\ge3$.
 - Cylinder classification with a general perturbation $xQ(x,z,t)$.
-- Transport to affine space of the complexity-two actions in dimensions five through seven.
+- Existence of a nonlinearizable complexity-two torus action on affine four-space.
 - Global reconstruction for arbitrary $F,G$ under the same common-pair hypotheses.
 - The general scalar-polynomial obstruction, the higher total-degree bounds and the separate degree obstruction on Model III.
 
