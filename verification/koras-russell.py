@@ -152,7 +152,10 @@ def replay(export, tmp, out, local):
         path = out / (label + ".json")
         print("Running", label, flush=True)
         with path.open("wb") as stream:
-            sp.run(["lake", *args, *flags], stdout=stream, check=True)
+            result = sp.run(["lake", *args, *flags], stdout=stream)
+        if result.returncode:
+            print(path.read_text(), flush=True)
+            result.check_returncode()
         data = json.loads(path.read_text())
         checks = data["report"]["kernel_reports"]
         if (data["judgement"] != "accepted" or data["sandboxed"] != (not local)

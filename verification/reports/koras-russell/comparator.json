@@ -8,20 +8,20 @@
    {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
    "lean4lean":
    {"output":
-    {"proc": {"stdout": "checked 26104 declarations\n", "stderr": ""}},
+    {"proc": {"stdout": "checked 30675 declarations\n", "stderr": ""}},
     "judgement": "success"},
    "con-ron":
    {"output":
     {"proc":
-     {"stdout": "con-ron: accepted 26107 declarations (--verified)\n",
+     {"stdout": "con-ron: accepted 30678 declarations (--verified)\n",
       "stderr": ""}},
     "judgement": "success"},
    "con-leche":
    {"output":
     {"proc":
-     {"stdout": "con-leche: accepted 26107 declarations (--verified)\n",
+     {"stdout": "con-leche: accepted 30678 declarations (--verified)\n",
       "stderr":
-      "con-leche: stats: phases: parse 0.1s (index 0.0s), check 0.8s\ncon-leche: stats: check pool: 0.862s wall, 18 workers, 26107 records, busy 15.272s (98.3%); tail 0.013s after the last start, 18 busy then, 0.039s worker-time in it (16.1%)\ncon-leche: stats: peak RSS 0.35 GiB\n"}},
+      "con-leche: stats: phases: parse 0.1s (index 0.0s), check 1.2s\ncon-leche: stats: check pool: 1.280s wall, 18 workers, 30678 records, busy 22.390s (97.1%); tail 0.047s after the last start, 18 busy then, 0.238s worker-time in it (27.9%)\ncon-leche: stats: peak RSS 0.47 GiB\n"}},
     "judgement": "success"},
    "Lean paranoid":
    {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
@@ -42,7 +42,38 @@
     "KorasRussell.Results.slice",
     "KorasRussell.Results.localSliceEquiv",
     "KorasRussell.Results.closed",
-    "KorasRussell.Results.logarithmic"],
+    "KorasRussell.Results.logarithmic",
+    "KorasRussell.Results.derksenInvariant",
+    "KorasRussell.Results.baseNotIsomorphic",
+    "KorasRussell.Results.cylinderCancellationFailure",
+    "KorasRussell.Results.makarLimanov",
+    "KorasRussell.Results.notPolynomial",
+    "KorasRussell.Results.stabilizationLevels",
+    "KorasRussell.Results.localContact",
+    "KorasRussell.Results.localPowerContact",
+    "KorasRussell.Results.lowDegreeVerticality",
+    "KorasRussell.Results.tangentVerticality",
+    "KorasRussell.Results.primitiveDiscriminant",
+    "KorasRussell.Results.discriminantPencil",
+    "KorasRussell.Results.commonRank",
+    "KorasRussell.Results.commonPair",
+    "KorasRussell.Results.matrixRank",
+    "KorasRussell.Results.commonPairMinors",
+    "KorasRussell.Results.commonKernels",
+    "KorasRussell.Results.directionQuadrics",
+    "KorasRussell.Results.directionTest",
+    "KorasRussell.Results.familyIdeal",
+    "KorasRussell.Results.fixedIdeal",
+    "KorasRussell.Results.familyPolynomial",
+    "KorasRussell.Results.fixedPolynomial",
+    "KorasRussell.Results.familyChart",
+    "KorasRussell.Results.fixedChart",
+    "KorasRussell.Results.familyOtherCharts",
+    "KorasRussell.Results.fixedOtherCharts",
+    "KorasRussell.Results.familyObstruction",
+    "KorasRussell.Results.directionsCriterion",
+    "KorasRussell.Results.noDirections",
+    "KorasRussell.Results.oneDirection"],
    "solution_module": "KorasRussell",
    "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
    "definition_names": null,
@@ -53,11 +84,13 @@
   "build_solution":
   {"output":
    {"proc":
-    {"stdout": "Build completed successfully (4597 jobs).\n", "stderr": ""}},
+    {"stdout":
+     "✔ [4827/4829] Built KorasRussell (594ms)\nBuild completed successfully (4829 jobs).\n",
+     "stderr": ""}},
    "judgement": "success"},
   "build_challenge":
   {"output":
    {"proc":
-    {"stdout": "Build completed successfully (4600 jobs).\n", "stderr": ""}},
+    {"stdout": "Build completed successfully (4850 jobs).\n", "stderr": ""}},
    "judgement": "success"}},
  "judgement": "accepted"}

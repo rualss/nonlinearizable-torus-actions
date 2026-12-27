@@ -1,10 +1,21 @@
 module
 
-public import KorasRussell.Cylinders.Equivalence
+public import KorasRussell.CyclicCovers.Contact
 public import KorasRussell.CyclicCovers.Intrinsic
 public import KorasRussell.CyclicCovers.OpenSet
+public import KorasRussell.CyclicCovers.Verticality
+public import KorasRussell.Cylinders.Bases.MakarLimanov
+public import KorasRussell.Cylinders.Bases.Nonpolynomial
+public import KorasRussell.Cylinders.Cancellation
+public import KorasRussell.Cylinders.Equivalence
+public import KorasRussell.Derivations.CommonKernel
+public import KorasRussell.Derivations.Directions.Interpretation
+public import KorasRussell.Derivations.Directions.Quadrics
 public import KorasRussell.Derivations.Flow
+public import KorasRussell.Derivations.Generators
 public import KorasRussell.Derivations.LocalSlice
+public import KorasRussell.Derivations.Rank
+public import KorasRussell.Discriminant.Pencil
 public import KorasRussell.Stabilization.Elimination
 
 /-!
@@ -86,5 +97,130 @@ theorem logarithmic {k B : Type*} [Field k] [CharZero k] [CommRing B] [IsDomain 
     (D : Derivation k B B) (hn : LocallyNilpotent D) (x : B) (h : x ∣ D x) :
     D x = 0 :=
   noLogDerivative D hn x h
+
+/- Compare the inferred theorem types of the implementation with the
+explicit reference statements. This keeps changes of the actual
+declarations visible to the comparator. -/
+theorem derksenInvariant : type_of% @KorasRussell.derksenInvariant :=
+  @KorasRussell.derksenInvariant
+
+theorem baseNotIsomorphic : type_of% @KorasRussell.baseNotIsomorphic :=
+  @KorasRussell.baseNotIsomorphic
+
+theorem cylinderCancellationFailure : type_of% @KorasRussell.cylinderCancellationFailure :=
+  @KorasRussell.cylinderCancellationFailure
+
+theorem makarLimanov : type_of% @KorasRussell.makarLimanov :=
+  @KorasRussell.makarLimanov
+
+theorem notPolynomial : type_of% @KorasRussell.notPolynomial :=
+  @KorasRussell.notPolynomial
+
+theorem stabilizationLevels : type_of% @KorasRussell.stabilizationLevels :=
+  @KorasRussell.stabilizationLevels
+
+theorem localContact : type_of% @KorasRussell.PolynomialCover.local_contact :=
+  @KorasRussell.PolynomialCover.local_contact
+
+theorem localPowerContact : type_of% @KorasRussell.PolynomialCover.local_power_contact :=
+  @KorasRussell.PolynomialCover.local_power_contact
+
+theorem lowDegreeVerticality : type_of% @KorasRussell.PolynomialCover.low_degree_verticality :=
+  @KorasRussell.PolynomialCover.low_degree_verticality
+
+theorem tangentVerticality :
+    ∀ {K T : Type*} [Field K] [IsAlgClosed K] [CharZero K] [CommRing T] [Algebra K T]
+    (p q d k : ℕ), 2 ≤ p → p < q → Nat.Coprime p q → 2 ≤ d →
+    ∀ φ : Base K p q d k ≃ₐ[K] T[X], 0 < (φ (marked K p q d k)).natDegree →
+      (φ (marked K p q d k)).natDegree ≤ min (2 * p) q →
+      derivative (φ (MvPolynomial.C (KR.z K p q d))) ∈ locusIn φ →
+      ((locusIn φ).comap C).map C = locusIn φ :=
+  @KorasRussell.PolynomialCover.tangent_verticality
+
+theorem primitiveDiscriminant : type_of% @KorasRussell.Discriminant.primitive_discriminant :=
+  @KorasRussell.Discriminant.primitive_discriminant
+
+theorem discriminantPencil : type_of% @KorasRussell.Discriminant.discriminant_pencil :=
+  @KorasRussell.Discriminant.discriminant_pencil
+
+section
+
+universe u
+variable {k B : Type u} [Field k] [CharZero k] [CommRing B] [IsDomain B]
+    [UniqueFactorizationMonoid B] [Algebra k B]
+
+theorem commonRank : type_of% (@KorasRussell.LND.commonRank k B _ _ _ _ _ _) :=
+  (@KorasRussell.LND.commonRank k B _ _ _ _ _ _)
+
+theorem commonPair : type_of% (@KorasRussell.LND.commonPair k B _ _ _ _ _ _) :=
+  (@KorasRussell.LND.commonPair k B _ _ _ _ _ _)
+
+theorem matrixRank :
+    ∀ (D E : Derivation k B B), LocallyNilpotent D → LocallyNilpotent E →
+    D ≠ 0 → E ≠ 0 → constants D ≠ constants E → Algebra.trdeg k B = 4 →
+    ∀ {ι : Type u} [Finite ι] (g : ι → B), Algebra.adjoin k (Set.range g) = ⊤ →
+      Algebra.trdeg k (common D E) + (Matrix.of fun (i : Fin 5) (j : ι) =>
+        algebraMap B (FractionRing B)
+          (![D, E, ⁅D,E⁆, ⁅D,⁅D,E⁆⁆, ⁅E,⁅D,E⁆⁆] i (g j))).rank = 4 :=
+  (@KorasRussell.LND.matrixRank k B _ _ _ _ _ _)
+
+theorem commonPairMinors : type_of% (@KorasRussell.LND.commonPairMinors k B _ _ _ _ _ _) :=
+  (@KorasRussell.LND.commonPairMinors k B _ _ _ _ _ _)
+
+theorem commonKernels : type_of% (@KorasRussell.LND.commonKernels k B _ _ _ _ _ _) :=
+  (@KorasRussell.LND.commonKernels k B _ _ _ _ _ _)
+
+end
+
+theorem directionQuadrics : type_of% @KorasRussell.LND.Directions.directionQuadrics :=
+  @KorasRussell.LND.Directions.directionQuadrics
+
+theorem directionTest : type_of% @KorasRussell.LND.Directions.directionTest :=
+  @KorasRussell.LND.Directions.directionTest
+
+open LND.Directions MvPolynomial in
+theorem familyIdeal :
+    ∀ {R : Type*} [CommRing R] (τ : R), IsUnit (2 : R) →
+      equations (family τ) = Ideal.span
+        {X 0 ^ 2, X 0 * X 1, X 0 * X 2, X 0 * X 3, MvPolynomial.C τ * X 1 ^ 2,
+          MvPolynomial.C τ * X 1 * X 2, X 1 * X 3, X 2 ^ 2, X 2 * X 3, X 3 ^ 2} :=
+  @KorasRussell.LND.Directions.familyIdeal
+
+theorem fixedIdeal : type_of% @KorasRussell.LND.Directions.fixedIdeal :=
+  @KorasRussell.LND.Directions.fixedIdeal
+
+theorem familyPolynomial : type_of% @KorasRussell.LND.Directions.familyPolynomial :=
+  @KorasRussell.LND.Directions.familyPolynomial
+
+theorem fixedPolynomial : type_of% @KorasRussell.LND.Directions.fixedPolynomial :=
+  @KorasRussell.LND.Directions.fixedPolynomial
+
+open LND.Directions MvPolynomial in
+theorem familyChart :
+    ∀ {R : Type*} [CommRing R] (τ : R), IsUnit (2 : R) →
+      equations (family τ) ⊔ Ideal.span {X 1 - 1} =
+        Ideal.span {X 1 - 1, MvPolynomial.C τ, X 0, X 3, X 2 ^ 2} :=
+  @KorasRussell.LND.Directions.familyChart
+
+theorem fixedChart : type_of% @KorasRussell.LND.Directions.fixedChart :=
+  @KorasRussell.LND.Directions.fixedChart
+
+theorem familyOtherCharts : type_of% @KorasRussell.LND.Directions.familyOtherCharts :=
+  @KorasRussell.LND.Directions.familyOtherCharts
+
+theorem fixedOtherCharts : type_of% @KorasRussell.LND.Directions.fixedOtherCharts :=
+  @KorasRussell.LND.Directions.fixedOtherCharts
+
+theorem familyObstruction : type_of% @KorasRussell.LND.Directions.familyObstruction :=
+  @KorasRussell.LND.Directions.familyObstruction
+
+theorem directionsCriterion : type_of% @KorasRussell.LND.Directions.directionsCriterion :=
+  @KorasRussell.LND.Directions.directionsCriterion
+
+theorem noDirections : type_of% @KorasRussell.LND.Directions.noDirections :=
+  @KorasRussell.LND.Directions.noDirections
+
+theorem oneDirection : type_of% @KorasRussell.LND.Directions.oneDirection :=
+  @KorasRussell.LND.Directions.oneDirection
 
 end KorasRussell.Results

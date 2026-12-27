@@ -65,3 +65,47 @@ example (D : Derivation K B B) : LND.LocallyNilpotent D ↔ ∀ b : B, ∃ n : �
 example (D : Derivation K B B) : x ∈ LND.constants D ↔ D x = 0 := Iff.rfl
 
 end BaseChange
+
+section Locus
+
+open MvPolynomial
+
+variable {K T : Type*} [Field K] [CommRing T] [Algebra K T] {p q d m : ℕ}
+
+example (e : Base K p q d m ≃ₐ[K] Polynomial T) :
+    locusIn e = (Ideal.span {C (KR.x K p q d), C (KR.z K p q d), C (KR.t K p q d)} :
+      Ideal (MvPolynomial (Fin m) (KR K p q d))).map e.toRingEquiv.toRingHom := rfl
+
+example (e : Base K p q d m ≃ₐ[K] Polynomial T)
+    (h : ((locusIn e).comap Polynomial.C).map Polynomial.C = locusIn e) :
+    ∃ J : Ideal T, J.map Polynomial.C = locusIn e :=
+  ⟨_, h⟩
+
+end Locus
+
+section Brackets
+
+open LND
+
+variable {K B : Type*} [CommRing K] [CommRing B] [Algebra K B] (D E : Derivation K B B)
+
+example (a : B) : a ∈ common D E ↔ D a = 0 ∧ E a = 0 := Iff.rfl
+example : dependentBracket D E ↔ ¬LinearIndependent B ![D, E, ⁅D,E⁆] := Iff.rfl
+example : bracketRank D E = Module.rank B (Submodule.span B
+    ({D, E, ⁅D,E⁆, ⁅D,⁅D,E⁆⁆, ⁅E,⁅D,E⁆⁆} : Set (Derivation K B B))) := rfl
+
+open Directions MvPolynomial
+
+example (v : Fin 4 → K) (j : Fin 4) : direction v (X j) = C (v j) :=
+  mkDerivation_X _ _ _
+
+example (U V : VectorField K) (i j l : Fin 4) :
+    minor U V i j l =
+      Matrix.det !![U (X i), U (X j), U (X l);
+        V (X i), V (X j), V (X l); ⁅U,V⁆ (X i), ⁅U,V⁆ (X j), ⁅U,V⁆ (X l)] := rfl
+
+example (U : VectorField K) :
+    equations U = Ideal.span {p | ∃ (i j l : Fin 4) (m : Fin 4 →₀ ℕ),
+      p = (minor (change (C : K →+* Space K) U) (direction X) i j l).coeff m} := rfl
+
+end Brackets
