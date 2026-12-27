@@ -74,3 +74,14 @@ First, the [residue calculation](../../KorasRussell/Discriminant/Residue.lean) s
 To prove uniqueness, select a solution $V=M_0+uN_0$ of constant norm with $N_0\ne0$ of least possible degree in $w$. The sum and product identities from §3 still give descent because $\deg N_0\le \deg N$ and $\deg M_0>0$. Thus every element of constant norm satisfies a balanced relation with $V$. If $U$ has norm associated to $f$, it is prime and does not divide its conjugate. Applying the multiplicity at $U$ to the balanced relation for $U$ shows that the orders of $V$ and $\overline V$ there differ. For a second element $W$ with norm associated to a prime $r$, the same argument forces $U$ to divide $W$ or $\overline W$. On taking norms, $f$ and $r$ must be associates. The formal [multiplicity argument](../../KorasRussell/Discriminant/Balance.lean) and [uniqueness proof](../../KorasRussell/Discriminant/Uniqueness.lean) use no hypothesis about the projective curve at infinity.
 
 Finally, a solution with norm $cf$ gives norm one after squaring and dividing by $cf$. Conversely, clearing denominators from a nontrivial norm-one solution gives a nonscalar element of nonzero constant norm. If no scalar prime split, induction over the prime factors of that norm would make every divisor scalar. This proves [the Pell equivalence](../../KorasRussell/Discriminant/Pell.lean). The explicit linear solution of §2 proves splitting over $H_\alpha$ and uniqueness identifies all other representatives up to units.
+
+## 5. Generating every unit of norm one
+
+Assume a split prime $f$ exists. Choose the integral solution $V=M+uN$ of §4 with norm $\delta=cf$, $c\in K^\times$. The [generator theorem](../../KorasRussell/Discriminant/PellGenerator.lean) gives
+
+$$
+R_L^\times=L^\times V^\mathbb Z,\qquad
+\{W\in R_L^\times:N(W)=1\}=\{ \pm(V^2/\delta)^j : j\in\mathbb Z \}.
+$$
+
+Indeed $V$ and its conjugate are prime since their norms are prime. Clearing denominators of a generic unit and its inverse reduces to factoring a scalar in the original ring. Every prime of $T$ except $f$ stays prime up to associates. The two primes above $f$ multiply to a scalar, so the class of $V$ generates the group modulo scalars. A norm-one element $bV^n$ satisfies $b^2\delta^n=1$. Since $\delta$ is prime in the integrally closed ring $T$, it cannot be a square in $L$. Consequently $n$ is even and $b\delta^{n/2}=\pm1$. The converse follows by multiplicativity of the norm. See [the precise statements in Lean](../../Statements/PellGenerator.lean).

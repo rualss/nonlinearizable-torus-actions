@@ -588,3 +588,440 @@ to obtain the opposite divisibility. All units of $N$ are scalars.
 Injectivity on $T$ would then make $f$ and $g$ associates, contrary
 to their coprimality. This is the contradiction in
 [ColumnComparison.lean](../../KorasRussell/Cylinders/Linear/ColumnComparison.lean).
+
+## 18. Separated polynomial expressions
+
+**Theorem.** Under the hypotheses of §12 let $B=R_d[s]=T[w]$.
+For $a,b\in T$, $a\ne0$, and any nonconstant $P\in k[U]$,
+$$
+ x\ne aP(w)+b.
+$$
+This includes all powers and, after translating $w$, all expressions
+$a(w-r)^n+b$ with $r\in T$ and $n>0$. If $P$ is monic of positive
+degree at most $\min(p,q)$ one may even take $P\in T[U]$. In particular,
+if $x=aw^2+cw+b$ and $a\ne0$, then $a\nmid c$.
+
+The respective Lean theorems are
+[cylinderXNotSeparated](../../KorasRussell/Cylinders/Separated/ScalarObstruction.lean#L31),
+[cylinderXNotPower](../../KorasRussell/Cylinders/Separated/ScalarObstruction.lean#L39),
+[cylinderXNotShiftedPower](../../KorasRussell/Cylinders/Separated/ScalarObstruction.lean#L47),
+[cylinderXNotLowMonic](../../KorasRussell/Cylinders/Separated/LowDegree.lean#L60)
+and [cylinderXQuadratic](../../KorasRussell/Cylinders/Separated/LowDegree.lean#L69).
+For a locally nilpotent derivation with slice $w$ the scalar polynomial
+assertion applies with arbitrary invariant $a,b$, by the same slice
+equivalence as in §12. See
+[sliceXNotSeparated](../../KorasRussell/Cylinders/Separated/ScalarObstruction.lean#L59).
+
+In fact the [translation argument](../../KorasRussell/Cylinders/Separated/Translation.lean#L14)
+excludes $aP(w-r)+b$ for every $r\in T$ and every nonconstant
+$P\in k[U]$. If $x=\sum_{j=0}^n a_j w^j$ with $n>0$ and $a_n\ne0$,
+some $a_j$ with $0<j<n$ is [linearly independent of $a_n$](../../KorasRussell/Cylinders/Separated/Independent.lean#L52)
+over $k$. Otherwise write each positive-degree coefficient as $c_j a_n$
+and take the scalar polynomial $\sum_{j>0} c_j U^j$.
+
+The proof addresses the separated and power obstructions of the ninth
+research cycle. It uses a finite resultant calculation and an argument on
+the conormal module. The only assumption about $T[w]$ is the given
+$k$-algebra isomorphism. In particular we need no choice of polynomial
+coordinates on $T$.
+
+[Exchange](../../KorasRussell/Cylinders/Separated/Ordering.lean)
+$z,t$ if necessary to arrange $p<q$. Suppose $x=aP(w)+b$.
+For a scalar polynomial, absorb its leading coefficient into $a$,
+so in either case $P$ is monic. Write $n=\deg P>0$.
+Let $I=(x,z,t)$, with $B/I=k[y,s]$. The relation gives $x\in I^2$.
+If $J$ is any prime with $x\in J^2$, every $k$-derivation sends $x$ into
+$J$. There is a derivation sending $x$ to $-pz^{p-1}$, $z$ to
+$1+dx^{d-1}y$, and $y,t,s$ to zero. There is also one interchanging
+the roles of $z$ and $t$. Hence $I\subseteq J$. These derivations
+also show that $z,t$ freely generate $I/I^2$ over $B/I$.
+See [Tangent.lean](../../KorasRussell/Cylinders/Separated/Tangent.lean).
+
+## 19. Reduction on the special fibre
+
+Use $\rho,F,\lambda,N$ of §13, with $F=\rho|_T$.
+We first show that the two conditions
+$$
+ \lambda^p,\lambda^q\in \rho(T[P(w)])
+$$
+are incompatible with the proposed expression for $x$.
+Replace $P$ by $P-P(0)$ and adjust $b$ so that $P(0)=0$.
+Clearing powers of $a$ on the special fibre works for every element
+of $T[P(w)]$, since $F(a)\rho(P(w))=-F(b)$. Thus coprimality gives
+$\lambda\in\operatorname{Frac}(F(T))$. Injectivity of $F$ follows as
+before by degree in $w$.
+
+The argument of §13 now gives the same two coprime prime factors $f,g$
+of $a$ with $\lambda\mid F(f),F(g)$. In detail, for a reduced fraction
+$\lambda=F(u)/F(v)$ the conductor gives relations of the form
+$v^m=uG+xH$, $u^m=vG'+xH'$ in $B$. For any prime divisor of $u$,
+reduction of the first relation modulo that divisor makes the nonzero
+constant $v^m$ a multiple of the image of $x$. Its leading coefficient
+$a$ must vanish there. The second relation handles $v$.
+[ColumnSelection.lean](../../KorasRussell/Cylinders/Separated/ColumnSelection.lean)
+carries out the selection.
+
+The derivation argument of §14 extends to every positive degree.
+For any nonzero locally nilpotent $D$ killing $x$, some $D(t)$ with
+$t\in T$ is nonzero, since otherwise $Dx=aP'(w)Dw$.
+Let $m$ be the greatest degree of the images of $T$. Then
+$\deg Dw\le m+1$. Indeed the leading derivation for a larger shift
+would send $w$ to a nonzero multiple of $w$ and be locally nilpotent.
+The leading derivation at shift $m$ likewise kills $w$. Consequently
+one obtains a nonzero locally nilpotent derivation of $T$ killing the
+leading coefficient $a$. See
+[HighestCoefficient.lean](../../KorasRussell/Cylinders/Separated/HighestCoefficient.lean).
+
+## 20. Recovering prime levels from split divisors
+
+On the ordinary fibres of §15 we still have injectivity on $T$ and
+nonunit images of the chosen primes. The difference is that $\bar f$
+may split. For general $\alpha\ne0$ it is squarefree. Indeed there is
+a locally nilpotent derivation $D$ of $B$ fixing $x$ with $f\nmid Df$.
+Otherwise $\partial_s$ and the extensions of all locally nilpotent
+derivations of $R_d$ would annihilate $f$ by the logarithmic derivative
+argument. The Makar–Limanov calculation would put $f$ in $k[x]$,
+contradicting degree in $w$. By §15 the images of $f,Df$ are relatively
+prime for general $\alpha$. Since $D$ descends to these fibres, no
+repeated prime may divide $\bar f$. See
+[Detection.lean](../../KorasRussell/Cylinders/Separated/Detection.lean).
+
+Consider the multiplicative operation
+$$
+ \mathcal N(G)=\operatorname{Res}_U(P(U)-P(w),G(U)).
+$$
+It takes values in $T[P(w)]$, sends $t\in T$ to $t^n$, and $G$ divides
+$\mathcal N(G)$ by the factor $U-w$. It respects congruence modulo
+$x-\alpha$ since the substitutions $U,w$ have equal $P$-values.
+See [Correspondence.lean](../../KorasRussell/Cylinders/Separated/Correspondence.lean)
+and [Pair.lean](../../KorasRussell/Cylinders/Separated/Pair.lean).
+
+Write $a=f^r c$ as in §15 and choose a general ordinary fibre
+where $\bar c,\bar f$ are relatively prime and $\bar f$ is squarefree.
+Let $u$ be a prime divisor of $\bar f$ and let $G$ lift $u$.
+Then $\overline{\mathcal N(G)}$ divides $\bar f^n$ and is a nonunit.
+It and the complementary norm can be cleared by powers of $\bar a$.
+The same comparison of powers of $f$ as in §15 shows
+$\bar f\mid\overline{\mathcal N(G)}$. If $u\mid\bar t$ for $t\in T$,
+multiplicativity now implies $\bar f\mid\bar t^n$, hence
+$\bar f\mid\bar t$ by squarefreeness. Lifting and setting $w=0$ gives
+$t\in (f,b-\alpha)$, and the converse is immediate. Thus the
+contraction of $(u)$ to $T$ is $(f,b-\alpha)$. This proves generic
+primality of $b-\alpha$ in $T/(f)$, the remaining input for §§16–17.
+The contradiction there proves the desired incompatibility.
+See [FibreNorm.lean](../../KorasRussell/Cylinders/Separated/FibreNorm.lean),
+[Surface.lean](../../KorasRussell/Cylinders/Separated/Surface.lean)
+and [ParameterObstruction.lean](../../KorasRussell/Cylinders/Separated/ParameterObstruction.lean).
+
+## 21. The conormal module in a vertical projection
+
+Suppose $I=(I\cap T)B$. Then $D=\partial_w$ preserves $I$.
+Evaluate in $J=k[y,s][t]/(t^q)$ by sending $x,z$ to zero.
+Differentiating the defining equation shows that $Dx$ vanishes there,
+since $Dt$ maps into $(t)$. As $P$ is monic and $I$ extended, $P'(w)$
+is nonzero modulo $I$. Its image in $J$ is regular by the filtration
+by powers of $t$. From $Dx=aP'(w)$ we see that $a$ and then $b$ vanish
+in $J$.
+
+Translate $w$ by an indeterminate $v$ and evaluate in $J[v]$.
+The image of $x$ is zero and that of $t$ is divisible coefficientwise
+by $t$. Thus the translated $z$ has zero $p$th power and zero
+constant coefficient. Its coefficient of $v$, the image of $Dz$,
+has zero $p$th power. Write $Dz=r x+u z+h t$. Then $(h t)^p=0$
+in $J$, so $h\in I$ since $p<q$. We have shown
+$Dz\in(z)+I^2$.
+See [TransverseJet.lean](../../KorasRussell/Cylinders/Separated/TransverseJet.lean)
+and [FirstLine.lean](../../KorasRussell/Cylinders/Separated/FirstLine.lean).
+
+The two successive lines generated by $z,t$ in the conormal filtration
+are now stable. On either line, if the induced operator sends the
+generator to $\gamma$ times itself, its iterates have coefficients
+$u_0=1$, $u_{i+1}=\bar D u_i+\gamma u_i$. For $\gamma\ne0$ the two
+summands cannot cancel when $u_i\ne0$, by comparing their degrees
+along $\bar D$. This contradicts local nilpotence. Therefore
+$$
+ Dz\in I^2,\qquad Dt\in (z)+I^2.
+$$
+Both ideals on the right are stable. Taking successive derivatives,
+starting from the highest degree, places every positive-degree
+coefficient of $z,t$ in the corresponding ideal.
+See [InvariantLine.lean](../../KorasRussell/Cylinders/Separated/InvariantLine.lean)
+and [Conormal.lean](../../KorasRussell/Cylinders/Separated/Conormal.lean).
+
+## 22. A finite correspondence and its trace
+
+Set $A=N[U]/(P_F(U)-\rho(P(w)))$, with $P_F$ obtained by applying $F$
+to coefficients. Let $\eta,\xi:B\to A$ be the maps over $F$ sending
+$w$ to $\rho(w),U$, respectively. Both kill $x$. Since $I$ is extended,
+$$
+ (\xi z,\xi t)=(\eta z,\eta t)=(\eta t).
+$$
+Here $s_0=\eta t=\epsilon\lambda^p$ is regular by freeness over $N$.
+Write $\xi z=s_0 v,\ \xi t=s_0 u$. Cancellation gives $(u,v)=A$.
+The cusp relation implies $u\mid v^p$, so $u$ is a unit.
+This uses no reducedness of $A$.
+See [Conjugate.lean](../../KorasRussell/Cylinders/Separated/Conjugate.lean).
+
+Taking norms in the displayed finite algebra gives
+$\rho(\mathcal N(t))=c\rho(t)^n$ with $c\in k^\times$,
+because $N$ has only scalar units. Since $\mathcal N(t)\in T[P(w)]$,
+both maps agree on this norm. Their common kernel on $B$ contains
+$(x)$, so $(\xi t)^n=(\eta t)^n$, and the cusp equation similarly
+gives $(\xi z)^{pn}=(\eta z)^{pn}$.
+
+For $G=z$ or $t$, let $\mathcal T(G)$ be the coefficient of $V$ in
+$\mathcal N(1+VG)$. This trace belongs to $T[P(w)]$. The equality
+of powers implies $\rho(\mathcal T(G))=c_G\rho(G)$ for some $c_G\in k$.
+Indeed over an algebraic closure of $\operatorname{Frac}N$ the
+resultant is a product indexed by all roots with multiplicities.
+At each such root the value of $G$ is a root-of-unity multiple of
+$\rho(G)$, and all these roots of unity belong to $k$.
+By §21, $\mathcal T(z)\equiv nz\bmod I^2$ and
+$\mathcal T(t)\equiv nt\bmod (z)+I^2$. Both classes are nonzero and
+both ideals contain $x$. Hence $c_z,c_t\ne0$. Dividing by the scalars
+proves exactly the two conditions of §19, a contradiction.
+See [TracePower.lean](../../KorasRussell/Cylinders/Separated/TracePower.lean),
+[TraceProjection.lean](../../KorasRussell/Cylinders/Separated/TraceProjection.lean)
+and [Vertical.lean](../../KorasRussell/Cylinders/Separated/Vertical.lean).
+
+Thus the projection cannot be vertical, even for monic $P$ over $T$.
+The [low-degree verticality theorem](../../KorasRussell/CyclicCovers/Verticality.lean)
+forces $n>p$. In degree two, $c=au$ would give
+$P=w^2+uw$, proving the last assertion of §18.
+
+## 23. Nonvertical projection for a scalar argument
+
+It remains to exclude $P\in k[U]$ in the nonvertical case.
+The [height calculation](../../KorasRussell/CyclicCovers/Projection.lean)
+gives $I\cap T=(f)$ principal. We have $a\notin I$. Otherwise $b\in I$
+and $x$ lies in the extension of this principal prime, impossible
+because $x$ is prime of positive degree. Now $aP'(w)\in I$ and
+$P'\ne0$. Thus $w$ reduces to a scalar $c$ on the plane.
+Put $G=P-P(c)$ and $b_0=b+aP(c)$. Evaluation at $w=c$ sends $I$
+into $(f)$, so $x\in I^2$ implies $b_0=f^2 h$.
+See [Horizontal.lean](../../KorasRussell/Cylinders/Separated/Horizontal.lean).
+
+If $G$ has another root $c'$, then $(a,f)=T$. Indeed a maximal ideal
+containing $a,f$ together with $w-c'$ would give a prime whose square
+contains $x$. It would therefore contain $w-c$ by §18. Thus $a$
+is a unit modulo $I$ and $a=r+fv$ for a nonzero scalar $r$, since
+$B/I=k[y,s]$. This gives
+$$
+ x=rG(w)+f(vG(w)+fh).
+$$
+Both factors in the product and $rG'(w)$ lie in $I$. This contradicts
+the [contact obstruction](../../KorasRussell/CyclicCovers/Contact.lean)
+for a scalar polynomial of degree at least two.
+See [AnotherRoot.lean](../../KorasRussell/Cylinders/Separated/AnotherRoot.lean).
+
+## 24. A power centred on the plane
+
+Otherwise $G=(U-c)^n$. Rotate $L=w-c$ by a nonidentity $n$th root of
+unity, fixing $T$. The resulting automorphism $\sigma$ fixes $x$ and
+preserves $I$ since it induces the identity modulo $(L)$.
+Apply the argument of §22 to $\eta=\rho$ and $\xi=\rho\sigma$ in $N$.
+It follows that $\rho\sigma(t)$ is a scalar multiple of $\rho(t)$.
+The same holds for $z$ by the cusp equation and unique factorization.
+
+At least one multiplier differs from one. Otherwise $\sigma$ fixes
+$z,t$ modulo $(x)\subseteq I^2$ and therefore acts trivially on
+$I/I^2$, contradicting the nontrivial rotation of $L$. Its class is
+nonzero because $\partial_w L=1$. Evaluating at $w=c$ for a changed
+generator gives $b_0\mid z(c)$ or $b_0\mid t(c)$. In the first case
+the specialized equation reads
+$$
+ t(c)^q=-b_0(1+b_0 u)
+$$
+for some $u\in T$. The factors are coprime. Unique factorization and
+the existence of scalar roots of units imply $b_0=H^q$ in $T$.
+The other case yields a $p$th power. Thus $x=H^m+(aL^{n-1})L$ with
+$m,n\ge2$ and $H,L\in I$, again contradicting the contact obstruction.
+See [RotationAction.lean](../../KorasRussell/Cylinders/Separated/RotationAction.lean),
+[PowerObstruction.lean](../../KorasRussell/Cylinders/Separated/PowerObstruction.lean)
+and [Monic.lean](../../KorasRussell/Cylinders/Separated/Monic.lean).
+
+## 25. Coordinates of degree zero in the original direction
+
+**Theorem.** Under the hypotheses of §12 no element of $A=R_d$ is
+one of four free polynomial generators of $B=A[s]$ over $k$.
+A free generator can be put in position zero by permutation, which
+explains the index in
+[baseNotCoordinate](../../KorasRussell/Cylinders/Coordinates/BaseObstruction.lean#L31).
+The proof below addresses the degree-zero part of the coordinate
+obstruction of the seventh cycle, *Jacobian criterion and degree along
+the affine line*, §§7–10. It avoids cancellation for surfaces.
+
+There are two preliminary results, both over every field of characteristic
+zero. First, for any finite type integral $k$-algebra $A$, if $F$ is a
+coordinate in $A[s]\simeq k^{[4]}$, its leading coefficient in $s$
+lies in the kernel of a nonzero locally nilpotent derivation of $A$.
+Indeed choose two other partial derivatives. They cannot both vanish
+on $A$, since then both would be multiples of $\partial_s$, contrary
+to their values on the two corresponding coordinates. Apply the leading
+derivation of §19 to one moving $A$. The same leading field kills the
+leading coefficient of every invariant of the chosen partial derivative.
+See [coordinateLeading](../../KorasRussell/Cylinders/Coordinates/Leading.lean#L67).
+
+Second, every nonzero locally nilpotent derivation $\delta$ on $R_d$ has
+a kernel freely generated by $x$ and one other element $u$. Indeed
+$$
+ k[x]\subseteq\ker\delta\subseteq k[x,z,t]
+$$
+by §§5–10. The local slice theorem gives transcendence degree two for
+the kernel, hence one over $k[x]$. The kernel is factorially closed,
+so the [relative line theorem](RelativeLine.md) applies in
+$k[x][z,t]$. This proves
+[kernelAxis](../../KorasRussell/Cylinders/Coordinates/KernelAxis.lean#L67)
+with the prescribed image of the first generator.
+
+Suppose now that $f\in A$ is a coordinate of $A[s]$.
+By these two results, $f\in\ker\delta=k[x,u]$ for some $\delta,u$.
+The differential of $x$ vanishes at the origin by the equation of $A$.
+Consequently $f$ cannot be a scalar modulo $x$.
+In §13 notation write $\rho(u)=U(\lambda)$ and
+$$
+ f=P(u)+xv,\qquad v\in k[x,u],\qquad \rho(f)=G(\lambda),
+ \qquad G=P\circ U.
+$$
+Such a polynomial $U$ exists since $u\in k[x,z,t]$.
+The polynomial $G$ is nonconstant, and $\deg U\ge2$ by the gap at
+order one. See [Origin.lean](../../KorasRussell/Cylinders/Coordinates/Origin.lean)
+and [KernelResidue.lean](../../KorasRussell/Cylinders/Coordinates/KernelResidue.lean).
+
+## 26. Two points of a scalar level
+
+Take $s_0\in A$ with $h=\delta s_0\ne0$ and $\delta h=0$.
+Choose $c\in k$ such that $f-c\nmid h$ and $c$ is not a critical
+value of $G$. In polynomial coordinates with first coordinate $f$,
+the first exclusion removes only finitely many scalars. Choose $a$
+with $G(a)=c$. Then $P'(U(a))\ne0$ and $U'(a)\ne0$, so $U-U(a)$
+has a simple root at $a$ and another root $b\ne a$.
+See [Choice.lean](../../KorasRussell/Cylinders/Coordinates/Choice.lean).
+
+Set $R=A/(f-c)$ and denote residues by the original letters. Since
+$R[s]\simeq k^{[3]}$, $R$ is a factorial domain. The residue of $x$
+is nonzero since otherwise the prime $f-c$ would divide the prime $x$,
+contradicting nonconstancy on the exceptional fibre. The points
+$\lambda=a,b$ with $y=0$ define evaluations $\epsilon,\eta:R\to k$
+over $x=0$ sharing $u_0=U(a)=U(b)$. Take a prime $q_1$ dividing $x$
+and vanishing at $\epsilon$.
+
+We claim that $\eta(q_1)\ne0$. Let $M$ be a conductor exponent.
+For each $m\ge M$ choose $w_m\in A$ mapping to $\lambda^m$.
+Its image in $R/(q_1)$ is a scalar. To see this, choose a nonzero
+$Q\in k[T]$ with $G(T)-c\mid Q(T^m)$ by taking the product of
+$T-\alpha^m$ over the roots $\alpha$ of $G-c$ with multiplicities.
+Then $\lambda^m Q(\lambda^m)$ lies in $(G(\lambda)-c)\rho(A)$ by the
+conductor. Thus $w_m Q(w_m)$ vanishes in $R/(q_1)$, proving the claim
+of scalarity there. If both evaluations killed $q_1$ we would have
+$a^m=b^m$ for all $m\ge M$, forcing $a=b$ by consecutive powers.
+See [Fibres.lean](../../KorasRussell/Cylinders/Coordinates/Fibres.lean)
+and [CuspLevels.lean](../../KorasRussell/Cylinders/Coordinates/CuspLevels.lean).
+
+## 27. Invariant lifting and the simple branch
+
+The induced derivation on $R$ fixes $x$, hence also $q_1$ by factorial
+closure. For any lift $Q_1\in A$ write
+$\delta Q_1=(f-c)r$. For some $j$, the local slice formula expresses
+$h^j r$ as $L(s_0)$ for $L\in(\ker\delta)[T]$. Take $L_1'=L$.
+Then
+$$
+ h^{j+1}Q_1-(f-c)L_1(s_0)\in\ker\delta.
+$$
+Thus for $S=k[x,u]\subset R$ there is some $d_0\in S\setminus\{0\}$
+with $d_0 q_1\in S$. This lift uses the chosen nonvanishing of $h$
+in $R$. See [InvariantLift.lean](../../KorasRussell/Cylinders/Coordinates/InvariantLift.lean).
+
+For $P(T)-c=(T-u_0)P_1(T)$ put $B_1=P_1(u)$. We have
+$B_1(u-u_0)=-xv$ and $\epsilon(B_1)=P'(u_0)\ne0$.
+For every $d'\in S$ with $d'q_1\in S$, the two evaluations agree
+on both elements. Since they differ on $q_1$, both $d'$ and $d'q_1$
+vanish at the common base point. They therefore lie in
+$(x,u-u_0)S$. Multiplying by $B_1$ and dividing by $x$ again gives
+an element $d''\in S$ with $d''q_1\in S$. Iteration yields
+$x^n\mid B_1^n d_0$ for all $n$. As $q_1\nmid B_1$, this would imply
+infinite $q_1$-order of $d_0$, the required contradiction.
+See [Branch.lean](../../KorasRussell/Cylinders/Coordinates/Branch.lean)
+and [Specialization.lean](../../KorasRussell/Cylinders/Coordinates/Specialization.lean#L46).
+
+This argument concerns degree zero in $s$. In positive degree the
+leading coefficient still belongs to a marked plane kernel. The unit
+slope case of degree one was addressed separately in §11.
+
+## 28. Slopes in the original cylinder variable
+
+Suppose $F=b+sa$ is a coordinate of $A[s]$ under the hypotheses of §12.
+We have the following necessary conditions.
+
+* The [slope](../../KorasRussell/Cylinders/Slopes/Affine.lean#L33)
+  $a$ is nonzero and belongs to $k[x,z,t]$.
+* It [vanishes](../../KorasRussell/Cylinders/Slopes/Vanishing.lean#L84)
+  along $x=z=t=0$. This particular assertion holds over every field
+  of characteristic zero.
+* If $x\mid a$, the
+  [residue of the constant term](../../KorasRussell/Cylinders/Slopes/Affine.lean#L43)
+  modulo $x$ cannot lie in the image of $k[x,z,t]$.
+* For every $r\in A$ the
+  [translated constant term](../../KorasRussell/Cylinders/Slopes/Affine.lean#L51)
+  $b+ar$ lies outside $k[x,z,t]$.
+
+The first assertion follows from §25 and the inclusion of kernels in
+the Derksen algebra. For the other assertions we use the cylinder of
+the cone in §5 and the prime persistence argument of §15. These
+conditions do not exclude every possible nonunit slope.
+
+## 29. A weight perturbation and a translation
+
+Give $s,x,y,z,t$ the weights
+$$
+ 0,\quad -N,\quad dN-Mpq,\quad -Mq,\quad -Mp,
+ \qquad 0\le Mpq<N.
+$$
+The initial equation is $x^dy+z^p+t^q=0$. Write $A_0$ for this initial
+ring in the four original variables. The [transfer argument](../../KorasRussell/Cylinders/Slopes/Transfer.lean)
+applies to the full cylinder $A_0[s]$. Reduction in $z$ remains valid
+there since $s$ is independent. A locally nilpotent derivation of $A_0$
+killing $y$ must be zero. Indeed take its leading part for the two weights
+of §5 and apply §8. Consequently a locally nilpotent derivation on
+$A_0[s]$ killing $y$ must vanish on all of $A_0$, since otherwise the
+leading part in $s$ would give a nonzero such derivation on $A_0$.
+See [ConeRigidity.lean](../../KorasRussell/Cylinders/Slopes/ConeRigidity.lean).
+
+A coordinate system has a generator of strictly positive weight since it
+generates $y$. Every monomial of strictly positive weight contains $y$.
+Pick a partial derivative annihilating such a generator and the coordinate
+being tested. Its initial derivation kills $y$ by factorial closure.
+It is nonzero and kills $A_0$, so its kernel is $A_0$.
+Thus **every initial coordinate is independent of $s$**.
+See [InitialCoordinate.lean](../../KorasRussell/Cylinders/Slopes/InitialCoordinate.lean).
+
+Take $M=1$, $N=pq+1$. If $a$ has nonzero value $c$ on $x=z=t=0$,
+then $1-a/c$ has weight at most $-1$ since $a\in k[x,z,t]$.
+Choose $m$ large enough that $b(1-a/c)^m$ has strictly negative weight.
+This differs from $b$ by a multiple of $a$, so translation of $s$
+makes the new coordinate have initial form $cs$, a contradiction.
+This proves the second assertion. The order estimate is in
+[Strict.lean](../../KorasRussell/Cylinders/Slopes/Strict.lean).
+
+For $M=0$, $N=1$ all of $k[x,z,t]$ has weight at most zero. Its
+component at zero has the original residue on the cusp, by setting
+$x=0$ in both presentations. If also $b\in k[x,z,t]$, independence of
+the initial form from $s$ implies the slope has zero residue there,
+so $x\mid a$. See [PurePole.lean](../../KorasRussell/Cylinders/Slopes/PurePole.lean).
+
+## 30. The exceptional parameter on a coordinate level
+
+Apply the ordinary-fibre comparison of §15 with $F=as+b$ replacing
+the marked function. Every level $F=c$ is a polynomial three-space,
+so for general $c$ the image of the prime $x$ stays prime. If $x\mid a$
+and $b$ agrees with some element of $k[x,z,t]$ modulo $x$, the residue
+of $F$ at $x=0$ is a polynomial $G(\lambda)$ in the parameter of §13.
+This cannot be constant since on a general level its value would make
+$x$ a unit. The order-one gap gives $\deg G\ge2$.
+A general level has two distinct parameters over $x=0$, contradicting
+the two-power conductor test of §26 for the single prime $x$.
+This proves the third assertion. Together with the unperturbed weight
+calculation it excludes $b\in k[x,z,t]$, and translating $s$ by any
+$r\in A$ gives the last assertion of §28.
+See [FibreObstruction.lean](../../KorasRussell/Cylinders/Slopes/FibreObstruction.lean)
+and [LinearFibre.lean](../../KorasRussell/Cylinders/Slopes/LinearFibre.lean).
