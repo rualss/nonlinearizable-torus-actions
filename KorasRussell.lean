@@ -2,12 +2,22 @@ module
 
 public import KorasRussell.CyclicCovers.Contact
 public import KorasRussell.CyclicCovers.Intrinsic
+public import KorasRussell.CyclicCovers.Jacobian
 public import KorasRussell.CyclicCovers.OpenSet
+public import KorasRussell.CyclicCovers.Projection.Cubic
+public import KorasRussell.CyclicCovers.Splitting.Bound
+public import KorasRussell.CyclicCovers.Splitting.Coprime
+public import KorasRussell.CyclicCovers.Splitting.Cyclic
+public import KorasRussell.CyclicCovers.Splitting.Geometry
+public import KorasRussell.CyclicCovers.Splitting.UnitLattice
+public import KorasRussell.CyclicCovers.Splitting.UnitRank
 public import KorasRussell.CyclicCovers.Verticality
 public import KorasRussell.Cylinders.Bases.MakarLimanov
 public import KorasRussell.Cylinders.Bases.Nonpolynomial
 public import KorasRussell.Cylinders.Cancellation
 public import KorasRussell.Cylinders.Equivalence
+public import KorasRussell.Cylinders.Linear.AxisObstruction
+public import KorasRussell.Cylinders.UnitSlope
 public import KorasRussell.Derivations.CommonKernel
 public import KorasRussell.Derivations.Directions.Interpretation
 public import KorasRussell.Derivations.Directions.Quadrics
@@ -16,6 +26,13 @@ public import KorasRussell.Derivations.Generators
 public import KorasRussell.Derivations.LocalSlice
 public import KorasRussell.Derivations.Rank
 public import KorasRussell.Discriminant.Pencil
+public import KorasRussell.Discriminant.Splitting
+public import KorasRussell.Gluing.Polynomial
+public import KorasRussell.RelativeCancellation.Freudenburg
+public import KorasRussell.RelativeCancellation.Homogeneous
+public import KorasRussell.RelativeCancellation.Line
+public import KorasRussell.RelativeCancellation.MonomialResidue
+public import KorasRussell.RelativeCancellation.OpenCancellation
 public import KorasRussell.Stabilization.Elimination
 
 /-!
@@ -222,5 +239,166 @@ theorem noDirections : type_of% @KorasRussell.LND.Directions.noDirections :=
 
 theorem oneDirection : type_of% @KorasRussell.LND.Directions.oneDirection :=
   @KorasRussell.LND.Directions.oneDirection
+
+theorem genericCurve : type_of% @KorasRussell.PolynomialCover.Splitting.generic_curve :=
+  @KorasRussell.PolynomialCover.Splitting.generic_curve
+
+open MvPolynomial Relative.Model in
+theorem homogeneousCancellation {k A : Type u} [Field k] [CharZero k] [IsAlgClosed k]
+    [CommRing A] [Algebra k A] (m r n : ℕ) (hm : 2 ≤ m) (hr : 2 ≤ r)
+    (e : MvPolynomial (Fin n) (Three k) ≃ₐ[k] MvPolynomial (Fin n) A)
+    (a b : A) (ha : e (MvPolynomial.C (u k m)) = MvPolynomial.C a)
+    (hb : e (MvPolynomial.C (v m Polynomial.X (X 0 ^ (r-1)))) = MvPolynomial.C b) :
+    ∃ φ : Three k ≃ₐ[k] A, φ (u k m) = a ∧ φ (v m Polynomial.X (X 0 ^ (r-1))) = b :=
+  Relative.homogeneousCancellation m r n hm hr e a b ha hb
+
+theorem baseEquiv_x : type_of% @KorasRussell.baseEquiv_x :=
+  @KorasRussell.baseEquiv_x
+
+theorem kr_lnd_x : type_of% @KorasRussell.kr_lnd_x :=
+  @KorasRussell.kr_lnd_x
+
+theorem kr_notPolynomial : type_of% @KorasRussell.kr_notPolynomial :=
+  @KorasRussell.kr_notPolynomial
+
+theorem unitSlopeNotCoordinate : type_of% @KorasRussell.unitSlopeNotCoordinate :=
+  @KorasRussell.unitSlopeNotCoordinate
+
+theorem movingXRank : type_of% @KorasRussell.movingXRank.{u} :=
+  @KorasRussell.movingXRank.{u}
+
+theorem cylinderXNotLinear : type_of% @KorasRussell.cylinderXNotLinear.{u} :=
+  @KorasRussell.cylinderXNotLinear.{u}
+
+theorem sliceXNotLinear : type_of% @KorasRussell.sliceXNotLinear.{u} :=
+  @KorasRussell.sliceXNotLinear.{u}
+
+theorem polynomialDescent : type_of% @KorasRussell.Cylinders.Linear.polynomial_descent.{u} :=
+  @KorasRussell.Cylinders.Linear.polynomial_descent.{u}
+
+theorem coprimeNonsplitting : type_of% @KorasRussell.PolynomialCover.Splitting.coprime_nonsplitting :=
+  @KorasRussell.PolynomialCover.Splitting.coprime_nonsplitting
+
+theorem branchesAtInfinity : type_of% @KorasRussell.PolynomialCover.Splitting.branches_at_infinity :=
+  @KorasRussell.PolynomialCover.Splitting.branches_at_infinity
+
+theorem cyclicSplitting : type_of% @KorasRussell.PolynomialCover.Splitting.cyclic_splitting :=
+  @KorasRussell.PolynomialCover.Splitting.cyclic_splitting
+
+theorem unitLattice : type_of% @KorasRussell.PolynomialCover.Splitting.unit_lattice :=
+  @KorasRussell.PolynomialCover.Splitting.unit_lattice
+
+theorem unitRankBound : type_of% @KorasRussell.PolynomialCover.Splitting.unit_rank_bound :=
+  @KorasRussell.PolynomialCover.Splitting.unit_rank_bound
+
+theorem splittingBound : type_of% @KorasRussell.PolynomialCover.Splitting.splitting_bound :=
+  @KorasRussell.PolynomialCover.Splitting.splitting_bound
+
+theorem reducedVertical : type_of% @KorasRussell.PolynomialCover.Splitting.reduced_vertical :=
+  @KorasRussell.PolynomialCover.Splitting.reduced_vertical
+
+theorem doubleSplitting : type_of% @KorasRussell.Discriminant.double_splitting :=
+  @KorasRussell.Discriminant.double_splitting
+
+theorem quadraticSplitting : type_of% @KorasRussell.Discriminant.quadratic_splitting :=
+  @KorasRussell.Discriminant.quadratic_splitting
+
+theorem polynomialPair : type_of% @KorasRussell.Relative.Model.polynomialPair :=
+  @KorasRussell.Relative.Model.polynomialPair
+
+theorem pairChart : type_of% @KorasRussell.Relative.Model.pairChart :=
+  @KorasRussell.Relative.Model.pairChart
+
+open MvPolynomial Relative.Model in
+theorem openCancellation {k A : Type u} [Field k] [CharZero k] [CommRing A] [Algebra k A]
+    (m : ℕ) (F : Polynomial k) (G : Plane k) (hF : F ≠ 0)
+    (n : ℕ) (e : MvPolynomial (Fin n) (Three k) ≃ₐ[k] MvPolynomial (Fin n) A)
+    (a b : A) (ha : e (MvPolynomial.C (u k m)) = MvPolynomial.C a) (hb : e (MvPolynomial.C (v m F G)) = MvPolynomial.C b) :
+    ∃ φ : Polynomial (OpenBase F) ≃ₐ[k] Localization.Away (Polynomial.aeval a F * b),
+      φ (Polynomial.C (algebraMap (Plane k) _ (X 0))) = algebraMap A _ a ∧
+      φ (Polynomial.C (algebraMap (Plane k) _ (X 1))) = algebraMap A _ b :=
+  Relative.Model.openCancellation m F G hF n e a b ha hb
+
+section
+variable {R : Type u} [CommRing R] [IsDomain R] [UniqueFactorizationMonoid R] [Algebra ℚ R]
+
+theorem closedLine : type_of% (@KorasRussell.Relative.closedLine R _ _ _ _) :=
+  (@KorasRussell.Relative.closedLine R _ _ _ _)
+
+end
+
+section
+variable {R A : Type u} [CommRing R] [IsDomain R] [UniqueFactorizationMonoid R] [Algebra ℚ R]
+    [CommRing A] [Algebra R A]
+
+theorem cancelLine : type_of% (@KorasRussell.Relative.cancelLine R A _ _ _ _ _ _) :=
+  (@KorasRussell.Relative.cancelLine R A _ _ _ _ _ _)
+
+end
+
+theorem fibreJacobian : type_of% @KorasRussell.PolynomialCover.fibreJacobian_radical :=
+  @KorasRussell.PolynomialCover.fibreJacobian_radical
+
+open MvPolynomial Gluing in
+theorem glue {R : Type*} [CommRing R] {n : ℕ} {k : Type*} [Field k]
+    {s : ℕ} {x : Poly s k} {t : R} [Algebra k R]
+    (hx : x ≠ 0) (hn : ¬IsUnit x)
+    (ht : IsLeftRegular (MvPolynomial.C t : Poly n R))
+    (f : Poly s k →ₐ[k] Poly n R) (hf : f x = MvPolynomial.C t)
+    (h : ∀ a, MvPolynomial.C t ∣ f a - MvPolynomial.C (eval 0 (f a)))
+    (hc : Closed (MvPolynomial.C x) (eval₂Hom f.toRingHom (X : Fin n → Poly n R)))
+    (u : Fin n → Poly n R) (ho : Covers (MvPolynomial.C t) (eval₂Hom f.toRingHom u)) :
+    ∃ e : Poly n (Poly s k) ≃ₐ[k] Poly n R, e (MvPolynomial.C x) = MvPolynomial.C t ∧
+        ∀ a, MvPolynomial.C t ∣ e (MvPolynomial.C a) - f a :=
+  Gluing.glue_polynomial hx hn ht f hf h hc u ho
+
+open Matrix MvPolynomial ComplexityTwo.Projective Gluing in
+theorem lattice {n : ℕ} {k : Type*} [Field k] {s : ℕ}
+    {x : MvPolynomial (Fin s) k} (hx : x ≠ 0) (hn : ¬ IsUnit x) (m : ℕ)
+    (J U D : Mat n (MvPolynomial (Fin s) k)) (he : J * U = x^m • D)
+    (hD : (Ideal.Quotient.mk (Ideal.span {x})).mapMatrix D = 1) :
+    ∃ P W : Mat n (MvPolynomial (Fin s) k),
+      J * P = x^m • W ∧
+      (∀ y, ∃ z, P *ᵥ z = x^m • y) ∧
+      ∀ y, ∃ z, reduce x n (W *ᵥ z) = reduce x n y :=
+  Gluing.polynomial_lattice hx hn m J U D he hD
+
+theorem kr_trdeg : type_of% @KorasRussell.kr_trdeg :=
+  @KorasRussell.kr_trdeg
+
+theorem cylinder_trdeg : type_of% @KorasRussell.cylinder_trdeg :=
+  @KorasRussell.cylinder_trdeg
+
+theorem projectionContact : type_of% @KorasRussell.PolynomialCover.Projection.projection_contact :=
+  @KorasRussell.PolynomialCover.Projection.projection_contact
+
+theorem cubicProjection : type_of% @KorasRussell.PolynomialCover.Projection.cubic_projection :=
+  @KorasRussell.PolynomialCover.Projection.cubic_projection
+
+open MvPolynomial Relative.Model in
+theorem monomialResidue {k A : Type u} [Field k] [CharZero k] [IsAlgClosed k]
+    [CommRing A] [Algebra k A] (m r n : ℕ) (hm : 2 ≤ m) (hr : 2 ≤ r) (G : Plane k)
+    (hG : aeval ![Polynomial.X, (0 : Polynomial k)] G = Polynomial.X^(r-1))
+    (e : MvPolynomial (Fin n) (Three k) ≃ₐ[k] MvPolynomial (Fin n) A)
+    (a b : A) (ha : e (MvPolynomial.C (u k m)) = MvPolynomial.C a) (hb : e (MvPolynomial.C (v m Polynomial.X G)) = MvPolynomial.C b) :
+    ∃ φ : Three k ≃ₐ[k] A, φ (u k m) = a ∧ φ (v m Polynomial.X G) = b :=
+  Relative.monomialResidue m r n hm hr G hG e a b ha hb
+
+theorem monomialSlice : type_of% @KorasRussell.Relative.monomialSlice.{u} :=
+  @KorasRussell.Relative.monomialSlice.{u}
+
+open MvPolynomial Relative.Model in
+theorem freudenburgSlice (k : Type*) [Field k] [CharZero k] [IsAlgClosed k] :
+    let R := MvPolynomial (Fin 3) k
+    let u : R := X 0 * X 2 - X 1^2
+    let v : R := X 2*u^2 + 2*X 0^2*X 1*u + X 0^5
+    ∀ (D : Derivation k (Polynomial R) (Polynomial R)) (s : Polynomial R),
+      (∀ a, ∃ n : ℕ, D^[n] a = 0) → D s = 1 → D (Polynomial.C u) = 0 →
+      D (Polynomial.C v) = 0 →
+    ∃ φ : Polynomial R ≃ₐ[k] Polynomial R,
+      φ Polynomial.X = s ∧ φ (Polynomial.C u) = Polynomial.C u ∧
+      φ (Polynomial.C v) = Polynomial.C v ∧
+      ∀ p, D (φ p) = φ (Polynomial.derivative p) :=
+  Relative.freudenburgSlice k
 
 end KorasRussell.Results

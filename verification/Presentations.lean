@@ -109,3 +109,65 @@ example (U : VectorField K) :
       p = (minor (change (C : K →+* Space K) U) (direction X) i j l).coeff m} := rfl
 
 end Brackets
+
+section MarkedPair
+
+open MvPolynomial KorasRussell.Relative.Model
+variable {k : Type*} [CommRing k] (m r : ℕ) (F : Polynomial k) (G : Plane k)
+
+example : u k m = X 0 * X 2 - X 1 ^ m := rfl
+example : s m F G = X 0 * aeval ![X 0,u k m] G + Polynomial.aeval (u k m) F * X 1 := rfl
+example : speed m F G = Polynomial.aeval (u k m) F * v m F G := rfl
+example : OpenThree m F G =
+    Localization.Away (Polynomial.aeval (u k m) F * v m F G) := rfl
+
+example (hr : 2 ≤ r) :
+    X 0 * v m (Polynomial.X : Polynomial k) (X 0 ^ (r-1)) =
+      (X 0 ^ r + u k m * X 1)^m + u k m ^ (m+1) := by
+  rw [polynomialPair, Polynomial.aeval_X]
+  simp only [s, middle, map_pow, aeval_X, Polynomial.aeval_X]
+  change (X 0 * X 0 ^ (r-1) + u k m * X 1)^m + u k m * u k m ^ m = _
+  rw [← pow_succ', Nat.sub_add_cancel (by omega : 1 ≤ r), pow_succ' (u k m)]
+
+end MarkedPair
+
+section Factors
+
+open Polynomial Splitting KorasRussell.Discriminant
+variable {k T : Type*} [Field k] [CommRing T] [Algebra k T] (Q : k[X]) (g : T[X]) (f : T)
+
+example : SquareMod g f ↔ IsSquare (g.map
+    ((algebraMap (T ⧸ Ideal.span {f}) (FractionRing (T ⧸ Ideal.span {f}))).comp
+      (Ideal.Quotient.mk _))) := Iff.rfl
+example : Pell g ↔ ∃ U V : (FractionRing T)[X], V ≠ 0 ∧
+    U^2 - g.map (algebraMap T _) * V^2 = 1 := Iff.rfl
+example : NormSolution k g f ↔ ∃ (U V : T[X]) (c : k), V ≠ 0 ∧ c ≠ 0 ∧
+    U^2 - g*V^2 = C (algebraMap k T c * f) := Iff.rfl
+
+example : fibreCount Q g f =
+    Nat.card {p : (FractionRing (T[X] ⧸ Ideal.span {C f}))[X] |
+      p.Monic ∧ Irreducible p ∧ p ∣
+        (Q.map (algebraMap k T[X]) - C g).map (residue (C f))} := rfl
+
+example : branchCount Q g =
+    Nat.card {p : (FractionRing T)[X] | p.Monic ∧ Irreducible p ∧ p ∣
+      C (algebraMap k (FractionRing T) Q.leadingCoeff) * X^Nat.gcd Q.natDegree g.natDegree -
+        C (algebraMap T _ g.leadingCoeff)} := rfl
+
+example : GenericCover Q g =
+    AdjoinRoot ((Q.map (algebraMap k (FractionRing T))).map C -
+      C (g.map (algebraMap T (FractionRing T)))) := rfl
+
+end Factors
+
+section Gluing
+
+variable {A R : Type*} [CommRing A] [CommRing R] (x : A) (f : A →+* R)
+
+example : Gluing.Covers (f x) f ↔ ∀ b : R, ∃ (m : ℕ) (a : A), f a = f x ^ m * b :=
+  Iff.rfl
+
+example : Gluing.Closed x f ↔ (∀ a, f x ∣ f a → x ∣ a) ∧ (∀ b, ∃ a, f x ∣ b - f a) :=
+  Gluing.closed_iff x f
+
+end Gluing
