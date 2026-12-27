@@ -29,3 +29,10 @@ public import Statements.MonomialResidue
 public import Statements.Freudenburg
 public import Statements.Stabilization
 public import Statements.Actions
+public import Statements.Deformations
+public import Statements.Obstructions
+public import Statements.PellGenerator
+public import Statements.TensorUnits
+public import Statements.AlgebraicPart
+public import Statements.QuadraticPart
+public import Statements.Complex

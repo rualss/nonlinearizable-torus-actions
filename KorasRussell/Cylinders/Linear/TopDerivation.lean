@@ -63,7 +63,7 @@ theorem leadingField_X (D : Derivation k T[X] T[X]) (m : ℕ) :
     smul_eq_mul, mul_one, zero_add, pow_add, pow_one]
   ring
 
-private theorem greatest [Algebra.FiniteType k T] (D : Derivation k T[X] T[X])
+theorem greatest [Algebra.FiniteType k T] (D : Derivation k T[X] T[X])
     (h : ∃ t, D (C t) ≠ 0) :
     ∃ m : ℕ, (∀ t, (D (C t)).natDegree ≤ m) ∧ extract D m ≠ 0 := by
   classical
@@ -122,7 +122,7 @@ private theorem degree_free {m : ℕ} (hm : ∀ t : T, (D (C t)).natDegree ≤ m
     (natDegree_mul_le.trans (Nat.add_le_add natDegree_X_le (hm a)))
     ((hm b).trans (Nat.le_add_left _ _)))
 
-private theorem extract_nilpotent {m : ℕ} (hn : LocallyNilpotent (leadingField D m))
+theorem extract_nilpotent {m : ℕ} (hn : LocallyNilpotent (leadingField D m))
     (hX : leadingField D m X = 0) : LocallyNilpotent (extract D m) := by
   intro t
   have he (j : ℕ) :

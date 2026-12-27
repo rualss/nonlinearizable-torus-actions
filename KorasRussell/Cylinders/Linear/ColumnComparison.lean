@@ -28,16 +28,14 @@ private theorem variable_dvd (P : k[X]) (b : T) :
   have h := _root_.map_dvd (aeval b) (X_dvd_sub_C (p := P))
   rwa [aeval_X, map_sub, aeval_C] at h
 
-private theorem image_dvd (h : Exceptional ρ (linear a b) l)
+theorem image_dvd {x : T[X]} (h : Exceptional ρ x l)
+    (hb : coeffMap ρ f ∣ coeffMap ρ b)
     (hf : Column ρ a b l f) (hg : Column ρ a b l g)
     (P : k[X]) (hP : aeval (reduceAt k f b) P = reduceAt k f g) :
     coeffMap ρ f ∣ coeffMap ρ g := by
   have hz : f ∣ g - aeval b P := by
     apply (reduceAt_zero (k := k)).mp
     rw [map_sub, ← aeval_algHom_apply, hP, sub_self]
-  have hb : coeffMap ρ f ∣ coeffMap ρ b := by
-    have hu := dvd_mul_of_dvd_left (_root_.map_dvd (coeffMap ρ) hf.divides) (ρ X)
-    rwa [linear_relation h.kernel, map_neg, dvd_neg] at hu
   have he := dvd_add (_root_.map_dvd (coeffMap ρ) hz)
     (hb.trans (_root_.map_dvd (coeffMap ρ) (variable_dvd P b)))
   rw [← map_add, sub_add_sub_cancel, map_sub, AlgHom.commutes] at he
@@ -64,7 +62,10 @@ private theorem column_dvd (h : Exceptional ρ (linear a b) l)
     exact hf.nonscalar h ha ho α hα.symm
   have h₀ := hf.algebraic h ha ho ht hg.divides hn hne hfix
   obtain ⟨P,hP⟩ := polynomial_descent hb (hf.nonunit h ha ho) (hf.generic h ha ho) h₀
-  exact image_dvd h hf hg P hP
+  have hb : coeffMap ρ f ∣ coeffMap ρ b := by
+    have hu := dvd_mul_of_dvd_left (_root_.map_dvd (coeffMap ρ) hf.divides) (ρ X)
+    rwa [linear_relation h.kernel, map_neg, dvd_neg] at hu
+  exact image_dvd h hb hf hg P hP
 
 theorem linear_obstruction (h : Exceptional ρ (linear a b) l)
     (ho : HasFibres k N (linear a b)) (ha : a ≠ 0) (ht : Algebra.trdeg k T = 3)

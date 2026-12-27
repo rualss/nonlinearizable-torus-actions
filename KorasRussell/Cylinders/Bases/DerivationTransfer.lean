@@ -67,7 +67,7 @@ theorem pow (ha : Killed D a) (n : ℕ) : Killed D (a^n) := by
 
 end Killed
 
-variable {π : Ambient k →ₐ[k] A} {D : Derivation k A A}
+variable {σ : Type*} {π : MvPolynomial σ k →ₐ[k] A} {D : Derivation k A A}
 
 theorem nilpotent_of_generators (hπ : Function.Surjective π)
     (h : ∀ i, Killed D (π (X i))) : LocallyNilpotent D := by
@@ -82,11 +82,11 @@ theorem nilpotent_of_generators (hπ : Function.Surjective π)
   | mul_X f i hf => rw [map_mul]; exact hf.mul (h i)
 
 /-- Descent through a hypersurface presentation. -/
-theorem descend (hπ : Function.Surjective π) {F : Ambient k}
-    (hk : ∀ f, π f = 0 ↔ F ∣ f) {δ : Derivation k (Ambient k) (Ambient k)}
+theorem descend (hπ : Function.Surjective π) {F : MvPolynomial σ k}
+    (hk : ∀ f, π f = 0 ↔ F ∣ f) {δ : Derivation k (MvPolynomial σ k) (MvPolynomial σ k)}
     (hδ : π (δ F) = 0) :
     ∃ D : Derivation k A A, Function.Semiconj π δ D := by
-  have h (f : Ambient k) (hf : π f = 0) : π (δ f) = 0 := by
+  have h (f : MvPolynomial σ k) (hf : π f = 0) : π (δ f) = 0 := by
     obtain ⟨b, rfl⟩ := (hk _).mp hf
     rw [δ.leibniz, smul_eq_mul, smul_eq_mul, map_add, map_mul, map_mul, hδ,
       (hk F).mpr (dvd_refl _), zero_mul, mul_zero, add_zero]
@@ -94,7 +94,7 @@ theorem descend (hπ : Function.Surjective π) {F : Ambient k}
     fun f => (Derivation.liftOfSurjective_apply hπ h f).symm⟩
 
 /-- An ambient derivation agrees with a given one if it does on the generators. -/
-theorem semiconj_of_generators {v : Fin 4 → Ambient k}
+theorem semiconj_of_generators {v : σ → MvPolynomial σ k}
     (h : ∀ i, π (v i) = D (π (X i))) : Function.Semiconj π (mkDerivation k v) D := by
   intro f
   induction f using MvPolynomial.induction_on with
@@ -107,7 +107,7 @@ theorem semiconj_of_generators {v : Fin 4 → Ambient k}
       mkDerivation_X, h, hf, map_mul, D.leibniz, smul_eq_mul, smul_eq_mul]
 
 theorem nonzero_generator (hπ : Function.Surjective π) (hne : ∃ a, D a ≠ 0) :
-    ∃ i : Fin 4, D (π (X i)) ≠ 0 := by
+    ∃ i : σ, D (π (X i)) ≠ 0 := by
   by_contra! h
   obtain ⟨a, ha⟩ := hne
   obtain ⟨f, rfl⟩ := hπ a

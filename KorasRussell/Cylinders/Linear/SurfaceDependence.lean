@@ -25,7 +25,7 @@ universe u
 variable {k T S : Type u} [Field k] [CommRing T] [CommRing S] [Algebra k T] [Algebra k S]
 
 open MvPolynomial in
-private theorem drop_one [IsDomain T] [IsDomain S] (π : T →ₐ[k] S) (hπ : Function.Surjective π)
+theorem drop_one [IsDomain T] [IsDomain S] (π : T →ₐ[k] S) (hπ : Function.Surjective π)
     {f : T} (hf : f ≠ 0) (hz : π f = 0) :
     Algebra.trdeg k S + 1 ≤ Algebra.trdeg k T := by
   obtain ⟨s, hs⟩ := exists_isTranscendenceBasis k S

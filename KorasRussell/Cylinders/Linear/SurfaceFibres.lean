@@ -51,13 +51,13 @@ private theorem image_divisible (h : ∀ H, ρ H = 0 ↔ linear a b ∣ H) (hf :
   rw [map_sub, map_mul] at h₀
   exact (dvd_sub_left (dvd_mul_of_dvd_left hb _)).mp h₀
 
-private theorem level_nonunit (h : ∀ H, ρ H = 0 ↔ linear a b ∣ H) (hf : f ∣ a)
+theorem level_nonunit (h : ∀ H, ρ H = 0 ↔ linear a b ∣ H) (hf : f ∣ a)
     (hu : ¬ IsUnit (coeffMap ρ f)) : ¬ IsUnit (reduceAt k f b) := by
   intro hi
   apply hu
   exact isUnit_of_dvd_unit (image_divisible h hf hi.dvd) (isUnit_one.map (coeffMap ρ))
 
-private theorem level_prime (h : Ordinary ρ (linear a b)) (hf : f ∣ a)
+theorem level_prime (h : Ordinary ρ (linear a b)) (hf : f ∣ a)
     (hpr : Prime (coeffMap ρ f)) (hb : reduceAt k f b ≠ 0) : Prime (reduceAt k f b) := by
   have he (t : T) : reduceAt k f b ∣ reduceAt k f t ↔ coeffMap ρ f ∣ coeffMap ρ t := by
     refine ⟨image_divisible h.kernel hf, ?_⟩

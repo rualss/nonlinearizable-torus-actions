@@ -32,7 +32,7 @@ structure Column (ρ : T[X] →ₐ[k] N) (a b : T) (l : N) (f : T) : Prop where
 
 variable {ρ : T[X] →ₐ[k] N} {a b : T} {l : N}
 
-private theorem cross_powers (h : Exceptional ρ (linear a b) l) {u v : T}
+theorem cross_powers {x : T[X]} (h : Exceptional ρ x l) {u v : T}
     (huv : coeffMap ρ u = l * coeffMap ρ v) :
     ∃ (m : ℕ) (G H : T[X]),
       coeffMap ρ (v^m) = coeffMap ρ u * ρ G ∧
@@ -91,7 +91,7 @@ private theorem divides_power (h : Exceptional ρ (linear a b) l) (ha : a ≠ 0)
   ring
 
 omit [IsDomain T] [IsDomain N] in
-private theorem choose_prime (F : T →ₐ[k] N) (hl : Prime l) {u : T} (hu : u ≠ 0)
+theorem choose_prime (F : T →ₐ[k] N) (hl : Prime l) {u : T} (hu : u ≠ 0)
     (hd : l ∣ F u) : ∃ f : T, Prime f ∧ f ∣ u ∧ l ∣ F f := by
   induction u using WfDvdMonoid.induction_on_irreducible with
   | zero => exact (hu rfl).elim

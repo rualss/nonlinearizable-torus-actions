@@ -8,20 +8,23 @@
    {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
    "lean4lean":
    {"output":
-    {"proc": {"stdout": "checked 49828 declarations\n", "stderr": ""}},
+    {"proc":
+     {"stdout":
+      "[anonymous]:thmDecl KorasRussell.Deformations.special_compare: lean4lean took 1429\n[anonymous]:thmDecl KorasRussell.Deformations.exceptional: lean4lean took 2875\n[anonymous]:thmDecl IntermediateField.algHomAdjoinIntegralEquiv_symm_apply_gen: lean4lean took 34558\nchecked 71613 declarations\n",
+      "stderr": ""}},
     "judgement": "success"},
    "con-ron":
    {"output":
     {"proc":
-     {"stdout": "con-ron: accepted 49831 declarations (--verified)\n",
+     {"stdout": "con-ron: accepted 71616 declarations (--verified)\n",
       "stderr": ""}},
     "judgement": "success"},
    "con-leche":
    {"output":
     {"proc":
-     {"stdout": "con-leche: accepted 49831 declarations (--verified)\n",
+     {"stdout": "con-leche: accepted 71616 declarations (--verified)\n",
       "stderr":
-      "con-leche: stats: phases: parse 0.3s (index 0.0s), check 3.0s\ncon-leche: stats: check pool: 3.019s wall, 18 workers, 49831 records, busy 54.011s (99.3%); tail 0.017s after the last start, 18 busy then, 0.050s worker-time in it (16.3%)\ncon-leche: stats: peak RSS 0.78 GiB\n"}},
+      "con-leche: stats: phases: parse 0.5s (index 0.0s), check 6.0s\ncon-leche: stats: check pool: 6.022s wall, 18 workers, 71616 records, busy 107.728s (99.3%); tail 0.036s after the last start, 18 busy then, 0.065s worker-time in it (9.9%)\ncon-leche: stats: peak RSS 0.99 GiB\n"}},
     "judgement": "success"},
    "Lean paranoid":
    {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},

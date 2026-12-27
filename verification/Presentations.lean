@@ -315,3 +315,79 @@ example (n : ℕ) (hn : 5 ≤ n) :
 
 end
 end DirectActions
+
+namespace DirectPerturbations
+noncomputable section
+open MvPolynomial
+
+abbrev D := MvPolynomial (Fin 3) ℂ
+
+def F (p q d : ℕ) (Q : D) : MvPolynomial (Fin 4) ℂ :=
+  X 2^p + X 3^q + X 0 * aeval ![X 0,X 2,X 3] Q + X 0^d * X 1
+abbrev B (p q d : ℕ) (Q : D) := MvPolynomial (Fin 4) ℂ ⧸ Ideal.span {F p q d Q}
+def axis (p q d : ℕ) (Q : D) : B p q d Q := Ideal.Quotient.mk _ (X 0)
+
+example (p q d e : ℕ) (P Q : D) (hp : 2 ≤ p) (hq : 2 ≤ q) (hc : Nat.Coprime p q)
+    (hd : 2 ≤ d) (he : 2 ≤ e) (h : aeval (![0,0,0] : Fin 3 → ℂ) Q ≠ 0) :
+    (∃ f : Polynomial (B p q e P) ≃ₐ[ℂ] Polynomial (B p q d Q),
+        f (Polynomial.C (axis p q e P)) = Polynomial.C (axis p q d Q)) ↔
+      ∃ c : ℂ, c ≠ 0 ∧
+        aeval ![0,C c^q*X 0,C c^p*X 1] P - C c^(p*q)*aeval ![0,X 0,X 1] Q
+          ∈ (Ideal.span {X 0^(p-1), X 1^(q-1)} : Ideal (MvPolynomial (Fin 2) ℂ)) :=
+  Deformations.classification p q d e Q P hp hq hc hd he h
+
+example (d e m : ℕ) (hd : 2 ≤ d) (he : 2 ≤ e) (hm : 0 < m) :
+    ¬ ∃ f : MvPolynomial (Fin m) (B 2 3 e (1+X 2)) ≃ₐ[ℂ] MvPolynomial (Fin m) (B 2 3 d 1),
+      f (C (axis 2 3 e (1+X 2))) = C (axis 2 3 d 1) := by
+  have H := Deformations.pencil_classification (0 : ℂ) 1 d e m hd he hm
+  have hx : Deformations.pencil (0 : ℂ) = 1 := by rw [Deformations.pencil,map_zero,zero_mul,add_zero]
+  have hy : Deformations.pencil (1 : ℂ) = 1+X 2 := by rw [Deformations.pencil,map_one,one_mul]
+  rw [hx,hy] at H
+  intro h
+  have heq := H.mp h
+  rw [zero_pow (by decide : 3 ≠ 0),one_pow] at heq
+  exact zero_ne_one heq
+
+example (k : Type) [Field k] (Q : Deformations.Trio k) :
+    Deformations.originValue Q = aeval (![0,0,0] : Fin 3 → k) Q := rfl
+
+example (p q : ℕ) (Q P : D) (c : ℂ) : Deformations.matchAt p q Q P c ↔
+    aeval ![0,C c^q*X 0,C c^p*X 1] P - C c^(p*q)*aeval ![0,X 0,X 1] Q
+      ∈ (Ideal.span {X 0^(p-1), X 1^(q-1)} : Ideal (MvPolynomial (Fin 2) ℂ)) := Iff.rfl
+
+end
+end DirectPerturbations
+
+namespace DirectObstructions
+open Polynomial
+noncomputable section
+
+abbrev B (p q d : ℕ) :=
+  MvPolynomial (Fin 4) ℂ ⧸ Ideal.span
+    {(MvPolynomial.X 0 + MvPolynomial.X 0 ^ d * MvPolynomial.X 1 +
+      MvPolynomial.X 2 ^ p + MvPolynomial.X 3 ^ q : MvPolynomial (Fin 4) ℂ)}
+
+example (p q d : ℕ) (hp : 2 ≤ p) (hq : 2 ≤ q) (hc : Nat.Coprime p q) (hd : 2 ≤ d)
+    (T : Type) [CommRing T] [Algebra ℂ T] (f : Polynomial (B p q d) ≃ₐ[ℂ] Polynomial T)
+    (a b r : T) (ha : a ≠ 0) (P : Polynomial ℂ) (hP : 0 < P.natDegree) :
+    f (C (Ideal.Quotient.mk _ (MvPolynomial.X 0))) ≠
+      C a * (P.map (algebraMap ℂ T)).comp (X - C r) + C b :=
+  KorasRussell.cylinderXNotTranslated ℂ T p q d hp hq hc hd f a b r ha P hP
+
+variable (T : Type) [CommRing T] (f : T) (P : T[X])
+
+example : Splitting.FibreField (C f) =
+    FractionRing (T[X] ⧸ Ideal.span {C f}) := rfl
+
+example : Discriminant.residue (C f) P =
+    algebraMap (T[X] ⧸ Ideal.span {C f}) (FractionRing (T[X] ⧸ Ideal.span {C f}))
+      (Ideal.Quotient.mk _ P) := rfl
+
+example : Discriminant.GenericDouble P =
+    QuadraticAlgebra (FractionRing T)[X] (P.map (algebraMap T _)) 0 := rfl
+
+example (b : (FractionRing T)ˣ) : (Discriminant.scalarUnit P b).val =
+    algebraMap (FractionRing T) (Discriminant.GenericDouble P) b.val := rfl
+
+end
+end DirectObstructions

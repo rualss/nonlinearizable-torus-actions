@@ -1,7 +1,11 @@
 module
 
 public import KorasRussell.Actions.Main
+public import KorasRussell.Complex
 public import KorasRussell.CyclicCovers.Contact
+public import KorasRussell.CyclicCovers.Curves.AlgebraicDegree
+public import KorasRussell.CyclicCovers.Curves.QuadraticPart
+public import KorasRussell.CyclicCovers.Curves.TensorUnits
 public import KorasRussell.CyclicCovers.Intrinsic
 public import KorasRussell.CyclicCovers.Jacobian
 public import KorasRussell.CyclicCovers.OpenSet
@@ -16,9 +20,15 @@ public import KorasRussell.CyclicCovers.Verticality
 public import KorasRussell.Cylinders.Bases.MakarLimanov
 public import KorasRussell.Cylinders.Bases.Nonpolynomial
 public import KorasRussell.Cylinders.Cancellation
+public import KorasRussell.Cylinders.Coordinates.BaseObstruction
 public import KorasRussell.Cylinders.Equivalence
 public import KorasRussell.Cylinders.Linear.AxisObstruction
+public import KorasRussell.Cylinders.Separated.Independent
+public import KorasRussell.Cylinders.Separated.LowDegree
+public import KorasRussell.Cylinders.Separated.Translation
+public import KorasRussell.Cylinders.Slopes.Affine
 public import KorasRussell.Cylinders.UnitSlope
+public import KorasRussell.Deformations.CubicPencil
 public import KorasRussell.Derivations.CommonKernel
 public import KorasRussell.Derivations.Directions.Interpretation
 public import KorasRussell.Derivations.Directions.Quadrics
@@ -26,6 +36,7 @@ public import KorasRussell.Derivations.Flow
 public import KorasRussell.Derivations.Generators
 public import KorasRussell.Derivations.LocalSlice
 public import KorasRussell.Derivations.Rank
+public import KorasRussell.Discriminant.PellGenerator
 public import KorasRussell.Discriminant.Pencil
 public import KorasRussell.Discriminant.Splitting
 public import KorasRussell.Gluing.Polynomial
@@ -467,5 +478,114 @@ theorem linearChanges : type_of% @KorasRussell.Actions.Action.linearizable_iff :
 
 theorem dimensionDomain : type_of% @KorasRussell.Actions.dimension_domain :=
   @KorasRussell.Actions.dimension_domain
+
+open Deformations MvPolynomial in
+theorem deformedCylinder {k : Type*} [Field k] [CharZero k] [IsAlgClosed k]
+    (p q d e : ℕ) (Q P : Trio k) (hp : 2 ≤ p) (hq : 2 ≤ q) (hc : Nat.Coprime p q)
+    (hd : 2 ≤ d) (he : 2 ≤ e) (hQ : originValue Q ≠ 0) :
+    (∃ φ : Polynomial (Deformations.Base p q e P) ≃ₐ[k] Polynomial (Deformations.Base p q d Q),
+        φ (Polynomial.C (x p q e P)) = Polynomial.C (x p q d Q)) ↔
+      ∃ c : k, c ≠ 0 ∧
+        at3 P 0 (MvPolynomial.C c^q*MvPolynomial.X 0) (MvPolynomial.C c^p*MvPolynomial.X 1) - MvPolynomial.C c^(p*q)*at3 Q 0 (MvPolynomial.X 0) (MvPolynomial.X 1)
+          ∈ (Ideal.span {MvPolynomial.X 0^(p-1), MvPolynomial.X 1^(q-1)} : Ideal (Plane k)) :=
+  Deformations.classification p q d e Q P hp hq hc hd he hQ
+
+open Deformations MvPolynomial in
+theorem deformedStable {k : Type*} [Field k] [CharZero k] [IsAlgClosed k]
+    (p q d e : ℕ) (Q P : Trio k) (hp : 2 ≤ p) (hq : 2 ≤ q) (hc : Nat.Coprime p q)
+    (hd : 2 ≤ d) (he : 2 ≤ e) (hQ : originValue Q ≠ 0) (m : ℕ) (hm : 0 < m) :
+    (∃ φ : MvPolynomial (Fin m) (Deformations.Base p q e P) ≃ₐ[k] MvPolynomial (Fin m) (Deformations.Base p q d Q),
+        φ (MvPolynomial.C (x p q e P)) = MvPolynomial.C (x p q d Q)) ↔ ∃ c : k, c ≠ 0 ∧ matchAt p q Q P c :=
+  Deformations.stable_classification p q d e Q P hp hq hc hd he hQ m hm
+
+theorem deformedLine : type_of% @KorasRussell.Deformations.over_axis :=
+  @KorasRussell.Deformations.over_axis
+
+open Deformations MvPolynomial in
+theorem deformedNecessary {k : Type*} [Field k] {p q d e m : ℕ} {P Q : Trio k} [IsAlgClosed k]
+    (hp : 2 ≤ p) (hq : 2 ≤ q) (hc : Nat.Coprime p q) (hd : 2 ≤ d) (he : 2 ≤ e)
+    (E : Deformations.Stabilized p q e P m ≃ₐ[k] Deformations.Stabilized p q d Q m)
+    (hE : E (MvPolynomial.C (x p q e P)) = MvPolynomial.C (x p q d Q)) :
+    ∃ c : k, c ≠ 0 ∧ matchAt p q Q P c :=
+  Deformations.necessary hp hq hc hd he E hE
+
+theorem deformedSufficient : type_of% @KorasRussell.Deformations.sufficient :=
+  @KorasRussell.Deformations.sufficient
+
+open Deformations MvPolynomial in
+theorem cubicPencil {k : Type*} [Field k] [CharZero k] [IsAlgClosed k]
+    (a b : k) (d e m : ℕ) (hd : 2 ≤ d) (he : 2 ≤ e) (hm : 0 < m) :
+    (∃ φ : Deformations.Stabilized 2 3 e (pencil b) m ≃ₐ[k] Deformations.Stabilized 2 3 d (pencil a) m,
+      φ (MvPolynomial.C (x 2 3 e (pencil b))) = MvPolynomial.C (x 2 3 d (pencil a))) ↔ a^3 = b^3 :=
+  Deformations.pencil_classification a b d e m hd he hm
+
+theorem cylinderXNotSeparated : type_of% @KorasRussell.cylinderXNotSeparated.{u} :=
+  @KorasRussell.cylinderXNotSeparated.{u}
+
+theorem cylinderXNotTranslated : type_of% @KorasRussell.cylinderXNotTranslated.{u} :=
+  @KorasRussell.cylinderXNotTranslated.{u}
+
+theorem cylinderXNotPower : type_of% @KorasRussell.cylinderXNotPower.{u} :=
+  @KorasRussell.cylinderXNotPower.{u}
+
+theorem cylinderXNotShiftedPower : type_of% @KorasRussell.cylinderXNotShiftedPower.{u} :=
+  @KorasRussell.cylinderXNotShiftedPower.{u}
+
+theorem cylinderXNotLowMonic : type_of% @KorasRussell.cylinderXNotLowMonic.{u} :=
+  @KorasRussell.cylinderXNotLowMonic.{u}
+
+theorem cylinderXQuadratic : type_of% @KorasRussell.cylinderXQuadratic.{u} :=
+  @KorasRussell.cylinderXQuadratic.{u}
+
+theorem sliceXNotSeparated : type_of% @KorasRussell.sliceXNotSeparated.{u} :=
+  @KorasRussell.sliceXNotSeparated.{u}
+
+theorem kernelAxis : type_of% @KorasRussell.kernelAxis.{u} :=
+  @KorasRussell.kernelAxis.{u}
+
+theorem coordinateLeading : type_of% @KorasRussell.coordinateLeading.{u} :=
+  @KorasRussell.coordinateLeading.{u}
+
+theorem baseNotCoordinate : type_of% @KorasRussell.baseNotCoordinate.{u} :=
+  @KorasRussell.baseNotCoordinate.{u}
+
+theorem coordinateSlopeVanishes : type_of% @KorasRussell.coordinateSlopeVanishes.{u} :=
+  @KorasRussell.coordinateSlopeVanishes.{u}
+
+theorem coordinateSlope : type_of% @KorasRussell.coordinateSlope.{u} :=
+  @KorasRussell.coordinateSlope.{u}
+
+theorem coordinateResiduePole : type_of% @KorasRussell.coordinateResiduePole.{u} :=
+  @KorasRussell.coordinateResiduePole.{u}
+
+theorem coordinateConstantPole : type_of% @KorasRussell.coordinateConstantPole.{u} :=
+  @KorasRussell.coordinateConstantPole.{u}
+
+theorem pellGenerator : type_of% @KorasRussell.Discriminant.pell_generator :=
+  @KorasRussell.Discriminant.pell_generator
+
+theorem tensor_unit_pure : type_of% @KorasRussell.PolynomialCover.Curves.tensor_unit_pure :=
+  @KorasRussell.PolynomialCover.Curves.tensor_unit_pure
+
+theorem tensor_domain : type_of% @KorasRussell.PolynomialCover.Curves.tensor_domain :=
+  @KorasRussell.PolynomialCover.Curves.tensor_domain
+
+theorem algebraicDegree : type_of% @KorasRussell.PolynomialCover.Curves.algebraic_degree :=
+  @KorasRussell.PolynomialCover.Curves.algebraic_degree
+
+theorem quadraticPart : type_of% @KorasRussell.PolynomialCover.Curves.quadratic_part :=
+  @KorasRussell.PolynomialCover.Curves.quadratic_part
+
+theorem cylinderXCoefficients : type_of% @KorasRussell.cylinderXCoefficients.{u} :=
+  @KorasRussell.cylinderXCoefficients.{u}
+
+theorem complexCylinders : type_of% @KorasRussell.ComplexResults.relativeCylinders :=
+  @KorasRussell.ComplexResults.relativeCylinders
+
+theorem complexSeparated : type_of% @KorasRussell.ComplexResults.firstFunction :=
+  @KorasRussell.ComplexResults.firstFunction
+
+theorem complexFactorial : type_of% @KorasRussell.ComplexResults.complexCover :=
+  @KorasRussell.ComplexResults.complexCover
 
 end KorasRussell.Results
