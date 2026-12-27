@@ -2,6 +2,16 @@
 
 Which torus actions on complex affine space become linear in polynomial coordinates? Write $\mathbb{G}_m$ for the multiplicative group. Complexity is the codimension of a general orbit.
 
+## [Koras–Russell cylinders and polynomial covers](paper/koras-russell/)
+
+Write $R_d=K[x,y,z,t]/(x+x^d y+z^p+t^q)$. The new [Lean library](KorasRussell.lean) proves the following results.
+
+- **[Cylinder isomorphisms](KorasRussell/Cylinders/Equivalence.lean#L120).** In characteristic zero, for $p,q>0$ and $d,e\ge2$, there is an isomorphism $R_d[s]\simeq R_e[s]$ over $K[x]$. The [positive stabilization levels](KorasRussell/Cylinders/Stabilization.lean#L113) at which the rings become polynomial coincide.
+- **[Factoriality after base change](KorasRussell/CyclicCovers/Intrinsic.lean#L108).** Over an algebraically closed field, for $p,d>0$, $q\ge0$, $\gcd(p,q)=1$ and every nonzero $Q\in K[u]$, the algebra $R_d[u]/(Q(u)-x)$ is a unique factorization domain with only scalar units and integral parameter fibres. These properties persist under any finite polynomial extension.
+- **[Locally nilpotent derivations](paper/koras-russell/Relative.md).** The library constructs polynomial flows and proves the slice criterion, the local slice theorem and factorial closure.
+
+The [proof guide and verification matrix](paper/koras-russell/) describe the scope of each theorem. Cylinder comparison by itself does not establish polynomiality of the Russell cubic after stabilization.
+
 ## [Nonlinearizable torus actions of complexity two on affine space](paper/complexity-two/torus.pdf)
 
 **Theorem 1.** For every $n\ge 8$ there are infinitely many effective regular actions of $\mathbb{G}_m^{n-2}$ on $\mathbb{A}^n$ whose images are pairwise nonconjugate. Each action has a unique fixed point, yet a finite cyclic subgroup has disconnected fixed locus. This rules out linearization. Eight is an upper bound on the least dimension of a counterexample in complexity two. The paper leaves $4\le n\le 7$ open.
@@ -45,5 +55,6 @@ Both releases used Lean in default and paranoid modes, con-ron and con-leche. Th
 
 [Lean 4.37.1](lean-toolchain) and [Mathlib](lake-manifest.json), the [sole direct dependency](lakefile.toml), are pinned. Both projects pass `--trust=0 -DwarningAsError=true`. The indexed proof exports use only `propext`, `Quot.sound` and `Classical.choice`. The proofs use no `sorry`, `admit` or `native_decide`. Matching Lean statements to the papers requires mathematical review.
 
+- **Koras–Russell.** Run `python3 verification/koras-russell.py` or add `--kernels` on Linux with Bubblewrap. The [recorded sandboxed replay](verification/reports/koras-russell/indexed.json) covers all 400 compiled constants and their dependencies.
 - **Complexity two.** With Elan, run `bash verification/complexity-two.sh` for a clean build and axiom audit. Add `--kernels` on Linux with Bubblewrap for independent replay.
 - **Complexity three.** The recorded checks ran on Linux with Bubblewrap. Run `sh verification/verify.sh` for the stable release or `sh verification/verify.sh --rc` for the release candidate. The [per-file check](verification/elaborate.sh) runs after `lake build Torus Challenge`.
