@@ -2,17 +2,19 @@
 
 [English volume (56 pages)](read-en.pdf) · [Русский сборник (63 страницы)](read-ru.pdf)
 
-The volumes put the three main texts first, followed by their mathematical appendices. The individual papers keep each appendix with its paper. The identifiers I, IV and VIIa are retained for cross-references.
-
-В сборниках сначала идут основные тексты трёх работ, а затем приложения. В отдельных файлах каждая статья помещена вместе со своим приложением. Для перекрёстных ссылок сохранены обозначения I, IV и VIIa.
-
 | Paper | English | Русский |
 | --- | --- | --- |
 | I | [Nonlinearizable torus actions of complexity two and three](I/en/main.pdf) · [TeX](I/en/main.tex) | [Нелинеаризуемые действия торов сложности два и три](I/ru/main.pdf) · [TeX](I/ru/main.tex) |
 | IV | [What a cylinder remembers over a line](IV/en/main.pdf) · [TeX](IV/en/main.tex) | [Что сохраняет цилиндр над прямой](IV/ru/main.pdf) · [TeX](IV/ru/main.tex) |
 | VIIa | [Common invariants and the choice of a cylinder variable](VIIa/en/main.pdf) · [TeX](VIIa/en/main.tex) | [Общие инварианты и выбор переменной цилиндра](VIIa/ru/main.pdf) · [TeX](VIIa/ru/main.tex) |
 
+The volumes put the three main texts first, followed by their mathematical appendices. The individual papers keep each appendix with its paper. The identifiers I, IV and VIIa are retained for cross-references.
+
+В сборниках сначала идут основные тексты трёх работ, а затем приложения. В отдельных файлах каждая статья помещена вместе со своим приложением. Для перекрёстных ссылок сохранены обозначения I, IV и VIIa.
+
 ## Reading guide · Как читать
+
+**Russell cubic · Кубика Рассела** — [Paper I, §4, Theorem 4.1, pp. 5–13](I/en/main.pdf) · [Статья I, §4, теорема 4.1, с. 6–15](I/ru/main.pdf)
 
 For the two main existence results, read I, §§1–4 and IV, §1 (pages 1–13 and 18–19 of the English volume). The comparison in I fixes the function $t$ and uses two free variables. The comparison in IV fixes $x$ and uses one. Paper I, §5 gives a separate construction on a fourfold.
 
