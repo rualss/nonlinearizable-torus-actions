@@ -2,6 +2,10 @@
 
 Which torus actions on complex affine space become linear in polynomial coordinates? Write $\mathbb{G}_m$ for the multiplicative group. Complexity is the codimension of a general orbit.
 
+**[Three bilingual manuscripts](paper/manuscripts/)** · [English volume (PDF)](paper/manuscripts/read-en.pdf) · [Русский сборник (PDF)](paper/manuscripts/read-ru.pdf)
+
+For the two main families of torus actions, start with [Paper I, §§1–4](paper/manuscripts/I/en/main.pdf) and [Paper IV, §1](paper/manuscripts/IV/en/main.pdf). [Paper VIIa](paper/manuscripts/VIIa/en/main.pdf) treats common invariants, cylinder coordinates and cancellation with two marked functions.
+
 ## [Complexity two in every dimension at least five](paper/koras-russell/Actions.md)
 
 **[Theorem](KorasRussell/Actions/Main.lean#L96).** For every $n\ge5$ there are infinitely many regular effective actions of $\mathbb G_m^{n-2}$ on $\mathbb A^n_{\mathbb C}$ with pairwise nonconjugate images. Each action is free on a nonempty principal open, has a unique fixed point and admits no polynomial linearization. The [general orbit closure](KorasRussell/Actions/Orbit.lean#L58) has Krull dimension $n-2$. A [finite cyclic subgroup](KorasRussell/Actions/FixedScheme.lean#L49) has disconnected fixed scheme.

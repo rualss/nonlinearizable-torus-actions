@@ -1,0 +1,285 @@
+\def\PaperLang{en}
+\def\PaperNumber{IV}
+\def\PaperTitle{What a cylinder remembers over a line}
+\def\ShortTitle{Cylinders and their polynomial covers}
+\input{series.tex}
+\DeclareMathOperator{\Dk}{Dk}
+\newcommand{\jj}{\mathfrak j}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\Div}{\operatorname{Div}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Zed}{\mathbf Z}
+\newcommand{\OO}{\mathcal O}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify stabilized cuspidal hypersurfaces over their marked line in characteristic zero. The unstabilized bases remember the modification exponent. On a cylinder written as a polynomial line over another ring, cyclic covers detect contact, split divisors and the algebraic part of the residue fields. In degree two a primitive discriminant gives all exceptional divisors.
+\end{abstract}
+\StartPaperPart{IV}{}
+\section{Changing the exponent}\label{iv-intro}
+The hypersurfaces $z^2+t^3+x+x^dy=0$ look alike at $x=0$ and away from zero. The threefolds for $d=2,3$ are nevertheless different. One free variable will identify them over the entire line. We ask which coefficients survive this operation.
+
+Over a field $k$ of characteristic zero put $H=z^p+t^q$ for $p,q>0$. For $d\ge2$ and $Q\in k[x,z,t]$ put
+\[
+ f_{d,Q}=x^dy+H+xQ,\qquad A_{d,Q}=k[x,y,z,t]/(f_{d,Q}),\qquad R_d=A_{d,1}.
+\]
+Superscript $[m]$ adjoins $m$ variables. All these rings are domains by primitivity and linearity in $y$. For deformations of the bases compare \cite[§4]{DMP}, and for cylinders with $Q=Q(x)$ compare \cite[Theorem 1.2(b)]{DF}.
+
+\begin{theorem}\label{iv-transfer}
+Take $P,Q\in k[x,z,t]$ with $Q(0,0,0)\ne0$ and $e,d\ge2$. A sufficient condition for $A_{e,P}^{[m]}\simeq A_{d,Q}^{[m]}$ over $k[x]$ at every $m\ge1$ is that some $c\in k^\times$ satisfy
+\begin{equation}\label{iv-test}
+ P(0,c^q z,c^p t)\equiv c^{pq}Q(0,z,t)\pmod{\mathfrak j},
+ \qquad\mathfrak j=(z^{p-1},t^{q-1}).
+\end{equation}
+In particular all $R_d^{[1]}$ are isomorphic over $k[x]$. For coprime $p,q\ge2$ the condition is necessary even for a single $m\ge0$.
+\BPanchor{end-iv-transfer}\end{theorem}
+\begin{proof}\BPanchor{p-iv-transfer}
+\emph{Necessity.} Modulo $x$ use $z=\epsilon\lambda^q$, $t=\eta\lambda^p$ with signs satisfying $\epsilon^p=-\eta^q$. Reduction to $z$-degree below $p$ gives distinct powers of $\lambda$ by coprimality. Thus the fibre is the algebra on $\lambda^p,\lambda^q$ and the remaining variables. Its normalization adjoins $\lambda$ by Bézout and integrality. The radical of the conductor there is $(\lambda)$, since the semigroup omits one but contains all integers greater than $(p-1)q-p$ (in class $iq\bmod p$ the least exponent is $iq$ for $0\le i<p$). Therefore $\lambda$ changes by a scalar $c$. The images of $z,t$ are $c^qz+xB,c^pt+xD$. Subtract $c^{pq}f_{d,Q}$ from the transformed equation, cancel $x$ and reduce modulo $(x,\mathfrak j)$. The terms from $H$ vanish by the binomial formula, and the terms in $y$ vanish since $e,d\ge2$. This gives \eqref{iv-test}.
+
+\emph{How much accuracy suffices?} In $S=k[x,y,z,t]$ set $N=\max(d,e)$, $f=f_{d,Q}$. There is an identification inside $S[1/x]$,
+\[
+ S[f/x^N]\simeq A_{d,Q}[s],\qquad f/x^N\mapsto s,\quad y\mapsto y+x^{N-d}s .
+\]
+Indeed the inverse takes $y$ to $y-x^{N-d}f/x^N$, fixes $x,z,t$ and sends $s$ to $f/x^N$. Both substitutions are inverse after localization, and $x$ is regular on both sides. It suffices to carry the ideal $(x^N,f_{e,P})$ onto $(x^N,f)$ by an automorphism over $x$, since the fractions of all elements of either ideal by $x^N$ generate the corresponding algebra over $S$.
+
+\emph{Two corrections.} Rescale $z,t$ as in \eqref{iv-test} and divide by $c^{pq}$. The new equation has form $Uf+x^n E$, initially $U=1$, $n=1$, $E\in I=(x,\mathfrak j)$. Maintain $U\equiv1\bmod x$. At order $n\ge1$ one may change $z,t$ by arbitrary $x^nB,x^nD$ modulo $x^{n+1}$, leaving the displacement of $y$ free. Indeed add $x^n W(-a,1)$ to $(y,z)$ with $W$ polynomial in $y+az,x,t$. The inverse subtracts it. Powers of $y+az$ span binary forms by Vandermonde, and displacements add since $2n\ge n+1$. Repeat with $t$. If $E\in I$, choose $B,D$ making $E+H_z B+H_t D$ vanish modulo $x$. This gives order $n+1$.
+
+For an arbitrary error $x^{n+1}E$ go back one order. Use $B=zh/p$, $D=th/q$. Then
+\[
+ \tau f\equiv(1+x^nh)f+x^{n+1}h(zQ_z/p+tQ_t/q-Q)\pmod{x^{n+1}I}.
+\]
+Indeed the unknown higher displacement contributes to $H$ through $\mathfrak j$. Even when $n=1$, the quadratic terms of the specified displacement contain $z^p$ or $t^q$. Only the first variation of $xQ$ remains. The parenthesis is a unit modulo $I$ since its constant is nonzero and $z,t$ are nilpotent there. Choose $h$ to cancel the residue of $E$. If $I=S$ this step is empty. We may now repeat the first correction. At order $N$ the multiplier is invertible modulo $x^N$, as required. Extend by the identity on the other free variables.
+\end{proof}
+
+For $p=2,q=3$, $Q=1+at$, $P=1+bt$, the test reads $c^6=1,bc^2=a$, equivalent to $a^3=b^3$. For $b\ne0$ take $c=(a/b)^2$. Thus $1$ and $1+t$ stay distinct at every level.
+
+\section{How to read the exponent on the base}\label{iv-leading}
+\begin{theorem}\label{iv-bases}
+For coprime $p,q\ge2$ and arbitrary $Q$, let $A=A_{d,Q}$. The kernels of its nonzero locally nilpotent derivations generate $B=k[x,z,t]$ and intersect in $k[x]$. The algebra $A$ is nonpolynomial and determines $d$, the unordered pair $\{p,q\}$ and $x$ up to scalar.
+\BPanchor{end-iv-bases}\end{theorem}
+\begin{proof}\BPanchor{p-iv-bases}
+Give $x,y,z,t$ lexicographic weights $(-1,0),(d,pq),(0,q),(0,p)$. Replace $x^dy$ by $-J=-H-xQ$. Groups $x^i y^j$ with coefficients in $k[z,t]$, $j=0$ or $i<d$, have distinct lowest powers $i-dj$ after localization. This gives a unique normal form with least bound, since reduction never increases weight. The initial ring is $A_0=k[x,y,z,t]/(x^dy+H)$. A nonzero locally nilpotent derivation induces one there by taking the highest shift. Indeed the largest increase on the generators bounds the increase on all normal forms by the product rule and is attained. The induced map on successive quotients inherits the product rule and its iterates are induced by the original iterates. If a kernel contains anything outside $B$, its highest form has a factor $y$. Thus the induced derivation $E$ kills $y$, since the last nonzero derivative order $\nu$ is additive on products by Leibniz's formula.
+
+If $Ex=0$, then $EH=0$. Fixing either $z$ or $t$ would fix both. Otherwise $pH Ez=t^{q-1}(pt Ez-qz Et)$ implies $\nu(t)<\nu(z)$ and interchanging gives a contradiction. So $m=\nu(x)>0$. As $x\nmid Ex$ by additivity, the first shift is $1\bmod d$. Thus $Ez,Et$ are multiples of $x^{d-1}$. Each positive value among $u=\nu(z),v=\nu(t)$ exceeds $(d-1)m$. The maximum among $dm,pu,qv$ occurs at least twice by the relation, hence $pu=qv>dm$.
+
+In $A_0$ reduce monomials $x^iy^jz^rt^a$ to $r<p$. At fixed bidegree $r$ is fixed modulo $p$ and therefore fixed. Changing $j$ by $h$ changes $i,a$ by $dh,-qh$ and $\nu$ by $h(dm-qv)$. Thus distinct terms have distinct orders, so a homogeneous invariant can contain only powers of $y$. Apply the form $(i,j)\mapsto dj-pqi$ to the weights of the invariants $E^mx,E^uz$. If its value on the shift is $s$, we get $pq+ms=dq+us=0$, contradicting $pu>dm$.
+
+Hence every kernel lies in $B$. The triangular derivations $x^d\partial_i-J_i\partial_y$, $i=z,t$, kill the relation and their kernels generate $B$. This proper subalgebra rules out a polynomial ring by its partial derivatives. The inclusion $B\subset A$ determines $(x)\subset B$ as the set of multipliers bringing some element of $A\setminus B$ into $B$. Use $x^{d-1}y=-J/x$ in one direction and the lowest power of $x$ in the other. Thus all automorphisms preserve $x$ up to scalar. Applying this to $\exp(sD)$ for each locally nilpotent $D$ gives $x\mid Dx$ by comparing coefficients over the infinite field, hence $Dx=0$. The two triangular derivations leave only $k[x]$ in $B$ in common.
+
+Finally $(x^l A\cap B)\bmod xB=(H^{\lceil l/d\rceil})$ for $l>0$. Indeed a group contributing after multiplication by $x^l$ must satisfy $dj-i=l$ by the normal form. Thus $j=\lceil l/d\rceil$ and the group gives exactly a multiple of $(-H)^j$. The first drop occurs at $d+1$. The first ideal gives the cusp, whose normalized orders have minimal generators $p,q$ by §\ref{iv-intro}.
+\end{proof}
+
+\section{How contact detects the hidden line (V)}\label{v-intro}
+In §§3–5 let $k$ be algebraically closed and of characteristic zero unless otherwise indicated. Put
+\[
+ B=(k[x,y,z,t]/(x+x^dy+z^p+t^q))^{[l]},\quad
+ d,p>0,\quad q,l\ge0,\quad \gcd(p,q)=1.
+\]
+We allow $q=0$, so $p=1$ in this case. Suppose $B=T[w]$, polynomial over a possibly nonpolynomial base, and $x=g(w)$ has degree $n>0$. We want restrictions on $g$ intrinsic to $x$.
+
+\begin{lemma}\label{v-factorial}
+Over an algebraically closed field of any characteristic, for every $0\ne Q\in k[u]$ the ring $B_Q=B[u]/(Q(u)-x)$ is factorial with units $k^\times$. Each $u-\alpha$ is prime. In particular $B,T$ are factorial with scalar units, and every $g-\alpha$ stays prime in $L[w]$ for $L=\Frac T$.
+\BPanchor{end-v-factorial}\end{lemma}
+\begin{proof}\BPanchor{p-v-factorial}
+Substitute $x=Q$. The equation is primitive and linear in $y$. For $u=\alpha$ eliminate $y$ if $Q(\alpha)\ne0$, otherwise use the cusp parametrization or $z+1=0$. Inverting $Q$ gives a localized polynomial ring. Clearing denominators now proves factoriality by Nagata's criterion \cite[Lemma 2]{Nagata}, since the inverted elements are products of primes. Its units are scalars times powers of the inverted primes, whose orders must all be zero for an original unit. Take $Q=u$, use additivity of degree for factors in $T[w]$ and then localize at $T\setminus0$. Positive degree prevents any $g-\alpha$ becoming a unit.
+\end{proof}
+
+\begin{lemma}\label{v-contact}
+In any characteristic, in the localization of $B$ at a prime with maximal ideal $\mathfrak m$ there is no expression $x=Q(h)+ab$ with $\deg Q\ge2$ and $Q'(h),a,b\in\mathfrak m$.
+\BPanchor{end-v-contact}\end{lemma}
+\begin{proof}\BPanchor{p-v-contact}
+Write $P(u)=Q(u)-x$. Its value $-ab$ at $h$ is nonzero, since otherwise the prime polynomial $P$ would have a linear factor. In the localized cover $u-h$ divides $ab$, so split $u-h=AB'$ with $A\mid a$, $B'\mid b$ by unique factorization. Evaluation at $h$ modulo $ab$ kills $Ab,aB'$. Hence polynomial representatives satisfy $a\mid A(h)$ and $b\mid B'(h)$ by cancellation. Differentiate $u-h=AB'+PC$ before passing to the quotient. At $h$ the right derivative belongs to $\mathfrak m$, whereas the left derivative is one.
+\end{proof}
+
+\begin{theorem}\label{v-degree}
+Let $2\le p<q$, $d\ge2$, $I=(g,z,t)$, $J=I\cap T$. If $I\ne J[w]$, then $J=(f)$ for a prime $f$ and over $F=\Frac(T/J)$ the locus is defined by a monic irreducible $h$ of degree $r$. Then $h^p\mid g_f$, where subscript $f$ denotes reduction. The polynomial $g_f$ is nonzero and is no proper power. In particular $pr\le n$, with $p\mid r$ at equality. Thus $n\le p$ forces $I=J[w]$. When $\partial_w z\in I$, even $n\le\min(2p,q)$ suffices.
+\BPanchor{end-v-degree}\end{theorem}
+\begin{proof}\BPanchor{p-v-degree}
+The ideal $I$ is prime of height two since its quotient is polynomial in $y$ and the $l$ extra variables. Thus $J$ has height at most one. Since $g\in I^2$ by the relation, $J=0$ would make $g$ and $g'$ share a factor over $L$, impossible by separability. This proves principality and gives $h$ by localization. Primality of $g$ gives $g_f\ne0$.
+
+If $g_f$ were an $m$th power for $m\ge2$, lift its root from $F[w]$ to $H\in T_J[w]$. Then $g-H^m=fG$, with $H$ vanishing on $(f,h)$ in the sense of any monic lift of $h$. In the local ring there $fG$ belongs to the square of the maximal ideal. Hence $G$ is in that ideal, since $f$ and the lifted $h$ form regular parameters (localize the polynomial ring over the discrete valuation ring $T_J$). This contradicts Lemma~\ref{v-contact}.
+
+If $h^i\mid z_f$, $h^j\mid t_f$ with $ip<jq$, the equation forces $h^{ip}\mid g_f$ since $1+g_f^{d-1}y_f$ is a unit at $h$. If $n\le ipr$ then $g_f=a h^{ip}$. Dividing by $h^{ip}$ and reducing gives $a=-(z_f/h^i)^p\bmod h$. The class of $a$ in $F^\times/F^{\times p}$ has order $p$. Indeed if $a^k=b^p$ for $0<k<p$, Bézout and the scalar roots of unity imply $a$ is a $(p/\gcd(p,k))$th power, impossible. Taking norms gives $p\mid r$. Use $(i,j)=(1,1)$, then $(2,1)$ when the derivative vanishes, by separability of $h$. For $ip>jq$ interchange the two powers. Coprimality excludes equality in these applications. In the last bound $r=1$ would be forced, a contradiction.
+\end{proof}
+
+For $p=2,q=n=3$ in the nonvertical case we have $r=1$. The degree cannot drop to two, since then the equality argument gives $2\mid1$. A triple zero would force $h^2\mid z_f$, so the argument with $(i,j)=(2,1)$ would give $3\mid1$. Thus there is one double and one simple root.
+
+\section{Counting split primes by the degree at infinity (VIa)}\label{via-intro}
+Return to the hypotheses of §\ref{v-intro}. For $Q$ of degree $m>0$ put $R=B_Q$, $C=L[w,u]/(Q(u)-g(w))$. Let $b,a$ be the leading coefficients of $Q,g$. For each prime $f$ of $T$, up to associates, let $r_f$ count the irreducible factors of $Q(u)-g_f(w)$ over $M_f=\Frac(T/(f))(w)$.
+
+\begin{theorem}\label{via-lattice}
+If $h$ counts the irreducible factors of $Y^{\gcd(m,n)}-a/b$ over $L$, then
+\[
+ C^\times\simeq L^\times\times\ZZ^{\,\sum_f(r_f-1)},\qquad \sum_f(r_f-1)<h.
+\]
+The curve is smooth and geometrically integral. For $Q=u^m+\alpha$ every $r_f$ divides $h$ and the counts are pairwise coprime.
+\BPanchor{end-via-lattice}\end{theorem}
+\begin{proof}\BPanchor{p-via-lattice}
+The equation over $M_f$ is squarefree. A repeated root would be a scalar root of $Q'$ and give $f\mid g-\gamma$ for some $\gamma\in k$, impossible. The algebra modulo $f$ is free over $(T/f)[w]$ by division in $u$, hence embeds in this product of fields. Its minimal primes correspond to the factors since a product of the other factors isolates each component after clearing denominators. Thus in the factorial ring $R$ each $f$ is a product of $r_f$ distinct primes. Each component dominates $T/(f)$, so different $f$ give disjoint lists. A unit in $C$ and its inverse clear to elements whose product lies in $T\setminus0$. Factoring in $R$ shows that omitting one component per $f$ gives a free basis modulo $L^\times$, because scalar orders are constant across each list and $R^\times=k^\times$.
+
+\phantomsection\label{via-rank}
+Put $D=\gcd(m,n)$, $r=m/D$, $s=n/D$. In a nonzero representative of $u$-degree below $m$ set $w=X^r,u=VX^s$. The highest coefficient in $X$ is $V^eH(V^r)$ with degree in $V$ below $m$, since all top exponents of $u$ agree modulo $r$. On multiplication these coefficients multiply modulo $V^m-a/b$ by the defining relation. For each irreducible factor $j(Y)$ of $Y^D-a/b$ keep elements whose coefficient survives modulo $j(V^r)$. It is then invertible there by Bézout for $H,j$. These $h$ sets cover all nonzero elements, are multiplicatively closed and have additive degree. This argument works after every extension of $L$, excluding nonconstant idempotents. Smoothness follows since each root of $Q'$ is scalar and $g-\gamma$ is separable for every scalar $\gamma$. A factorization over an algebraic closure would now have disjoint factors by smoothness and give an idempotent.
+
+Pull these sets back to the exponent lattice of any $l$ independent units modulo constants. On each additive submonoid degree extends by subtraction, then by linearity to a rational functional on $\QQ^l$. At any nonzero rational point at least one functional is positive by clearing denominators, since degree zero means scalar. Thus the map into $\QQ^h$ is injective and misses $(-1,\ldots,-1)$. Hence $l<h$, proving finiteness too.
+
+For $u^m+\alpha$, $r_f$ is the greatest divisor $e$ of $m$ for which $g_f-\alpha$ is an $e$th power. Indeed all roots of a binomial differ by scalar roots of unity. If one has field degree $j$, its norm puts its $j$th power in the ground field. Minimality shows $j$ divides every exponent giving a ground-field power, so $e=m/j$. The same description gives $h$ for $a/b$ at degree $D$. Now the smaller cover of degree $r_f$ splits completely at $f$, so the bound forces its count at infinity to be $r_f$. Thus $r_f\mid h$. A common divisor $e>1$ of two counts would give $2(e-1)\ge e$ for that smaller cover, impossible.
+\end{proof}
+
+\subsection{The Pell equation and the discriminant}\label{via-pell}
+Take $u^2=g-\alpha=P$. A split $f$ has two conjugate factors, so either generates the units modulo $L^\times$ and has norm $\delta=\gamma f$, $\gamma\in k^\times$ after choosing an integral prime factor $V$. Conversely such a norm forces splitting by factorization. If the norm is $\gamma f$, a factor of the element with unit norm is a unit already, by the conjugate inverse formula. The norm-one units are exactly $\pm(V^2/\delta)^j$, $j\in\ZZ$, because the order of $f$ forces the exponent of $V$ to be even. In the absence of splitting the only solutions of $M^2-PN^2=1$ over $L[w]$ are $M=\pm1,N=0$.
+
+\begin{proposition}\label{via-pencil}
+Suppose $g=A^2w^2+cw+b$ and write $A=DA_0,c=Dc_0$ with $\gcd(A_0,c_0)=1$. For each $\alpha\in k$ the unique split prime is
+\[
+ H_\alpha=c_0^2-4A_0^2(b-\alpha).
+\]
+Distinct members of this pencil are relatively prime.
+\BPanchor{end-via-pencil}\end{proposition}
+\begin{proof}\BPanchor{p-via-pencil}
+The element $W=2AA_0 w+c_0+2A_0u$ has norm $H_\alpha$. Its conjugate is coprime to it. Indeed a common factor has norm dividing both $(2AA_0w+c_0)^2$ and $H_\alpha$, relatively prime by primitivity and the irreducibility of $P$ of degree two. Thus $H_\alpha$ is nonzero and a nonunit by Lemma~\ref{v-factorial}. Every prime divisor splits, since otherwise it divides both conjugates. By Theorem~\ref{via-lattice} there is just one. Hence $W$ is a power of one of its two factors up to a scalar. Its weighted degree is one, with both weights one. On a multiplicatively closed set of the proof above containing the factor, degrees add. Thus the power is one. Finally $H_\alpha-H_\beta=4A_0^2(\alpha-\beta)$ is coprime to $H_\alpha$ for $\alpha\ne\beta$.
+\end{proof}
+
+\section{Two norms on a vertical divisor (VIb)}\label{vib-intro}
+Fix a prime $f$ of $T$. Since $f$ divides no $g-\alpha$, $\tau=g_f$ is transcendental over $k$. It may nevertheless have degree zero in $w$. For example, eliminating $z$ at $p=1$, $l=0$ permits $g=U+(V+Uw)^2$ over $k[U,V]$. Indeed $g,V+Uw,w$ are polynomial coordinates by successive subtraction. At $f=U$ the element $V$ is quadratic over $k(\tau)$.
+
+\begin{theorem}\label{vib-degree}
+The relative algebraic closure $E_f$ of $K=k(\tau)$ in $M_f$ has finite degree dividing $n$. For $n=2$ it equals $K$, except when the leading coefficient is a square in $T$ and $f$ is associated to $H_\alpha$ of Proposition~\ref{via-pencil}. Then $E_f=K(\sqrt{\tau-\alpha})$.
+\BPanchor{end-vib-degree}\end{theorem}
+\begin{proof}\BPanchor{p-vib-degree}
+\emph{Units.} For a $k$-domain $A$ and an extension $L/k$ every unit of $A\otimes_k L$ is a pure tensor. Choose finite dimensional subspaces $U,V$ of $A$ supporting the unit and its inverse. In $U\otimes V$ the matrices of rank at most one are cut out by the two-row minors. The kernel of multiplication meets this cone only at zero over $k$, since $A$ is a domain. Hence its graded coordinate ring modulo the linear coordinates of the product is finite dimensional by the Nullstellensatz (each coordinate is nilpotent). The graded ring is therefore finite over the algebra of product coordinates, by lifting a homogeneous spanning set and inducting on degree. The fibre over one is finite, so any $L$-point has all coordinates in $k$. In particular the matrix of pairwise products of coefficients of the unit and its inverse has entries in $k$. Taking one nonzero column proves the assertion. The same kernel argument gives absence of zero divisors after extension.
+
+\emph{First norm.} For $K\subset F\subset E_f$ of degree $m<\infty$ over $K$, the generic $x$-fibre is a polynomial ring $S=K[z,t,s_1,\ldots,s_l]$ by elimination of $y$. The image of $f$ remains prime, with quotient fraction field $M_f$. Over $F$ the evaluation kernel is generated by a factor $P$ of $f$ by incomparability in the integral extension. Among its $m$ conjugates over an algebraic closure only $P$ vanishes at the chosen point. Indeed for any $a\in F$ write $a=b/c$ there with $b,c\in S$, $c\ne0$ there. The relation $ac-b$ is divisible by $P$, forcing every embedding whose factor vanishes there to fix $a$. Hence
+\[
+ \prod_{\sigma:F\hookrightarrow\bar K}\sigma P=\gamma f,\qquad \gamma\in K^\times.
+\]
+The product descends and divides $f^m$. A second factor $f$ in the product would, after cancelling $P\mid f$, force another conjugate to vanish.
+
+\emph{Second norm.} Substitute the original expressions for $z,t,s_i$ in the algebra $(\bar K\otimes_k L)[w]/(g(w)-\tau)$, free of rank $n$. The image of $f$ is $1\otimes f$. Take determinants of multiplication. Each norm is a unit since their product is $\gamma^n\otimes f^n$. By the unit calculation and transitivity of conjugation these norms are $a_\sigma\otimes b$ with the same $b\in L^\times$. Thus $f^n/b^m\in k^\times$ by linear independence over $k$. The order at $f$ gives $m\mid n$. Taking a subextension of maximal degree proves the first assertion.
+
+\phantomsection\label{vib-quadratic}\BPanchor{step-vib-quadratic}
+\emph{Degree two.} Write $g=aw^2+cw+b$. If $E_f\ne K$, complete the square in its quadratic equation and discard square factors to write $E_f=K(\sqrt{P(\tau)})$ with $P$ nonconstant squarefree over $k$. The first norm with $F=E_f$, pulled back by $\tau\mapsto g$ and cleared of scalar denominators, gives
+\[
+ M^2-P(g)N^2=h(g)f,\quad M,N\in L[w],\qquad 0\ne h\in k[X].
+\]
+Put $W=2aw+c$, so $W^2=\Delta(g)$ for $\Delta(X)=4aX+c^2-4ab$. Each $\Delta(\alpha)$ for $\alpha\in k$ is nonsquare in $L$ by irreducibility of $g-\alpha$. Writing $M=U(g)+WA(g)$, $N=V(g)+WB(g)$, the even and odd parts give
+\[
+ UA=PVB,\qquad U^2-PV^2+\Delta(A^2-PB^2)=hf .
+\]
+Since $\Delta\nmid h$, write $(U,V)=r(u,v)$ with $u,v$ coprime. Set $E=u^2-Pv^2\ne0$. Then $u^2(A^2-PB^2)=-PB^2 E$ and $Pv^2(A^2-PB^2)=-A^2E$, so $E\mid Ph$. It is a polynomial over $k$ times a square in $L^\times$. Indeed all its roots are scalar, and at a root of $P$ either its value is a nonzero square or its derivative $-P'v^2$ is. Multiplying the even equation by $E$ gives
+\[
+ (rE)^2-P\Delta(uB-vA)^2=Ehf .
+\]
+Remove the square multiplier and cancel common scalar roots of the two squared terms to get $Y^2-P\Delta Z^2=Hf$, $H\in k[X]$. At every root of $P$, both $Y,H$ vanish since $f$ is nonsquare. Divide by $P$ with $Y=PY_0$. A root $\beta$ of $H/P$ would force $Z(\beta)=0$ by nonsquareness of $\Delta(\beta)$, then $Y(\beta)=0$, contrary to cancellation. Thus $PY_0^2-\Delta Z^2=\mu f$ for $\mu\in k^\times$. Comparing highest coefficients gives $a$ square in $L$ and hence in $T$. At a root $\alpha$ of $P$, $f\Delta(\alpha)$ is a square. Since $\Delta(\alpha)=D^2H_\alpha$, primality and pairwise coprimality give $f\sim H_\alpha$ and just one root. Conversely splitting gives $\sqrt{\tau-\alpha}\in M_f$. Its square has odd order at $\alpha$ in $K$, so the degree bound finishes the proof.
+\end{proof}
+
+\clearpage\StartPaperPart{IVa}{Appendix. A direct jump between exponents}
+\section{Why two shear products suffice}\label{iv-shears}
+For $Q=1$ the following construction skips the successive corrections in §\ref{iv-intro}. It works even when only $2,p,q$ are invertible. Here $P=(y,z,t)$ and $H(P)=z^p+t^q$.
+
+\subsection{The symmetric product}\label{iv-pair}
+Work first in a commutative ring in which $2,p,q$ are units.
+On a pair $(y,r)$ use, in the indicated order, the three shears
+\[
+\begin{aligned}
+ (y,r)&\longmapsto(y,r)+u(y+r)^2(1,-1),\\
+ (y,r)&\longmapsto(y,r)+u(y-r)^2(1,1),\\
+ (y,r)&\longmapsto(y,r)-2ur^2(1,0).
+\end{aligned}
+\]
+Each step uses the current entries. Its coefficient polynomial is fixed
+by the corresponding translation. Hence each operation is inverted by negating $u$.
+Write $F_v$ for their application to $(y,z)$ with $u=v/(4p)$ and
+then to $(y,t)$ with $u=v/(4q)$. For triples put
+\[
+             \Theta_v=F_{-v}^{-1}F_v,\qquad
+             \Theta_{-v}=\Theta_v^{-1}.
+\]
+The inverses reverse the order of the shears. All these operations
+commute with ring maps, including the passage to a quotient. They
+are the identity at $v=0$.
+
+\begin{lemma}\label{iv-interpolate}
+For $P=(y,z,t)$ write $H(P)=z^p+t^q$. If $v^3=0$ and
+$v^2 H(P)=0$, then
+\begin{equation}\label{iv-step}
+                 H(\Theta_v P)=(1-2vy)H(P).
+\end{equation}
+\BPanchor{end-iv-interpolate}\end{lemma}
+\begin{proof}\BPanchor{p-iv-interpolate}
+When $u^2=0$, every occurrence of $u(c+uw)^2$ equals $uc^2$.
+Thus the total increments of $y$ and $r$ are respectively
+$u((y+r)^2+(y-r)^2-2r^2)=2uy^2$ and
+$u((y-r)^2-(y+r)^2)=-4uyr$. For $v^2=0$ the first pair's change of
+$y$ drops out of the second pair's increments. Raising the two
+scaled coordinates to the powers $p,q$ and using
+$(1-w)^j=1-jw$ for $w^2=0$ gives $H(F_vP)=(1-vy)H(P)$.
+Reduction modulo $v^2$ proves, for unrestricted $v$, that
+\[
+       E(v,P)=H(F_vP)-(1-vy)H(P)\quad\text{is divisible by }v^2.
+\]
+
+For this calculation $P,Q$ denote triples and $Q_y$ denotes the first entry.
+Put $Q=\Theta_v P=P+vL$, possible by reduction modulo $v$.
+In a polynomial ring with indeterminate $W$ the same divisibility
+gives
+\[
+       E(v-2W,P+WL)=(v-2W)^2B(W).
+\]
+At $W=0$ and $W=v$ the square is the same. Since $B(v)-B(0)$
+is divisible by $v$ and $v^3=0$, the values agree.
+This accounts for the second-order terms without computing them.
+Now $F_vP=F_{-v}Q$ gives
+\[
+              (1+vQ_y)H(Q)=(1-vy)H(P).
+\]
+Replacing $H(Q)$ here by $(1-2vy)H(P)$ gives the same right side,
+since $Q_y-y$ is divisible by $v$ and $v^2H(P)=0$. We may cancel
+$1+vQ_y$, whose inverse is $1-vQ_y+v^2Q_y^2$.
+\end{proof}
+
+\begin{proposition}\label{iv-jump}
+For $d\ge2$ and $0\le e\le 2d-1$, put $v=x^{d-1}/2$ and
+$f_j=x+x^j y+H$. In every ring as above,
+\[
+    x^e\mid f_d(x,P)\quad\Longleftrightarrow\quad
+    x^e\mid f_e(x,\Theta_v P).
+\]
+\BPanchor{end-iv-jump}\end{proposition}
+\begin{proof}\BPanchor{p-iv-jump}
+Reduce modulo $x^e$. The inequalities
+$3(d-1)\ge2d-1\ge e$ give $v^3=v^2x=0$, and $2vx=x^d$.
+If $f_d(x,P)=0$ there, then $H(P)=-x(1+2vy)$ is killed by $v^2$.
+Formula~\eqref{iv-step} gives $H(\Theta_v P)=-x$.
+Conversely, from $H(Q)=-x$ we obtain
+$H(\Theta_{-v}Q)=-x(1+2vQ_y)$. We can replace $Q_y$ here by
+$(\Theta_{-v}Q)_y$ since their difference lies in $(v)$.
+This proves the reverse implication.
+\end{proof}
+
+For $d\le e\le 2d-1$ apply both implications in the two universal quotients modulo $(x^e,f_d)$ and $(x^e,f_e)$ using the forward and inverse changes. This proves equality of the transformed ideals. The fraction construction of §\ref{iv-intro} gives the cylinder isomorphism over every coefficient domain as above, since $x$ is regular modulo either equation by reduction at $x=0$. Iteration of $d\mapsto d+1$ suffices.
+\begingroup\small
+\begin{thebibliography}{99}
+\bibitem{DMP}
+A.~Dubouloz, L.~Moser-Jauslin, P.-M.~Poloni,
+\href{https://doi.org/10.1007/978-3-319-05681-4_17}
+{\emph{Automorphism groups of certain rational hypersurfaces in complex
+four-space}}, in \emph{Automorphisms in Birational and Affine Geometry},
+Springer (2014), 301--312.
+\href{https://arxiv.org/abs/1309.7363}{arXiv:1309.7363}.
+\bibitem{DF}
+A.~Dubouloz, J.~Fasel,
+\href{https://doi.org/10.14231/AG-2018-001}
+{\emph{Families of $\A^1$-contractible affine threefolds}},
+Algebr. Geom. \textbf{5} (2018), 1--14.
+\bibitem{Nagata}
+M. Nagata,
+\emph{A remark on the unique factorization theorem},
+J. Math. Soc. Japan \textbf{9} (1957), 143--145.
+\href{https://doi.org/10.2969/jmsj/00910143}{doi:10.2969/jmsj/00910143}.
+\end{thebibliography}
+\endgroup
+\end{document}

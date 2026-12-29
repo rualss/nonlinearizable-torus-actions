@@ -1,0 +1,686 @@
+\def\PaperLang{en}
+\def\PaperNumber{VIIa}
+\def\PaperTitle{Common invariants and the choice of a cylinder variable}
+\def\ShortTitle{Invariants and cylinder coordinates}
+\input{series.tex}
+\newcommand{\dist}{\mathcal W}
+\newcommand{\dirsch}{\mathcal Z}
+\newcommand{\init}{\operatorname{in}}
+\newcommand{\bs}{\symbf{s}}
+\newcommand{\LL}{\symbf{t}}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Nm}{\mathcal N}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Dk}{\operatorname{Dk}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a five-field rank test for two locally nilpotent derivations on a factorial fourfold. On a Koras--Russell cylinder we exclude separated expressions for the old function in a new variable and give necessary conditions on a coordinate affine in the old variable. Finally, two explicit polynomial invariants together determine their marked affine three-space after any finite common stabilization.
+\end{abstract}
+\StartPaperPart{VIIa}{}
+\section{How many functions belong to both bases? (VIIIa)}\label{viiia-intro}
+In $B=A[s]=T[w]$ the intersection $A\cap T$ is the common kernel of the two translations. Is it large enough to give a map to a surface? Even on affine four-space it can be just the constants. Take $D=\partial_x$, $E=\partial_y+x\partial_z+x^2\partial_w$. Two successive commutators with $D$ give $\partial_z+2x\partial_w$ and $2\partial_w$. All four coordinate derivatives must kill a common invariant.
+
+Here $k$ has characteristic zero. For a locally nilpotent derivation $D$ put $\nu_D(b)=\max\{i:D^ib\ne0\}$ for $b\ne0$. It is additive on products by Leibniz's formula. Hence kernels are factorially closed (they contain both factors of every nonzero product they contain), and $b\mid Db$ implies $Db=0$. If $Ds=h\ne0$ and $Dh=0$, then
+\begin{equation}\label{viiia-slice}
+ B_h=(\ker D)_h[s].
+\end{equation}
+Indeed, for $i=\nu_D(b)$ subtract $(D^ib)(s/h)^i/i!$ and induct. Powers of $s$ are independent over the kernel by the same degree rule. Such an $s$ exists for $D\ne0$ by taking a penultimate derivative. We call $s$ a slice when $h=1$.
+
+\begin{theorem}\label{viiia-rank}
+Let $D,E$ be nonzero locally nilpotent derivations of a factorial $k$-domain $B$ with different kernels. Put $R=\ker D\cap\ker E$, $L=[D,E]$. In transcendence degree four,
+\[
+ \trdeg_k R+\operatorname{rank}_{\Frac B}(D,E,L,[D,L],[E,L])=4 .
+\]
+In particular two algebraically independent common invariants exist precisely when $D,E,L$ are dependent. In any dimension this dependence makes $E|_{\ker D}$ a nonzero regular multiple of a locally nilpotent derivation of $\ker D$ with kernel $R$.
+\BPanchor{end-viiia-rank}\end{theorem}
+\begin{proof}\BPanchor{p-viiia-rank}
+A reduced invariant fraction has invariant numerator and denominator, since each divides its derivative. Hence the common constants in $K=\Frac B$ equal $\Frac R$. Rank is computed on generators by the product rule and is bounded by the relative transcendence degree over $R$, since a derivation killing a transcendence basis and $R$ vanishes by separability.
+
+Suppose an involutive $K$-span containing $D,E$ has a basis of locally nilpotent fields $V_1,\ldots,V_m$. Apply the product of their exponential maps with independent times to a family $b_i$ linearly independent over $\Frac R$. Any $K$-linear relation on the images holds on all ordered words $V_1^{a_1}\cdots V_m^{a_m}$ by coefficient comparison. It therefore holds on all words in the span. Indeed, expand a word over $K$ by the product rule and reorder adjacent letters. Differentiating a coefficient or taking a commutator shortens the word, giving induction on length, then on inversions. Choose a relation of least support and normalize one coefficient to one. Differentiating by $D$ and subtracting the relation on each word prefixed by $D$ leaves a shorter relation, so all coefficients are killed by $D$, and likewise by $E$. The empty word gives a contradiction. Apply independence to monomials in a relative transcendence basis chosen in $B$. Their images lie in a polynomial ring in $m$ times over $K$, so the relative degree is at most $m$.
+
+Distinct kernels make $D,E$ independent. In rank two their span is involutive, and rank four already gives equality. In rank three $D,E,L$ span an involutive space. It contains every $E_t=\exp(tD)E\exp(-tD)$ since the Taylor coefficients on any finite list of arguments are iterated brackets divided by factorials. Indeed these evaluations are polynomial in $t$, and membership in a finite dimensional span is tested on finite lists by selecting an invertible evaluation minor. Some $E_t$ lies outside the span of $D,E$, since the derivative at zero is $L$. This supplies the locally nilpotent third field.
+
+For the restriction, $E$ moves some $a\in\ker D$ by \eqref{viiia-slice} and independence. Dependence with $L$ makes $Eb/Ea$ invariant under $D$ for every $b\in\ker D$. Write $Ea=gc$ by extracting all prime factors invariant under $D$ into $c$. The denominator of the reduced fraction is invariant, so $g\mid Eb$ and $Eb/g\in\ker D$. Division by $g$ gives the desired derivation. It lowers $\nu_E$ whenever the result is nonzero.
+\end{proof}
+
+For a constant direction $E$ in polynomial four-space the coefficients of the three-row minors are quadrics in the direction since $E,L$ depend linearly on it. They define the scheme of directions having a pair of common invariants on field-valued points. Equal kernels are included by \eqref{viiia-slice}, since then both fields are rational multiples and the common kernel has transcendence degree three.
+
+\begin{example}\label{viiia-cone}
+Factoriality matters in both conclusions. Put
+\[
+ B=k[a,b,c,d,t]/(ad-bc),\qquad
+ D=c\partial_a+d\partial_b,\qquad E=a\partial_c+b\partial_d.
+\]
+The displayed derivations of the polynomial algebra kill the relation
+and descend to locally nilpotent fields. The ring is a domain because
+the relation is primitive and linear in $a$. The four letters
+$a,b,c,d$ are irreducible by the positive grading with all five
+generators of degree one, so $ad=bc$ violates unique factorization.
+Over $K$,
+\[
+ [D,E]=-(a/c)D+(c/a)E.
+\]
+Yet $\ker D=k[c,d,t]$ and $\ker E=k[a,b,t]$. Indeed, localizing
+first at $c$ eliminates $b$ and leaves $D=c\partial_a$. Inverting
+$d$ instead eliminates $a$ and leaves $D=d\partial_b$. Intersect
+$k[c,d,t,1/c]$ and $k[c,d,t,1/d]$ and then exchange the two rows.
+The two kernels intersect in $k[t]$ by the bigrading in the rows
+$(a,b)$ and $(c,d)$. The missing rational invariant is $a/b=c/d$.
+Finally a multiplier for $E$ on $\ker D$ would divide both $a$ and
+$b$, so it would be a unit and hence scalar. But $Ec=a$ does
+not belong to $\ker D$.
+\BPanchor{end-viiia-cone}\end{example}
+
+\section{The degree of the old function in a new variable}\label{viia-intro}
+Let $k$ be algebraically closed, $2\le p<q$, $\gcd(p,q)=1$, $d\ge2$ and
+\[
+ A=k[x,y,z,t]/(x+x^dy+z^p+t^q),\qquad B=A[s]=T[w].
+\]
+The threefold has $\ML(A)=k[x]$ and $\Dk(A)=k[x,z,t]$ by \BPgoto{IV}{p-iv-bases}{Article IV, §2}. Here $\ML$ is the intersection of kernels of nonzero locally nilpotent derivations and $\Dk$ the algebra they generate. If $E$ moves $x$ on $B$, it cannot have two independent invariants in common with $\partial_s$, since the restriction conclusion of Theorem~\ref{viiia-rank} would give $Ex=0$. What if $E$ is translation in $w$?
+
+\begin{theorem}\label{viia-main}
+There is no expression $x=aP(w)+b$ with $a,b\in T$, $a\ne0$, for a nonconstant $P\in k[U]$ or a monic $P\in T[U]$ of degree $1$ to $p$. In particular $E^2x=0$ implies $Ex=0$ for every locally nilpotent $E$ with a slice. In degree two the leading coefficient cannot divide the linear coefficient.
+\BPanchor{end-viia-main}\end{theorem}
+
+\begin{example}\label{viia-sharp}
+The zero fibre alone cannot impose these bounds. On
+\(k[z,t,y,s]\) take \(x=z^p+t^q\) and \(w=z\).
+Then \(x=w^p+t^q\), with the prescribed cusp over zero.
+No nonzero fibre is affine three-space. Indeed the restriction
+to a polynomial line in such a fibre gives \(u,v\in k[r]\)
+with \(u^p+v^q=\alpha\ne0\). If one is nonconstant, both are,
+and they are relatively prime. Differentiation gives
+\(u^{p-1}\mid v'\) and \(v^{q-1}\mid u'\), incompatible
+with degrees. Yet in affine three-space two points with
+different values of \(z\) could be joined by a line.
+\BPanchor{end-viia-sharp}\end{example}
+
+Assume such an expression, always making $P$ monic by scaling. Write $n=\deg P$. The singular plane $I=(x,z,t)$ of the zero fibre has $B/I=k[y,s]$, $x\in I^2$ by the equation. In fact $I$ is the least prime whose square contains $x$. Applying the derivation with values $Dx=-pz^{p-1}$, $Dz=1+dx^{d-1}y$, zero on other generators, and its counterpart for $t$ proves this. These derivations also show that $z,t$ freely generate $I/I^2$.
+
+\begin{lemma}\label{viia-polynomial}
+In an affine domain $S$ over $k$, suppose $b$ is transcendental, every $b-\alpha$ a nonunit and almost all prime for $\alpha\in k$. Every element of $S$ algebraic over $k(b)$ lies in $k[b]$.
+\BPanchor{end-viia-polynomial}\end{lemma}
+\begin{proof}\BPanchor{p-viia-polynomial}
+For such an element $g$ consider the curve with ring $k[b,g]$. The image of $\Spec S$ contains an open set. Indeed a closed point of the generic fibre has finite residue extension by the field form of the Nullstellensatz. Clear the denominators of monic equations for the images of finitely many generators. After this localization their algebra is integral over the curve, so lying over applies. The open set omits only finitely many points. A minimal equation of degree $r$ for $g$ has $r$ distinct roots over a general scalar $b=\alpha$, by clearing denominators and avoiding the discriminant. An integral fibre must map to just one of these points. Thus $r=1$, and any linear factor in a reduced denominator would be a unit by Bézout.
+\end{proof}
+
+\subsection{Two prime divisors that cannot coexist}\label{viia-linear}\BPanchor{step-viia-linear}
+On $x=0$ write $\rho:B\to N=k[\lambda,y,s]$ for the normalization map on rings, $z\mapsto\lambda^q$, $t\mapsto\epsilon\lambda^p$, $\epsilon^q=-1$. Its kernel is $(x)$ and its image contains $\lambda^M N$ for $M=(p-1)(q-1)$ but no element of order one, by Article IV, \BPgoto{IV}{p-iv-transfer}{§1}. The restriction to $T$ is injective by degree in $w$. We claim that
+\begin{equation}\label{viia-gap}
+ \lambda\notin\Frac\rho(T).
+\end{equation}
+Otherwise write $\lambda=\rho(u)/\rho(v)$ in lowest terms over $T$, factorial by \BPgoto{IV}{p-v-factorial}{Article IV, §3}. The gap gives $\lambda\mid\rho(v)$. Hence for $m=M+2$ the two quotients $\rho(v)^m/\rho(u),\rho(u)^m/\rho(v)$ belong to $\rho(B)$ by the conductor bound. Thus $v^m\in(u,x)$ and $u^m\in(v,x)$. Each prime of $u$ divides $a$, since otherwise a polynomial of positive degree would divide a nonzero constant modulo that prime. Similarly for $v$. Choose primes $f\mid u,g\mid v$ with images vanishing at $\lambda=0$.
+
+The original translation $D=\partial_s$ fixing $x$ must move $T$. Take its highest shift in $w$. As in Article IV, \BPgoto{IV}{p-iv-bases}{§2}, this gives a nonzero homogeneous locally nilpotent derivation. Its shift $j$ is nonnegative, so it kills $w$ (its value is divisible by $w$). It acts on $T$ as $w^j\delta$ with $\delta$ locally nilpotent, nonzero and killing $a$ by the top term of $x$. Thus $\delta$ kills $f,g,v$. Divide its values by the highest common power of $f$. Since $f$ is invariant this induces a nonzero locally nilpotent derivation on the surface $S=T/(f)$, killing $g$ and also $b$, which divides the nonzero image of $v^m$.
+
+Each level of $b$ on this surface is nonempty. Indeed every $B/(x-\alpha)$ contains $T$ by degree and has scalar units by elimination or normalization. The image of $f$ stays a nonunit and the further quotient is $(S/(b-\alpha))[w]$. Thus $b$ is transcendental, and $g$ is algebraic over $k(b)$ by \eqref{viiia-slice}. We show that the general level is integral.
+
+\paragraph{The norm argument.}\label{viia-correspondence}\BPanchor{step-viia-correspondence}
+Two coprime elements of $B$ remain coprime on general ordinary fibres, which are polynomial rings. A common prime divisor would give a prime of height at most two by lifting it together with $x-\alpha$, hence a minimal prime over the two elements. There are finitely many, each determining $\alpha$. Write $a=f^r c$, $f\nmid c$. In such a fibre $\bar f,\bar c$ are coprime, and $\bar f$ is squarefree. Indeed one of $\partial_s$ and the derivations of $A$ fixing $x$ moves $f$ by $\ML(A)=k[x]$ and degree in $w$. Its derivative is coprime to $f$, so the same holds on the general fibre.
+
+The monic equation makes $T[w]$ free of rank $n$ over $T[P(w)]$. Its norm commutes with reduction by $x-\alpha$, takes $f$ to $f^n$ and is divisible by its argument by Cayley--Hamilton. In the fibre take a prime factor $h$ of $\bar f$. Its norm divides $\bar f^n$ and is a nonunit. It belongs to $T[1/a]$ inside the fibre localization since $P(w)=(\alpha-b)/a$. There its complementary factor also lies in $T[1/a]$. By unique factorization in $T$, the norm is thus a product of integer powers of the factors of $a$ times a scalar. Its order at every factor of $\bar f$ is the same, by squarefreeness and coprimality with $\bar c$. Hence $\bar f$ divides the norm. If $h$ divides the image of $t_0\in T$, then $\bar f$ divides $\bar t_0^n$ and so $\bar t_0$. Thus $(h)\cap T=(f,b-\alpha)$, proving primality.
+
+By Lemma~\ref{viia-polynomial}, $g$ is a polynomial in $b$ modulo $f$. Its constant vanishes by evaluating at $\lambda=0$ since $\rho(b)=-\rho(aP(w))$. Thus $\rho(f)\mid\rho(g)$. Interchange $u,v$ and $f,g$ to get the converse. Units of $N$ are scalar, contradicting injectivity on $T$ and proving \eqref{viia-gap}.
+
+\subsection{Translation or rotation on the plane}\label{viia-conormal}
+\begin{proof}[Conclusion of Theorem~\ref{viia-main}]\BPanchor{p-viia-main}
+First suppose $I=(I\cap T)[w]$. Then $\partial=\partial_w$ preserves $I$. In $B/(x,z)=k[y,s,t]/(t^q)$ we have $\partial x=0$ by differentiation, as $\partial t\in I$. Since $P'(w)$ is nonzero modulo $I$, it is regular here by filtration by powers of $t$. Thus $a,b$ vanish here. Translate $w$ by an indeterminate $v$ and pass to this quotient. The translated $x$ is zero and the translated $t$ is a multiple of $t$, so the translated $z$ has zero $p$th power. Its constant coefficient is zero, hence $(\partial z)^p=0$ there. Since $p<q$, this gives $\partial z\in(z)+I^2$.
+
+On each of the successive lines $z,t$ of $I/I^2$ the induced operator has form $\partial+\gamma$ on coefficients. If $\gamma\ne0$, its iterates on one never vanish by degree in $w$. Hence $\partial z\in I^2$, $\partial t\in(z)+I^2$. Both ideals are stable, so all positive-degree coefficients of $z,t$ belong to the respective ideals by successive differentiation from the top.
+
+Use the free $N$-algebra $N[U]/(\rho(P)(U)-\rho(P(w)))$, applying $\rho$ to the coefficients of $P$. The second evaluation $\xi$ sends $w$ to $U$ and agrees with $\rho$ on $T$. It kills $x$, and $(\xi z,\xi t)=(\rho t)$ since $I$ is extended and $q>p$. Divide both entries by the regular element $\rho t$. The resulting pair generates the unit ideal. The cusp equation shows the second divides the $p$th power of the first, hence is invertible. Thus the norm of $\xi t$ equals a scalar times $(\rho t)^n$ since $N^\times=k^\times$. The norm belongs to the image of $T[P(w)]$, where the evaluations agree. Applying $\xi$ to the same equality modulo $x$ gives $(\xi t)^n=(\rho t)^n$, hence $(\xi z)^{pn}=(\rho z)^{pn}$.
+
+Over an algebraic closure of $\Frac N$ the trace sums values over all roots with multiplicities, each value a scalar root of unity times the original one. Thus the traces give scalar multiples of $\rho t,\rho z$. Neither scalar vanishes, since before reduction by $x$ the traces are $nt,nz$ modulo $(z)+I^2,I^2$ respectively by the coefficient calculation. Consequently both $\lambda^p,\lambda^q$ lie in $\rho(T[P(w)])\subset\Frac\rho(T)$, violating \eqref{viia-gap}.
+
+By \BPgoto{IV}{p-v-degree}{the projection theorem of IV} we have excluded $n\le p$. For scalar $P$ in the remaining case $I\cap T=(f)$, $a\notin I$ since $x$ is prime of positive degree. As $aP'(w)\in I$, we have $I=(f,w-c)$ with $c\in k$. Write $G=P-P(c)$, $x=aG(w)+b_0$. Then $b_0=f^2h$ by evaluation. If $G$ has another root $c'$, then $(a,f)=T$, since otherwise a maximal ideal containing them together with $w-c'$ has square containing $x$ but misses $w-c$. Thus $a$ is scalar $r\ne0$ modulo $f$, as $T/(f)=B/I$. Write $a=r+fv$. The expression $x=rG(w)+f(vG(w)+fh)$ violates \BPgoto{IV}{p-v-contact}{the contact lemma of IV} at $I$.
+
+Otherwise rotate $w-c$ by a nontrivial $n$th root of unity. This fixes $x$ and on its zero fibre scales $\lambda$ by a constant because it preserves the normalized conductor. It cannot fix both $z,t$ modulo $x$ since its action on $I/I^2$ moves $w-c$ (apply $\partial_w$). Evaluating a changed coordinate at $w=c$ gives $b_0\mid z(c)$ or $b_0\mid t(c)$. In the first case $t(c)^q=-b_0(1+b_0 u)$ for some $u\in T$. The factors are coprime, so $b_0$ is a $q$th power by factoriality and scalar units, including the zero case. Similarly the second case gives a $p$th power. Thus $x=H^m+(a(w-c)^{n-1})(w-c)$ again violates contact. The two consequences follow from \eqref{viiia-slice} and factoring out the leading coefficient.
+\end{proof}
+
+\section{The opposite degree question (VIIb)}\label{viib-intro}
+A free variable generates a polynomial extension over some subalgebra. A coordinate belongs to four free polynomial generators over $k$. The distinction is essential.
+
+\begin{lemma}\label{ixa-closed}
+A factorially closed subalgebra over a factorial domain $R$ containing $\QQ$, inside a polynomial ring over $R$, of relative transcendence degree one, is a polynomial line over $R$. In particular $C^{[n]}\simeq_R R^{[n+1]}$ implies $C\simeq_R R^{[1]}$ for $n\ge0$.
+\BPanchor{end-ixa-closed}\end{lemma}
+\begin{proof}\BPanchor{p-ixa-closed}
+Choose an element $u$ of least positive total degree, remove its constant and divide out the content. No nonunit of the subalgebra divides every partial of $u$. Its degree would be smaller and a scalar divisor would contradict primitivity. For a nonconstant member $v$ differentiate a polynomial relation of least degree between $u,v$. Both gradients are nonzero and the two partials of the relation cannot both vanish after evaluation by minimality. Thus $\nabla v=(a/b)\nabla u$ with $a,b$ relatively prime and in the subalgebra by factorial closure. The denominator divides every partial, hence is a unit. The multiplier has smaller degree than $v$, so is polynomial in $u$ by induction. Subtract a primitive in $u$. The remainder has zero gradient and belongs to $R$. Positive degree ensures independence. For cancellation the coefficient algebra is factorially closed by degree in the free variables and has the required transcendence degree.
+\end{proof}
+
+\begin{theorem}\label{viib-base}
+No member of $A$ is a free variable of $B$. If $F=b+as$ with $a,b\in A$ is a coordinate, then
+\[
+ 0\ne a\in k[x,z,t]\cap(x,z,t)A,\qquad b+ar\notin k[x,z,t]\quad(r\in A).
+\]
+If $x\mid a$ then $b$ modulo $x$ must depend on $y$.
+\BPanchor{end-viib-base}\end{theorem}
+\begin{proof}\BPanchor{p-viib-base}
+Every nonzero locally nilpotent derivation $\delta$ on $A$ has kernel $k[x,u]$ for some $u\in k[x,z,t]$ by \eqref{viiia-slice}, the two invariants of $A$ and Lemma~\ref{ixa-closed} over $k[x]$. The reduction $U(\lambda)=\rho(u)$ is nonconstant since $(x)A\cap\ker\delta=x\ker\delta$ by cancellation. Its degree is at least two by the cusp gap.
+
+Suppose $F\in A$ is free and take $\partial_F$ in that presentation. Its highest shift in $s$ is nonnegative. At shift zero it restricts to a derivation on $A$ with slice $F$, making $A$ polynomial by the preceding paragraph. Otherwise the highest coefficient argument of §\ref{viia-linear} gives a nonzero $\delta$ killing $F$. Thus $F=P(u)+xv(x,u)$ with $P$ nonconstant. Indeed a scalar residue would force $dF=0$ at the origin since $dx=0$, impossible for a slice.
+
+For general $c\in k$ put $S=A/(F-c)$. This is factorial since $S[s]$ is the other coefficient ring of $B$. The prime $F-c$ avoids a chosen nonzero local slice denominator $h$ for $\delta$ for all but finitely many $c$. The subring $C=k[x,u]/(F-c)$ embeds in $S$ since division by the invariant $F-c$ preserves invariance when exact. Localizing \eqref{viiia-slice} and then taking the level gives $S_h=C_h^{[1]}$, with derivation a unit multiple of translation. Every prime factor of $x$ in $S$ is therefore in $\Frac C$ by factorial closure. Here $x\ne0$ since $F-c$ cannot divide $x$ by its nonconstant residue.
+
+Choose a simple root $u_0$ of $P-c$ with two distinct preimages under $U$, avoiding the finitely many critical values and $U(0)$. These yield points on $S$ with $x=y=0$ above the same smooth point of $C$. Its local ring is a discrete valuation ring with parameter $x$ by $P'(u_0)\ne0$. Any element of $\Frac C$ regular at either point upstairs belongs to this local ring. A pole would make a positive power of $x$ times that element a local unit, impossible at the point. In particular every prime factor of $x$ has the same value at both points. Yet each irreducible component of $x=0$ maps to a single cusp point, since $P(U(\lambda))=c$ gives finitely many possibilities. The two parameters give distinct cusp points by coprimality. A prime factor vanishing at the first must therefore separate them, a contradiction.
+
+Now let $F=b+as$ be a coordinate. Of the three other coordinate derivatives at least one moves $A$, since derivations killing $A$ are multiples of $\partial_s$. Its leading part as before kills $a$, so $a\in k[x,z,t]$. Assign weights
+\[
+ \wt(s,x,y,z,t)=(0,-N,dN-Mpq,-Mq,-Mp),\qquad 0\le Mpq<N .
+\]
+The initial ring is $A_0[s]$ with $A_0$ the cone $x^dy+z^p+t^q=0$, by monic reduction in $z$. No nonzero locally nilpotent derivation of the cone kills $y$ by the two-weight argument of IV, §2, applied to its highest part. Thus any such derivation on the cylinder killing $y$ kills the cone ring by taking highest $s$-degree. Some coordinate has positive weight since the system generates $y$. Pick a coordinate derivative killing that coordinate and $F$. Its highest part kills $y$ by factorial closure since every positive weight monomial contains $y$. Hence its kernel is $A_0$. The initial form of $F$ must be independent of $s$.
+
+At $M=1,N=pq+1$ a nonzero value $c$ of $a$ at the origin would let us replace $b$ by $b(1-a/c)^j$ by translation. For large $j$ its weight is negative, leaving $cs$ on top. At $M=0,N=1$ the same independence forces $x\mid a$ if $b\in k[x,z,t]$, since weight zero there is reduction at the cusp.
+
+If $x\mid a$, the image of $x$ on a general level $F=c$ stays prime. Indeed repeat the norm argument of §\ref{viia-correspondence} with base $A$, prime $x$ and linear polynomial $P(s)=s$. Here norm is the identity because the extension has rank one. More explicitly write $a=x^r a'$ with $x\nmid a'$. The images of $x,a'$ remain coprime on general levels, which are polynomial. There $A$ embeds, $x$ remains a nonunit and every factor of $x$ becomes a unit of $A[1/a]$. Its orders along the factors of $x$ are therefore proportional to those of $x$, with the same integer multiplier. Hence one factor in any factorization is a unit. If $\rho(b)$ depended only on $\lambda$, its general level in the cusp would be empty or consist of at least two distinct points by the degree gap, contradicting primality and noninvertibility of $x$. Finally translate $s$ by $r\in A$.
+\end{proof}
+
+\begin{example}\label{viib-slice-example}
+The slope condition fails for free variables. For $F=z+(x-1)s$ define
+\[
+ Ex=Et=0,\quad Ez=x^d,\quad Ey=-pz^{p-1},\quad Es=(1-x^d)/(x-1).
+\]
+The last expression is polynomial. The triangular derivation kills the defining equation and gives $EF=1$. Thus $F$ is free by \eqref{viiia-slice}. Its slope equals $-1$ on $x=0$, so $F$ cannot be a coordinate.
+\BPanchor{end-viib-slice-example}\end{example}
+
+The argument for Theorem~\ref{viib-base} also allows $xQ(x,z,t)$ in place of the first $x$, provided $Q(0,0,0)\ne0$. Indeed $x$ is still prime and the localization at $x$ is unchanged, so factoriality and scalar units follow as in IV. The two invariants were proved there for arbitrary $Q$. At the origin $dx$ still vanishes, and every term of $xQ$ has weight below $-Mpq$ for both choices. In the example add $-xQ_z$ to $Ey$. These negative assertions descend to every characteristic-zero field by extension to an algebraic closure, since polynomial presentations survive scalar extension and membership in the indicated subspaces is reflected by it.
+
+\section{Remembering two functions}\label{ixa-intro}
+We change notation. The two invariants are now prescribed, and the cylinder may have any finite number of factors.
+
+Consider the two functions
+\[
+ u=xz-y^2,\qquad v=zu^2+2x^2yu+x^5
+\]
+from Freudenburg's example of a rank-three locally nilpotent derivation
+\cite{Freudenburg}, also written in this form in \cite[§5]{DG}.
+Here rank three for one derivation means that its kernel contains
+no coordinate of $k[x,y,z]$. We use the explicit pair and do not
+need the rank computation. The functions satisfy $xv=(x^3+uy)^2+u^3$. Thus, where $uv\ne0$, one can
+recover the triple from $u,v$ and the single function $x^3+uy$.
+Along $u=0$ the equation $x^5=v$ leaves five choices of $x$ for
+each $v\ne0$. Along $v=0$ there are two choices of $(x^3+uy)/u$
+for each $u\ne0$. A generator of a polynomial line on the open
+set by itself says little about these choices.
+
+We ask how much of the triple can be recovered when extra variables
+are present. Let $k$ be an algebraically closed field of characteristic
+zero, $A=k[x,y,z]$, and $m\ge2$. Fix $0\ne F\in k[U]$ and
+$P(X,U)=XG(X,U)\in k[X,U]$. Write
+\begin{equation}\label{ixa-marks}
+ u=xz-y^m,\qquad S=P(x,u)+F(u)y,\qquad xv=S^m+uF(u)^m.
+\end{equation}
+The last equation defines a polynomial $v$ since its right side
+vanishes on setting $x=0$. When needed we write $v(F,G)$ for $v$.
+The standing hypothesis on the comparison is
+\begin{equation}\label{ixa-cylinder}
+ B=A[t_1,\ldots,t_n]=C[s_1,\ldots,s_n],\qquad u,v\in C .
+\end{equation}
+These are polynomial extensions with $n\ge0$ finite. The equality
+can always be arranged by using a given $k$-algebra isomorphism of
+the cylinders to identify the two rings. If it sends $u,v$ to
+specified elements $a,b\in C$, an isomorphism of bases preserving the
+marks means a $k$-isomorphism $A\to C$ sending $u,v$ to $a,b$.
+Geometrically this gives an isomorphism $\Spec C\to\A^3_k$
+over the plane with coordinates $U,V$. We impose no compatibility
+on the free variables.
+
+\begin{theorem}\label{ixa-main}
+If $F=U$ and $P(X,0)=X^r$ for some $r\ge2$, then
+\eqref{ixa-cylinder} gives an isomorphism of bases preserving both
+marks.
+\BPanchor{end-ixa-main}\end{theorem}
+
+The rank test in §1 counts common invariants. Here we need two particular functions, with their actual values. We will first cancel a line after inverting $F(u)v$. Recovering a triple on the two missing divisors requires comparing pairs of polynomial paths with equal marks.
+
+\subsection{The open line and the two marks}\label{ixa-open}
+
+\paragraph{Polynomial formulas}\label{ixa-difference}
+Only polynomial identities are needed at first. The ground ring $k$
+may be commutative and $m$ may be any nonnegative integer. Use
+\[
+ \Delta_m(s,t)=\sum_{i=0}^{m-1}s^i t^{m-1-i},\qquad
+ (s-t)\Delta_m(s,t)=s^m-t^m
+\]
+with empty sum for $m=0$. This formula follows by telescoping
+and requires no division on the diagonal. Temporarily replace $u$
+in $G,F$ by an independent $a$ and write $g=G(x,a)$, $f=F(a)$.
+For $T=xg+fy$ put
+\[
+ V_a=f^m z+g\Delta_m(T,fy).
+\]
+Since $xg=T-fy$, we have
+\begin{equation}\label{ixa-polynomial}
+ xV_a=T^m+(xz-y^m)f^m .
+\end{equation}
+In particular $v=V_u$. All these formulas commute with algebra
+homomorphisms, as do the denominators $F(U)V$ and $F(u)v$ below.
+
+\begin{proposition}\label{ixa-chart}
+Writing $R=k[U,V]$ and $d_0=F(U)V$, we have a $k$-algebra isomorphism
+\[
+ R[1/d_0][T]\xrightarrow{\ \sim\ } A[1/(F(u)v)],
+ \qquad (U,V,T)\longmapsto(u,v,S).
+\]
+\BPanchor{end-ixa-chart}\end{proposition}
+
+\begin{proof}\BPanchor{p-ixa-chart}
+Over a test $k$-algebra prescribe $u=a,v=b,S=t$ with $F(a)b$
+a unit. Since $f=F(a)$ and $b$ are then units, the equations force
+\[
+ x=\frac{t^m+af^m}{b},\qquad
+ y=\frac{t-xG(x,a)}{f},\qquad
+ z=\frac{b-G(x,a)\Delta_m(t,fy)}{f^m}.
+\]
+The last two equations give $T=t$ and $V_a=b$ in the preceding
+notation. Substitution in \eqref{ixa-polynomial} and cancellation of
+$f^m$ now give $xz-y^m=a$. This proves both existence and uniqueness,
+including at $x=0$.
+
+In the universal case $a=U$, $b=V$, $t=T$, these expressions define
+the reverse homomorphism, since the inverted element maps to $d_0$.
+Its composite with the indicated map fixes $U,V,T$, hence also the
+inverse denominator. The other composite fixes $u,v,S$ and therefore
+$x,y,z$ by uniqueness. Again it fixes the inverse denominator.
+This uses precisely the fact that a map extends uniquely to the
+localization when it makes the denominator a unit.
+\end{proof}
+
+\begin{theorem}\label{ixa-open-cancel}
+Let $k$ be a field of characteristic zero, $m\ge0$, $F\ne0$.
+Under \eqref{ixa-cylinder} the localized ring $C[1/(F(u)v)]$ is
+a polynomial line over $R[1/d_0]$, with $U,V$ mapping to $u,v$.
+\BPanchor{end-ixa-open-cancel}\end{theorem}
+
+\begin{proof}\BPanchor{p-ixa-open-cancel}
+The polynomial $d_0$ is nonzero. Its localization is factorial by
+unique factorization in $k[U,V]$, since we simply discard the
+prime factors of $d_0$ from each factorization. The chart shows in particular that $u,v$ are
+algebraically independent, since $R$ injects into $R[1/d_0]$.
+We henceforth identify $R=k[u,v]$. Localizing a polynomial extension
+at a coefficient simply localizes its coefficient ring. Each polynomial
+has finitely many coefficients, so one common denominator suffices,
+even if the set of variables is infinite. An equivalence taking one
+denominator to the other thus gives an equivalence after localization,
+preserving each matched coefficient. Applied here it gives
+\[
+ R[1/d_0][S,t_1,\ldots,t_n]
+     = C[1/(F(u)v)][s_1,\ldots,s_n].
+\]
+The common images of $U,V$ determine the entire structure map on
+$R[1/d_0]$. Now apply Lemma~\ref{ixa-closed}.
+\end{proof}
+
+\paragraph{Two changes of the data}\label{ixa-shear}
+Over every field a polynomial $J(X,U)$ gives an automorphism
+$\theta_J$ fixing $x,u$ by the formulas
+\[
+ y\longmapsto y_1=y+xJ(x,u),\qquad
+ z\longmapsto z+J(x,u)\Delta_m(y_1,y).
+\]
+Indeed the change in $xz$ equals $y_1^m-y^m$. Thus $J(x,u)$ is
+fixed and $\theta_{-J}$ undoes the change in $y$. Both composites
+also fix $z$ by cancellation of $x$ in $xz=u+y^m$. Substitution in
+$S$, followed by cancellation of $x$ in \eqref{ixa-marks}, proves
+\begin{equation}\label{ixa-transfer}
+ \theta_J\big(v(F,G)\big)=v(F,G+FJ).
+\end{equation}
+These identities hold also when $m=0$.
+
+Multiplying $F,G$ by the same nonzero polynomial $H(U)$ multiplies
+$S$ by $H(u)$ and hence sends the second mark to
+\begin{equation}\label{ixa-factor}
+ v(HF,HG)=H(u)^m v(F,G).
+\end{equation}
+Evaluation of a nonzero polynomial at $u$ is nonzero. For example
+specialize $x=1,y=0$ and use the indeterminate $z$, translated by
+$-1$ if $m=0$. If $u,v(HF,HG)\in C$, the equality in
+\eqref{ixa-cylinder} forces $v(F,G)\in C$ by comparing all nonconstant
+coefficients in the $s_i$. This remains true for a zero second mark.
+A reconstruction for the reduced marks therefore supplies one for
+the original marks by multiplication. In contrast, the shear changes
+the identification of the original triple. If $\theta_J$ takes
+one pair to the given pair, precompose the cylinder comparison by
+$\theta_J$ on coefficients. An isomorphism of bases for the first pair
+then gives one for the given pair by precomposition with
+$\theta_{-J}$.
+
+\subsection{Choosing the open coordinate}\label{ixa-normal}
+\begin{proof}[Proof of Theorem~\ref{ixa-main}, first step]\BPanchor{p-ixa-main}
+Write $G=X^{r-1}+UJ$. The shear \eqref{ixa-transfer} carries the pair for $X^{r-1}$ to the required pair. Apply it before the given cylinder isomorphism, then apply its inverse before the recovered base isomorphism. It therefore suffices to take
+\[
+ S=x^r+uy,\qquad xv=S^m+u^{m+1},\qquad f=uv,\quad d=mr-1.
+\]
+Write $R=k[u,v]$. By Theorem~\ref{ixa-open-cancel} we have $C_f=R_f[T]$, while $B_f=R_f[S,t_1,\ldots,t_n]$. Multiplying $T$ by a power of $f$ puts it in $C$. Also $B\cap C_f=C$ by comparing coefficients of the $s_i$. Our aim is to replace $T$ by a generator agreeing with $S$ modulo $f$.
+
+First find an element $c\in C$ with this residue. The polynomials $u,S,v$ are pairwise coprime. Indeed $x$ is coprime to $u$, $S\equiv x^r\bmod u$, $v\equiv x^d\bmod u$, and any common divisor of $S,v$ divides $u^{m+1}$. Each $E=\partial_{s_i}$ kills both marks. Consequently
+\[
+ v Ex=mS^{m-1}ES,\qquad ES=rx^{r-1}Ex+uEy .
+\]
+The first equality gives $v\mid ES$. Multiply the second by $xv$ and eliminate $vEx$. Modulo $u$ the result is $(1-mr)S^m ES=0$, so $u\mid ES$. Thus $f\mid ES$ for all $i$. In characteristic zero every nonconstant coefficient of $S$ in the second presentation is then divisible by $f\in C$. Take $c$ to be the constant coefficient.
+\end{proof}
+
+\begin{lemma}\label{ixa-normalized}
+For the weights $(m+1,r,mr-m-1,1)$ on $(x,y,z,t_i)$ there is $W\in C$ with $C_f=R_f[W]$ whose part of least weight is $f^N S$ for some $N\ge0$.
+\BPanchor{end-ixa-normalized}\end{lemma}
+\begin{proof}\BPanchor{p-ixa-normalized}
+To make both sums defining $u,S$ homogeneous, give $y$ weight $r$ and $x$ weight $m+1$. Then $u,S,v$ have weights $mr,(m+1)r,(m+1)d$, respectively. All weights are positive and $\wt f>\wt S$. Thus $c$ starts with $S$. The subring $B\cap R_f$ lies in $C$ and is closed under taking homogeneous parts, as one sees after clearing a power of the homogeneous $f$. Subtract from $T$ the successive lowest components in this subring. This process cannot exhaust $T$, for then $c$ and its lowest part $S$ would belong to $R_f$, contrary to the open chart.
+
+The remaining initial part $\tau$ is a nonconstant polynomial over $R_f$ in $S,t_i$, hence transcendental over $R$. In an equality $f^Nc=\sum a_iT^i$ with $a_i\in R$, terms of minimum weight therefore cannot cancel. Taking them gives $f^NS=Q(\tau)$ with $Q\in R[Z]$. Set the $t_i$ to zero in the open chart. The degree in $S$ is one, so $Q=aZ+b$. Comparing the coefficients of $S$ gives $a$ invertible in $R_f$ because $f^N$ is invertible there. As $a,b$ are the homogeneous coefficients contributing at the minimum, $W=aT+b$ works.
+\end{proof}
+
+\subsection{Comparing two paths}\label{ixa-contact}
+\begin{lemma}\label{ixa-comparison}
+Consider two polynomial paths with parameter $h$ over an extension field $L/k$, with identical marks, $f$ a nonzero scalar times $h$ and $\delta S(0)\ne0$, where $\delta$ denotes the difference of evaluations. Then
+\[
+                    h^{N+1}\mid\delta(W-f^N S).
+\]
+\BPanchor{end-ixa-comparison}\end{lemma}
+\begin{proof}\BPanchor{p-ixa-comparison}
+We must gain one power beyond the visible $f^N$. Scale all coordinates on both paths by an independent variable $e$ raised to their weights. With $w=\wt S$, $b=\wt f$, form
+\[
+ A=e^{-Nb-w}\delta_e W,\qquad G=e^{-w}\delta_e c\quad\text{in }L[h,e].
+\]
+The initial parts give $A(0)=f^N\delta S$ at $e=0$ and $G\equiv\delta S\bmod h$ since $c-S\in fB$. For some $M$ we have $f^Mc\in R[W]$. Subtract its evaluations on the scaled paths, whose marks still agree. Factoring differences of powers gives $A\mid e^j h^M G$ for some $j\ge0$. Cancel $e$ since $A(0)\ne0$.
+
+Write $A=h^a A_0$ with $h\nmid A_0$. Then $A_0\mid G$ by unique factorization. Modulo $h$ this divisor of a nonzero constant in $L[e]$ is itself a nonzero constant. Thus the order of $A(0)$ at $h=0$ is $a$, so $a=N$. In particular $A(1)-A(0)$ is divisible by $h^{N+1}$.
+\end{proof}
+
+\begin{lemma}\label{ixa-descent}
+If $\delta P$ vanishes at $h=0$ for every pair of paths of Lemma~\ref{ixa-comparison}, then $P\in R+fB$.
+\BPanchor{end-ixa-descent}\end{lemma}
+\begin{proof}\BPanchor{p-ixa-descent}
+Both divisors are reduced. Indeed $u$ is prime by primitivity and linearity in $z$. The derivation fixing $x$ and sending $y,z$ to $x,my^{m-1}$ kills $u$ and sends $v$ to $muS^{m-1}$, coprime to $v$. A repeated prime factor would divide this derivative. We can therefore test residues at the generic points of all components, avoiding the other divisor by coprimality.
+
+On $u=0$ write $x=X\ne0$, $y=Y$. Then $v=X^d$. Take $u=h$, $v=X^d$ and
+\[
+ S=X^r-hY/d,\qquad x(h)=\frac{S^m+h^{m+1}}{X^d},\quad
+ y(h)=\frac{S-x(h)^r}{h},\quad z(h)=\frac{h+y(h)^m}{x(h)} .
+\]
+Here $x(0)=X$ and $x'(0)=-mX^{1-r}Y/d$, so $y(0)=(mr-1)Y/d=Y$. The last quotient is polynomial because $x(h)$ divides $h^m(h+y(h)^m)$ and is prime to $h$. Keep the other coordinates $t_i$ constant. Compare with the path from $(\zeta X,0,0,\mathbf0)$ for a primitive $d$-th root $\zeta$. It has the same marks, but different initial $S$ since $0<r<d$. The comparison first on the axis itself makes $P(X,0,0,\mathbf0)$ invariant under $X\mapsto\zeta X$. It is a polynomial in $X^d$. Comparing with the original point gives the same polynomial in $v$ on $u=0$.
+
+On $v=0$ keep $u\ne0$ fixed. Write $\lambda=S_0/u$ at the chosen point, so $\lambda^m=-u$. For its abscissa $X$ take
+\[
+ v=h,\qquad S=S_0+\frac{hX}{mS_0^{m-1}},\qquad x(h)=(S^m+u^{m+1})/h.
+\]
+The numerator has zero constant and linear coefficient $X$. Recover $y=(S-x^r)/u$ and $z=(v-x^{r-1}\Delta_m(S,uy))/u^m$ using only units. Compare with $x=z=t_i=0$, $y=\xi\lambda$ at $h=0$ for a primitive $m$-th root $\xi$. The initial $S$ changes by the factor $\xi$. The same axis test now retains precisely powers of $\lambda^m$, giving a polynomial in $u$ modulo $v$.
+
+At the origin the two residue polynomials have the same constant. Their sum minus this constant matches both residues, so the difference is divisible by $uv$.
+\end{proof}
+
+\subsection{Recovering the base}\label{ixa-recovery}
+\begin{proof}[Conclusion of Theorem~\ref{ixa-main}]\BPanchor{p-ixa-main-2}\phantomsection\label{ixa-complete}
+Apply Lemma~\ref{ixa-descent} to $P=W-f^N S$. Subtract the matching polynomial in the marks and divide by $f$. On the paths the difference loses only one power of $h$, so Lemma~\ref{ixa-comparison} permits $N+1$ steps. Adding the subtracted polynomials with their factors $f^i$ gives an $a\in R$ such that
+\[
+ \sigma=(W-a)/f^N=S+uvH,\qquad H\in B,\qquad C_f=R_f[\sigma].
+\]
+In particular $\sigma\in B\cap C_f=C$. Set
+\[
+ x'=x+uH\Delta_m(\sigma,S),\qquad
+ y'=(\sigma-(x')^r)/u,\qquad z'=(u+(y')^m)/x'.
+\]
+Then $x'v=\sigma^m+u^{m+1}$. Since $x'\equiv x\bmod u$, the first quotient is exact and $x'$ is prime to $u$. Modulo $x'$ the equation gives $u^m((y')^m+u)=0$, justifying the second quotient. Each recovered element is in $C$ because the equations successively put it in $B\cap\Frac C=C$, by comparing coefficients in $C[\bs]$. Also $v$ is polynomial in the new triple by the same divided difference as in §\ref{ixa-difference}.
+
+The initial parts of $\sigma,x',y',z'$ are $S,x,y,z$. For $\sigma$ use $\wt f>\wt S$, then compare lowest terms successively in $x'v=\sigma^m+u^{m+1}$, $uy'=\sigma-(x')^r$ and $x'z'=u+(y')^m$. At each step the predicted component is the corresponding nonzero original product. Substitution of the new triple, fixing $t_i$, preserves initial parts, hence is injective. If an image is divisible by $f$, its initial part is divisible by the homogeneous $f$. Subtract the image of this part and repeat on the remaining components of the original polynomial. This terminates by finite support and works because substitution fixes $f$. Thus divisibility by $f$ is reflected. Since $k[x',y',z']$ already equals $C$ after localization, cancelling one power at a time gives equality before localization. This proves preservation of both functions, also for $n=0$.
+\end{proof}
+
+For the opening pair $m=2,r=3$ this gives $v=zu^2+2x^2uy+x^5$. If a locally nilpotent derivation $D$ of $A[t]$ has slice $s$ and kills $u,v$, Equation~\eqref{viiia-slice} gives $A[t]=(\ker D)[s]$. Extend the base isomorphism by $t\mapsto s$ and its inverse by $s\mapsto t$. Both compositions fix the generators. On these same generators the resulting automorphism $\phi$ satisfies $D\phi=\phi\partial_t$, hence on the entire algebra by the product rule.
+
+\clearpage\StartPaperPart{VIIIa}{Appendix. Direction schemes}
+\section{The scheme of directions}\label{viiia-scheme}
+
+Fix coordinates $X=(x,y,z,w)$ and write $v=(a,b,c,d)$ for a
+vector of indeterminates. For this section the coefficient ring $C$
+can be any commutative ring. Given a $C$-derivation $D$ of $C[X]$,
+put $E_v=a\partial_x+b\partial_y+c\partial_z+d\partial_w$. In
+$C[v][X]$ form the three-row matrix
+\[
+ \begin{pmatrix}
+ D X\\ v\\ -E_v(D X)
+ \end{pmatrix}.
+\]
+Its last row records $[D,E_v]$ on the four coordinates. Let $I_D$
+be the ideal of $C[v]$ generated by the coefficients in $X$ of all
+three-column determinants. We call
+$\dirsch_D=\operatorname{Proj}(C[v]/I_D)\subseteq\PP^3_C$ the
+\emph{scheme of directions} of $D$ in these coordinates.
+
+\begin{proposition}\label{viiia-quadrics}
+The indicated generators are homogeneous of degree two. For every
+$C$-algebra $S$, a vector in $S^4$ annihilates $I_D$ exactly when the
+specialized minors vanish identically in $S[X]$.
+\BPanchor{end-viiia-quadrics}\end{proposition}
+
+\begin{proof}\BPanchor{p-viiia-quadrics}
+The degrees of the three rows in $v$ are $0,1,1$. For the last row
+use the linearity of $E_v(p)=\sum v_i\partial_i p$ in $v$ for each
+$p\in C[X]$. Products add the degrees, including after extraction
+of coefficients, since the coefficient of a product is the sum
+of products over all splittings of the monomial. Sums and differences
+preserve homogeneity of a given degree.
+
+Changing coefficients in a vector field $D$ amounts to changing the
+coefficients of each $D X_i$. This commutes with applying $D$ to
+polynomials, by the product rule on monomials, hence with brackets
+and determinants. Successive changes compose and $E_v$ goes to
+the field of the specialized vector. Finally the monomials in $X$
+form a free basis over $S$. This proves the assertion even for
+nonreduced $S$. Taking $S=C[v]/J$ and the vector of residue classes
+shows in particular how to test $I_D\subseteq J$ without losing
+nilpotents.
+\end{proof}
+
+\begin{corollary}\label{viiia-direction}
+Over $k$ of characteristic zero, let $D$ be nonzero and locally
+nilpotent. For $0\ne v\in k^4$, the point $[v]$ lies in
+$\dirsch_D$ exactly when $D,E_v$ have two algebraically independent
+common invariants.
+\BPanchor{end-viiia-direction}\end{corollary}
+
+\begin{proof}\BPanchor{p-viiia-direction}
+Over every field $E_v^2$ kills the coordinates and $E_v$ has slice
+$X_i/v_i$ for each $v_i\ne0$. Thus $E_v$ is locally nilpotent.
+For distinct kernels apply Theorem~\ref{viiia-rank}, since the polynomial
+algebra is factorial of transcendence degree four. In the equal-kernel
+case, more generally for a locally nilpotent field $E$ with slice $s$,
+we have $D=(Ds)E$ by \eqref{viiia-slice}. Hence the minors
+vanish and the common kernel has transcendence degree three.
+\end{proof}
+
+If $D x=1$, write $D=(1,V)$ and $v=(a,\mathbf b)$ with
+$\mathbf b=(b,c,d)$. Up to signs the three minors containing the
+column of $x$ are the components of
+\begin{equation}\label{viiia-cross}
+ (\mathbf b-aV)\times\big(a\partial_x V+\partial_{\mathbf b}V\big),
+ \qquad \partial_{\mathbf b}=b\partial_y+c\partial_z+d\partial_w.
+\end{equation}
+Subtract $a$ times the first row from the second. Expansion along
+the first row now expresses the fourth minor as a combination of
+these three with coefficients from $V$. Over a field this tests
+parallelism, allowing a zero vector. Over rings we keep the three
+polynomial equations themselves. For instance, for a triangular field
+in the order $x,y,z,w$, each coefficient depending only on earlier
+coordinates, $[D,\partial_w]=0$ and $[D,\partial_z]$ is a multiple of
+$\partial_w$. Thus $\partial_w+\epsilon\partial_z$ solves the minor
+equations modulo $\epsilon^2$, giving a nonzero projective tangent
+at $[\partial_w]$. This observation needs no slice.
+
+\section{Two polynomial kernels}\label{viiia-examples}
+
+Start from $\partial_x$ and push it forward by one of two polynomial
+changes of coordinates fixing $x$. To keep track of the direction
+of substitution, let $x,y_0,z_0,w_0$ denote the original coordinates.
+For $\tau\in C$ the two maps are given by
+\[
+\begin{array}{c|ccc}
+ &y&z&w\\ \hline
+ \tau & y_0+x^2z_0^2 & z_0+x^2w_0^2 & w_0+\tau x^2 y^2\\
+ *    & y_0+x^2z_0^2 & z_0+x^2 y^2 & w_0 .
+\end{array}
+\]
+Here $y$ in the last two columns is already the new coordinate.
+Each addition is a shear, and subtracting in the reverse order gives
+\[
+\begin{array}{c|ccc}
+ &w_0&z_0&y_0\\ \hline
+ \tau & w-\tau x^2 y^2 & z-x^2w_0^2 & y-x^2z_0^2\\
+ *    & w & z-x^2 y^2 & y-x^2z_0^2 .
+\end{array}
+\]
+Thus the two substitutions in each row are inverse over $C$.
+Differentiate the forward entries with $y_0,z_0,w_0$ held fixed
+and then use the inverse. The product rule extends the resulting
+identities from the coordinates to all polynomials and gives
+\begin{align*}
+ D_\tau&=(1,\,2xz_0^2,\,2xw_0^2,\,2\tau xy^2+4\tau x^3yz_0^2),\\
+ D_*   &=(1,\,2xz_0^2,\,2xy^2+4x^3yz_0^2,\,0).
+\end{align*}
+Both are locally nilpotent with slice $x$. If the additive group of
+$C$ is torsion-free, the kernel in each case is $C[y_0,z_0,w_0]$.
+Indeed this polynomial ring is torsion-free coefficient by coefficient.
+Writing the full algebra as its polynomial extension in $x$ identifies
+the kernel with the constants in $x$.
+
+\begin{theorem}\label{viiia-ideals}
+If $2$ is a unit of $C$, the full coefficient ideals are
+\begin{align*}
+ I_{D_\tau}&=(a^2,ab,ac,ad,\tau b^2,\tau bc,bd,c^2,cd,d^2),\\
+ I_{D_*}&=(a^2,ab,ac,ad,b^2,bc,bd,c^2,cd).
+\end{align*}
+\BPanchor{end-viiia-ideals}\end{theorem}
+
+\begin{proof}\BPanchor{p-viiia-ideals}
+We first extract the required elements. Write
+$V=2xP+2x^3Q\bmod x^5$, with
+\[
+\begin{array}{c|cc}
+     &P&Q\\ \hline
+ \tau &(z^2,w^2,\tau y^2)&(-2zw^2,-2\tau wy^2,2\tau yz^2)\\
+ * &(z^2,y^2,0)&(-2zy^2,2yz^2,0).
+\end{array}
+\]
+The coefficients of $1,x,x^3$ in \eqref{viiia-cross} are
+\[
+ 2a\mathbf b\times P,\qquad
+ 2\mathbf b\times\partial_{\mathbf b}P,\qquad
+ 2\mathbf b\times\partial_{\mathbf b}Q-8a^2 P\times Q.
+\]
+Indeed $P\times P=0$ and the two terms in $P\times Q$ have
+multipliers $-12a^2$ and $4a^2$. The first coefficient gives
+$ab,ac,ad$ in both examples. The second, divided by $4$, is
+\[
+\begin{array}{c|ccc}
+ \tau &\tau bcy-d^2w & cdz-\tau b^2y & bdw-c^2z\\
+ * &-bdy & cdz & b^2y-c^2z .
+\end{array}
+\]
+This gives all remaining generators except $a^2$ and, in the second
+case, $bc$. In the third component of the coefficient at $x^3$,
+the two summands have degrees two and five in $y,z,w$.
+For $D_\tau$ the coefficient of $zw^4$ is $-16a^2$.
+For $D_*$ the coefficients of $yz^4$ and $yz$ are $-16a^2$
+and $16bc$. Only powers of two have been cancelled.
+
+For the converse work modulo the displayed ideal in each case.
+In a determinant every term includes a product
+$v_i E_v(D X_j)$ for $i\ne j$. For $D_\tau$ the field $v_iE_v$
+kills $x,w$ and every multiple of $\tau$, since $\tau v_i v_j=0$
+for all $i,j$. Every derivation with these properties kills $w_0$,
+the third coefficient of $D_\tau$ and the last coefficient,
+by the displayed formulas. For the second coefficient $2xz_0^2$ one
+only needs $i$ different from the index of $y$, so that $v_i c=0$.
+Then $v_iE_v$ also kills $z$ and hence $z_0$. For $D_*$ every
+$v_iE_v$ kills $x,y,z$, the only letters in the coefficients.
+All required products vanish in both cases. This inclusion does not
+require $2$ to be invertible.
+\end{proof}
+
+\begin{corollary}\label{viiia-charts}
+Under the same assumption the only possibly nonempty chart of
+$\dirsch_{D_\tau}$ is $b=1$, with ideal $(\tau,a,d,c^2)$.
+For $\dirsch_{D_*}$ it is $d=1$, with ideal $(a,b,c)$.
+Every unimodular solution for $D_\tau$ over a $C$-algebra forces
+$\tau$ to vanish in that algebra.
+\BPanchor{end-viiia-charts}\end{corollary}
+
+\begin{proof}\BPanchor{p-viiia-charts}
+Set each indicated coordinate equal to one. In every other chart
+one of the squares in the ideal becomes $1$. For a unimodular
+vector write $\sum_i v_i r_i=1$. Multiplying its square by $\tau$
+gives zero by the relations $\tau v_i v_j=0$.
+\end{proof}
+
+Thus over a characteristic-zero field $\dirsch_{D_\tau}$ is empty
+for $\tau\ne0$ and a double point for $\tau=0$. Even over the dual
+numbers this point has no lift with $\tau=\epsilon\ne0$.
+For $D_*$ the only point is the reduced fourth direction.
+In fact over every domain with $2$ invertible the equations for
+$D_*$ reduce set-theoretically to $a=b=c=0$.
+By Corollary~\ref{viiia-direction} the two extreme behaviours, no
+common pair with a translation and a common pair for precisely one
+direction, both occur for polynomial kernels. In the original
+coordinates all directions work. The calculation measures a feature
+of the embedding of the kernel in a \emph{fixed} coordinate system.
+
+\subsection{The coefficient ideals before inverting two}\label{viiia-integral}
+
+\begin{proposition}\label{viiia-two}
+Over every commutative ring the exact ideals are
+\begin{align*}
+ I_{D_\tau}&=(16a^2,2ab,2ac,2ad,4\tau b^2,4\tau bc,4bd,4c^2,4cd,4d^2),\\
+ I_{D_*}&=(16a^2,2ab,2ac,2ad,4b^2,16bc,4bd,4c^2,4cd).
+\end{align*}
+\BPanchor{end-viiia-two}\end{proposition}
+
+\begin{proof}\BPanchor{p-viiia-two}
+The coefficients used in Theorem~\ref{viiia-ideals}, taken before
+cancelling any powers of two, supply every generator in these lists.
+To see that no others are needed it suffices to work universally,
+over $\ZZ[\tau]$ or $\ZZ$, by Proposition~\ref{viiia-quadrics}.
+
+Write $V=2xP_*$ in \eqref{viiia-cross}. In both examples
+$\partial_x P_*$ is a multiple of $4x$. Indeed $w_0,z_0$ have
+derivatives divisible by $2x$, so their squares have derivatives
+divisible by $4x$. The other nonconstant terms in $x$ come from
+$2x^2 y z_0^2$, up to a scalar factor. Hence
+\[
+ V\times\partial_x V=4x^2P_*\times\partial_x P_*
+\]
+is divisible by $16$. This accounts for $a^2$. All terms linear
+in $a$ are divisible by $2$.
+
+The terms independent of $a$ are
+$2x\mathbf b\times\partial_{\mathbf b}P_*$, divisible by $4$
+because each partial derivative of $P_*$ is even.
+In the first family, setting $\tau=0$ gives
+$P_*=((z-x^2w^2)^2,w^2,0)$. Thus the coefficients of $b^2,bc$
+vanish at $\tau=0$ and are divisible by $4\tau$ universally.
+In the second family $P_*=(z_0^2,y^2+2x^2 y z_0^2,0)$ is independent
+of $w$, so $d^2$ cannot occur. Only the last component can contain
+$bc$, with coefficient
+\[
+  2x\big(\partial_z(y^2+2x^2 y z_0^2)-\partial_y(z_0^2)\big)
+      =16x^3 y z_0.
+\]
+The three cross product components suffice by §\ref{viiia-scheme}.
+\end{proof}
+
+In characteristic two both schemes are the whole projective space,
+as both derivations become $\partial_x$. The calculation also
+detects intermediate thickenings. On the chart $a=1$, for example,
+both ideals are $(16,2b,2c,2d)$.
+\begingroup\small
+\begin{thebibliography}{99}
+\bibitem{Freudenburg}
+G.~Freudenburg,
+\href{https://doi.org/10.1016/S0022-4049(96)00143-0}{Actions of $\Ga$ on $\A^3$ defined by homogeneous derivations},
+\emph{J. Pure Appl. Algebra} \textbf{126} (1998), 169--181.
+\bibitem{DG}
+N.~Dasgupta and S.~A.~Gaifullin,
+\href{https://doi.org/10.4213/sm10094e}{On locally nilpotent derivations of polynomial algebra in three variables},
+\emph{Sb. Math.} \textbf{216} (2025), 456--484.
+\end{thebibliography}
+\endgroup
+\end{document}

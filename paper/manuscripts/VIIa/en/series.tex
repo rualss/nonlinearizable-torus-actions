@@ -1,0 +1,128 @@
+% LuaLaTeX. Loaded from the en/ or ru/ directory of each article.
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage{iftex}
+\RequireLuaTeX
+\usepackage[no-math]{fontspec}
+\def\RussianCode{ru}
+\newif\ifRussian
+\ifx\PaperLang\RussianCode\Russiantrue\else\Russianfalse\fi
+\ifRussian
+  \usepackage[english,russian]{babel}
+  \def\pdfLang{ru-RU}
+\else
+  \usepackage[russian,english]{babel}
+  \def\pdfLang{en-US}
+\fi
+\setmainfont{STIXTwoText}[
+  Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,
+  BoldFont=*-Bold,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\setmonofont{LibertinusMono-Regular.otf}[Scale=MatchLowercase]
+\usepackage{mathtools,amssymb,amsthm}
+\usepackage[math-style=TeX,bold-style=TeX]{unicode-math}
+\setmathfont{STIXTwoMath-Regular.otf}
+\renewcommand{\mathscr}{\symcal}
+\renewcommand{\qedsymbol}{\ensuremath{\mdlgwhtsquare}}
+\usepackage{microtype,booktabs,array,longtable,enumitem,xcolor,needspace,fancyhdr,titlesec}
+\usepackage[hmargin=29mm,top=28mm,bottom=28mm,headheight=15pt,headsep=13pt,footskip=19pt]{geometry}
+\definecolor{ink}{HTML}{174C66}
+\usepackage[unicode,colorlinks,allcolors=ink,bookmarksnumbered,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={\PaperTitle},pdflang={\pdfLang},pdfdisplaydoctitle}
+\usepackage{bookmark}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[LO,RE]{\small\itshape\PaperNumber.\enspace\ShortTitle}
+\renewcommand{\headrulewidth}{0.25pt}
+\titleformat{\section}{\large\bfseries}{\PrintPart\thesection.}{.55em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{.55em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection.}{.55em}{}
+\titlespacing*{\section}{0pt}{2.6ex plus .6ex minus .4ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{2.0ex plus .4ex minus .2ex}{.8ex}
+\renewcommand{\maketitle}{%
+  \thispagestyle{plain}
+  \noindent\begin{minipage}{\linewidth}
+  \centering\large\itshape
+  \ifRussian Аффинные многообразия и действия торов\else Affine varieties and torus actions\fi
+  \enspace\textup{\PaperNumber}\par
+  \vspace{8pt}
+  {\LARGE\bfseries\upshape\PaperTitle\par}
+  \end{minipage}\par\medskip}
+\renewenvironment{abstract}{%
+ \begin{list}{}{\setlength{\leftmargin}{1.8em}\setlength{\rightmargin}{1.8em}%
+   \setlength{\listparindent}{1.2em}\setlength{\parsep}{0pt}}\item[]\small
+ \noindent\textbf{\ifRussian Аннотация\else Abstract\fi.}\enspace}{\end{list}}
+\setlength{\parindent}{1.4em}
+\setlength{\emergencystretch}{1.55em}
+\linespread{1.045}
+\setlist{itemsep=.25em,topsep=.45em,parsep=0pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\ifRussian
+  \newtheorem{theorem}{Теорема}[section]
+  \newtheorem{lemma}[theorem]{Лемма}
+  \newtheorem{proposition}[theorem]{Предложение}
+  \newtheorem{corollary}[theorem]{Следствие}
+  \newtheorem{claim}[theorem]{Утверждение}
+  \theoremstyle{definition}
+  \newtheorem{definition}[theorem]{Определение}
+  \newtheorem{example}[theorem]{Пример}
+  \theoremstyle{remark}
+  \newtheorem{remark}[theorem]{Замечание}
+\else
+  \newtheorem{theorem}{Theorem}[section]
+  \newtheorem{lemma}[theorem]{Lemma}
+  \newtheorem{proposition}[theorem]{Proposition}
+  \newtheorem{corollary}[theorem]{Corollary}
+  \newtheorem{claim}[theorem]{Claim}
+  \theoremstyle{definition}
+  \newtheorem{definition}[theorem]{Definition}
+  \newtheorem{example}[theorem]{Example}
+  \theoremstyle{remark}
+  \newtheorem{remark}[theorem]{Remark}
+\fi
+\theoremstyle{plain}
+\numberwithin{equation}{section}
+\newcommand{\A}{\mathbb A}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\G}{\mathbb G_m}
+\newcommand{\Ga}{\mathbb G_a}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Der}{Der}
+\DeclareMathOperator{\LND}{LND}
+\DeclareMathOperator{\ML}{ML}
+\DeclareMathOperator{\id}{id}
+\newcommand{\source}[3]{\href{https://github.com/rualss/nonlinearizable-torus-actions/blob/d93cbcde7266ea4421261533e1e294cb7cafc758/#1\#L#2}{#3}}
+
+% Named destinations are independent of page breaks and theorem numbers.
+\makeatletter
+\newcommand{\BPanchor}[1]{\Hy@raisedlink{\hypertarget{#1}{}}}
+\newcommand{\BPgoto}[3]{\href{../../#1/\PaperLang/main.pdf\##2}{#3}}
+\makeatother
+
+\definecolor{ink}{HTML}{184C60}
+\def\PrintPart{}
+\newcommand{\StartPaperPart}[2]{%
+ \par\addvspace{3ex}\Needspace{10\baselineskip}%
+ \setcounter{section}{0}%
+ \renewcommand{\theHsection}{#1.\arabic{section}}%
+ \renewcommand{\theHsubsection}{\theHsection.\arabic{subsection}}%
+ \renewcommand{\theHsubsubsection}{\theHsubsection.\arabic{subsubsection}}%
+ \renewcommand{\theHtheorem}{\theHsection.\arabic{theorem}}%
+ \renewcommand{\theHequation}{\theHsection.\arabic{equation}}%
+ \BPanchor{unit-#1}%
+ \if\relax\detokenize{#2}\relax\else
+ \gdef\PrintPart{#1.}\renewcommand{\thetheorem}{#1.\thesection.\arabic{theorem}}%
+ \pdfbookmark[0]{#1. #2}{part-#1}%
+ {\noindent\color{ink}\large\bfseries #1\enspace #2\par\nobreak\vspace{1pt}%
+ \hrule height .55pt\nobreak}\fi}
